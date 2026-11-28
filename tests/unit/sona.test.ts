@@ -146,3 +146,23 @@ test('SONA ids are trimmed and capped; retries back off exponentially to 30 s', 
   assert.equal(normalizeSonaId('x'.repeat(500))!.length, 100);
   assert.deepEqual([0, 1, 2, 3, 10, 50].map(backoffMs), [500, 1000, 2000, 4000, 30000, 30000]);
 });
+
+test('debug sessions: ?debug=1 only locally; on the live site only the exact SONA_DEBUG_KEY', async () => {
+  const { sonaDebugAllowed } = await import('../../lib/sona.ts');
+  const key = '0123456789abcdef0123';
+  // No key: local only.
+  assert.equal(sonaDebugAllowed('1', { key: undefined, production: false }), true);
+  assert.equal(sonaDebugAllowed(true, { key: undefined, production: false }), true);
+  assert.equal(sonaDebugAllowed('yes', { key: undefined, production: false }), false);
+  assert.equal(sonaDebugAllowed('1', { key: undefined, production: true }), false);
+  assert.equal(sonaDebugAllowed(true, { key: '', production: true }), false);
+  // Key set: exactly the key, in production or not; nothing else.
+  assert.equal(sonaDebugAllowed(key, { key, production: true }), true);
+  assert.equal(sonaDebugAllowed(key, { key: ` ${key}\n`, production: true }), true);
+  for (const v of ['1', true, null, undefined, key.slice(0, -1), key + 'x', key.toUpperCase(), 42]) {
+    assert.equal(sonaDebugAllowed(v, { key, production: true }), false, String(v));
+    assert.equal(sonaDebugAllowed(v, { key, production: false }), false, String(v));
+  }
+  // A key shorter than the minimum counts as unset: still no debug in production.
+  assert.equal(sonaDebugAllowed('short', { key: 'short', production: true }), false);
+});

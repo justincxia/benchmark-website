@@ -111,8 +111,9 @@ export function SonaSurveyPage({
   const [pendingCount, setPendingCount] = useState(0);
   /** A save failed and is being retried. */
   const [retrying, setRetrying] = useState(false);
-  /** The ?id= and ?debug=1 of the page address, read on mount. */
-  const urlRef = useRef<{ sonaId: string | null; debug: boolean }>({ sonaId: null, debug: false });
+  /** The ?id= and ?debug= of the page address, read on mount. The server decides whether the
+   *  ?debug= value makes this a debug session. */
+  const urlRef = useRef<{ sonaId: string | null; debug: string | null }>({ sonaId: null, debug: null });
   const fatalRef = useRef<Fatal | null>(null);
   const flushRef = useRef<Promise<void> | null>(null);
 
@@ -181,7 +182,7 @@ export function SonaSurveyPage({
   // hydration.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    urlRef.current = { sonaId: params.get('id'), debug: params.get('debug') === '1' };
+    urlRef.current = { sonaId: params.get('id'), debug: params.get('debug') };
     const s = readJson<unknown>(SONA_STATE_KEY);
     const rawPending = readJson<unknown>(SONA_PENDING_KEY);
     const pending = Array.isArray(rawPending) ? (rawPending as Pending[]) : [];
@@ -461,7 +462,7 @@ function Consent({
   minutes: number;
   onDecline: () => void;
   onSession: (sessionId: string, block: string[], debug: boolean) => void;
-  urlRef: { current: { sonaId: string | null; debug: boolean } };
+  urlRef: { current: { sonaId: string | null; debug: string | null } };
 }) {
   const { t } = useTheme();
   const [checked, setChecked] = useState(false);

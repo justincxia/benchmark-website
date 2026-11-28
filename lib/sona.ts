@@ -6,8 +6,31 @@ import type { ClipInfo } from './clips.ts';
 
 /** Clips per survey block: every Exp 1 model × focus condition once. */
 export const SONA_TRIALS = 50;
-/** A ?debug=1 session (non-production only) keeps this many clips of its block. */
+/** A debug session (see sonaDebugAllowed) keeps this many clips of its block. */
 export const SONA_DEBUG_TRIALS = 3;
+
+/** Shortest SONA_DEBUG_KEY honoured; a shorter one is treated as unset. */
+export const SONA_DEBUG_KEY_MIN = 16;
+
+/**
+ * Whether a session request may be a 3-clip debug session. `value` is the request's `debug`
+ * field (the page sends the ?debug= value). With SONA_DEBUG_KEY set (at least
+ * SONA_DEBUG_KEY_MIN characters), only that exact key qualifies, in any environment, so on the
+ * live site a participant guessing ?debug=1 still gets the full survey. Without a key, debug is
+ * available only outside production, as ?debug=1 (or `true` from the tests).
+ */
+export function sonaDebugAllowed(value: unknown, opts: { key: string | undefined; production: boolean }): boolean {
+  const key = opts.key?.trim() ?? '';
+  if (key.length >= SONA_DEBUG_KEY_MIN) return typeof value === 'string' && sameString(value, key);
+  return !opts.production && (value === true || value === '1');
+}
+
+/** Constant-time string equality (no Node builtins here: the client imports this module). */
+function sameString(a: string, b: string): boolean {
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < b.length; i++) diff |= (a.charCodeAt(i) || 0) ^ b.charCodeAt(i);
+  return diff === 0;
+}
 /** Time budgeted per clip on top of the clip itself (listening again, three questions). */
 export const SONA_SECONDS_PER_TRIAL = 15;
 /** Mean clip length assumed when no clip's duration can be read. */

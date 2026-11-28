@@ -187,9 +187,13 @@ within a clip) → **name and email** → **thank-you**. Declining consent sends
 - `SONA_COMPLETION_URL` (optional, server env): after the thank-you screen the participant is
   sent there, with `%SURVEY_CODE%` replaced by their URL-encoded SONA id (only if the link had an
   `?id=`).
-- **Debug:** `?debug=1` outside `NODE_ENV=production` stores `debug = true` and keeps only the
-  first 3 clips of the (still validated) 50-clip block; the page shows the session id in a corner
-  badge and counts "of 3". Ignored in production. Filter debug sessions out of any analysis.
+- **Debug:** a debug session stores `debug = true` and keeps only the first 3 clips of the (still
+  validated) 50-clip block; the page shows the session id in a corner badge and counts "of 3".
+  Locally (no `SONA_DEBUG_KEY`, not production) `?debug=1` starts one. On the live site set
+  `SONA_DEBUG_KEY` (server env, at least 16 characters, e.g. `openssl rand -hex 16`) and open
+  `/arena/sonasurvey?id=<code>&debug=<key>`; any other `?debug=` value, `1` included, gives the
+  full survey. With a key set, `?debug=1` no longer works locally either. Filter debug sessions
+  out of any analysis.
 
 The arena and the leaderboard never read or write the `sona_*` tables, and the survey never
 touches `responses` or the trial tables.
