@@ -29,6 +29,7 @@ const EXP1: Array<[key: string, focus: string, nat: string, human: string]> = [
   ['grok_tts', '23.1%', '1.77', '0.0%'], // n=13
   ['grok_sts', '18.2%', '1.91', '18.2%'], // n=11
   ['nova_sts', '50.0%', '2.67', '25.0%'], // n=12
+  ['human', '54.5%', '3.73', '100.0%'], // n=11
 ];
 
 test('page title and header are Prosody Bench, with no other branding', async ({ page }) => {
@@ -62,8 +63,7 @@ test('Experiment 2 shows the numbers computed from the seeded survey data', asyn
 test('Experiment 1 shows the numbers from the in-person sessions', async ({ page }) => {
   await page.goto('/leaderboard?exp=1');
   const rows = await rowOrder(page, 'lb');
-  expect(rows).toHaveLength(10);
-  expect(rows).not.toContain('human');
+  expect(rows).toHaveLength(11);
   for (const [key, focus, nat, human] of EXP1) {
     await expect(page.getByTestId(`lb-${key}-exp1Focus`)).toHaveText(focus);
     await expect(page.getByTestId(`lb-${key}-exp1Nat`)).toHaveText(nat);
@@ -86,7 +86,7 @@ test('the switch changes experiment without leaving the leaderboard', async ({ p
   await page.getByTestId('exp-switch-1').click();
   await expect(page).toHaveURL(/\/leaderboard\?exp=1$/);
   await expect(page.locator('h2').first()).toHaveText('Experiment 1: Focus');
-  await expect(page.locator('[data-testid^="lb-"][data-testid$="-exp1Focus"]')).toHaveCount(10);
+  await expect(page.locator('[data-testid^="lb-"][data-testid$="-exp1Focus"]')).toHaveCount(11);
   await page.getByTestId('exp-switch-2').click();
   await expect(page).toHaveURL(/\/leaderboard\?exp=2$/);
   await expect(page.getByTestId('lb-human-exp2Interp')).toHaveText('69.9%');
@@ -151,9 +151,9 @@ test('charts: one per column with data, bars ordered highest first; none without
   // Experiment 1 has a chart per column too, but no scatter.
   await page.goto('/leaderboard?exp=1');
   expect(await bars('exp1Focus')).toEqual([
-    'nova_sts', 'openai_tts', 'elevenlabs_v4', 'elevenlabs', 'grok_tts', 'gemini_tts', 'grok_sts', 'gemini_live', 'openai_sts', 'hume',
+    'human', 'nova_sts', 'openai_tts', 'elevenlabs_v4', 'elevenlabs', 'grok_tts', 'gemini_tts', 'grok_sts', 'gemini_live', 'openai_sts', 'hume',
   ]);
-  expect((await bars('exp1Human'))[0]).toBe('hume');
+  expect((await bars('exp1Human')).slice(0, 2)).toEqual(['human', 'hume']);
   await expect(page.getByTestId('scatter')).toHaveCount(0);
 });
 

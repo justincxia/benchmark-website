@@ -36,7 +36,8 @@ test('the old experiment addresses lead to the matching leaderboard view', async
 
 test('Experiment 1: an example clip per model', async ({ page }) => {
   await page.goto('/leaderboard?exp=1');
-  await expect(page.locator('[data-testid^="example-"]')).toHaveCount(10);
+  await expect(page.locator('[data-testid^="example-"]')).toHaveCount(11);
+  await expect(page.getByTestId('example-human').locator('audio')).toHaveAttribute('src', '/stimuli/human_focus_broad_1.wav');
   await expect(page.getByTestId('example-hume').locator('audio')).toHaveAttribute('src', '/stimuli/hume_focus_broad_1.wav');
 });
 

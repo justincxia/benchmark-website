@@ -4,8 +4,9 @@
 
 import type { ClipInfo } from './clips.ts';
 
-/** Clips per survey block: every Exp 1 model × focus condition once. */
-export const SONA_TRIALS = 50;
+/** Clips per survey block: every Exp 1 model × focus condition once (10 AI models × 5, plus the
+ *  4 human conditions; there is no human "a" recording). sona_responses checks trial_index < 54. */
+export const SONA_TRIALS = 54;
 /** A debug session (see sonaDebugAllowed) keeps this many clips of its block. */
 export const SONA_DEBUG_TRIALS = 3;
 

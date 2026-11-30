@@ -25,9 +25,13 @@ import { writeTestWav } from '../fixtures/make-audio.ts';
 
 const all = loadAllClips();
 
-test('a SONA block is 50 Exp 1 clips covering every model × condition exactly once', () => {
-  const cells = new Set(modelsIn(1).flatMap((m) => EXP1_CONDITIONS.map((c) => `${m.key}|${c}`)));
+test('a SONA block is 54 Exp 1 clips covering every recorded model × condition exactly once', () => {
+  // 10 AI models × 5 conditions, plus Human's 4 (no "a" was recorded).
+  const cells = new Set(
+    modelsIn(1).flatMap((m) => EXP1_CONDITIONS.filter((c) => !(m.key === 'human' && c === 'a')).map((c) => `${m.key}|${c}`))
+  );
   assert.equal(cells.size, SONA_TRIALS);
+  assert.equal(SONA_TRIALS, 54);
   for (const seed of [1, 2, 12345, 2147483646]) {
     const block = buildBlock(all, 1, seeded(seed));
     assert.equal(block.length, SONA_TRIALS);
@@ -62,15 +66,15 @@ test('the completion URL replaces %SURVEY_CODE% with the URL-encoded SONA id', (
 });
 
 test('the time estimate: mean clip × trials + 15 s per trial, rounded up to minutes', () => {
-  // 50 × 1.9 + 50 × 15 = 845 s = 14.08 min → 15.
-  assert.equal(estimateMinutes([1.9, 1.9]), 15);
-  assert.equal(estimateMinutes([]), 15); // the 1.9 s fallback
-  assert.equal(estimateMinutes([NaN, -1, 0, Infinity]), 15);
+  // The survey's 54 trials: 54 × 1.9 + 54 × 15 = 912.6 s = 15.2 min → 16.
+  assert.equal(estimateMinutes([1.9, 1.9]), 16);
+  assert.equal(estimateMinutes([]), 16); // the 1.9 s fallback
+  assert.equal(estimateMinutes([NaN, -1, 0, Infinity]), 16);
   // 50 × 0.6 + 750 = 780 s = exactly 13 min.
-  assert.equal(estimateMinutes([0.6]), 13);
+  assert.equal(estimateMinutes([0.6], 50), 13);
   // 50 × 3 + 750 = 900 s = 15; a hair more rounds up.
-  assert.equal(estimateMinutes([3]), 15);
-  assert.equal(estimateMinutes([3.01]), 16);
+  assert.equal(estimateMinutes([3], 50), 15);
+  assert.equal(estimateMinutes([3.01], 50), 16);
   assert.equal(estimateMinutes([1, 3]), estimateMinutes([2]));
   assert.equal(estimateMinutes([2], 3), Math.ceil((6 + 45) / 60));
 });

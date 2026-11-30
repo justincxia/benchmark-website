@@ -60,7 +60,7 @@ test('the start screen has the instructions, the mode choice and Play now; Play 
   await expect(page.getByTestId('arena-mode-1')).toHaveCount(0);
   await expect(page.getByTestId('arena-play-now')).toHaveCount(0);
   // The play screen: the header line, the clip and one question. No other panels.
-  await expect(page.getByTestId('arena-progress')).toHaveText('Experiment 1 · Clip 1 of 50');
+  await expect(page.getByTestId('arena-progress')).toHaveText('Experiment 1 · Clip 1 of 54');
   await expect(page.getByTestId('arena-game').locator('> *')).toHaveCount(3);
   await expect(page.getByTestId('arena-clip')).toBeVisible();
   await expect(prompt(page)).toHaveCount(1);
@@ -165,7 +165,7 @@ test('questions come one at a time: Next needs a pick, Back keeps the answer and
 
   // Next clip starts the next round at question 1.
   await page.getByTestId('arena-next').click();
-  await expect(page.getByTestId('arena-progress')).toHaveText('Experiment 1 · Clip 2 of 50');
+  await expect(page.getByTestId('arena-progress')).toHaveText('Experiment 1 · Clip 2 of 54');
   await expect(step(page)).toHaveText('1 of 3');
   await expect(page.getByTestId('arena-question').locator('[aria-checked=true]')).toHaveCount(0);
 });
@@ -333,7 +333,7 @@ test('Instructions returns to the start screen and keeps the progress', async ({
   await openArena(page, 1);
   await answerExp1(page);
   await page.getByTestId('arena-next').click();
-  await expect(page.getByTestId('arena-progress')).toHaveText('Experiment 1 · Clip 2 of 50');
+  await expect(page.getByTestId('arena-progress')).toHaveText('Experiment 1 · Clip 2 of 54');
   const file = await servedClip(page);
 
   await page.getByTestId('arena-show-instructions').click();
@@ -342,7 +342,7 @@ test('Instructions returns to the start screen and keeps the progress', async ({
   await expect(page.getByTestId('arena-mode-1')).toHaveAttribute('aria-selected', 'true');
 
   await page.getByTestId('arena-play-now').click();
-  await expect(page.getByTestId('arena-progress')).toHaveText('Experiment 1 · Clip 2 of 50');
+  await expect(page.getByTestId('arena-progress')).toHaveText('Experiment 1 · Clip 2 of 54');
   expect(await servedClip(page)).toBe(file);
 });
 

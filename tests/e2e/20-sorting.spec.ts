@@ -15,7 +15,7 @@ test('Experiment 1 opens sorted by focus accuracy; ties keep model-list order', 
   await expect(page.getByTestId('sort-exp1Focus')).toHaveAttribute('aria-pressed', 'true');
   // openai_sts and hume tie at 10.0% and stay in model-list order.
   expect(await rowOrder(page, 'lb')).toEqual([
-    'nova_sts', 'openai_tts', 'elevenlabs_v4', 'elevenlabs', 'grok_tts', 'gemini_tts', 'grok_sts', 'gemini_live', 'openai_sts', 'hume',
+    'human', 'nova_sts', 'openai_tts', 'elevenlabs_v4', 'elevenlabs', 'grok_tts', 'gemini_tts', 'grok_sts', 'gemini_live', 'openai_sts', 'hume',
   ]);
 });
 

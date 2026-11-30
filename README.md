@@ -136,7 +136,7 @@ token to fetch it).
 a **Play now** button. Play now hides them for the rest of the visit (`sessionStorage`, so a
 reload stays in the game; a small "Instructions" control brings the start screen back without
 losing progress). The play screen is laid out to fit one screen without scrolling, down to
-375×667: a header line ("Experiment 1 · Clip 3 of 50"), the clip, and one question at a time.
+375×667: a header line ("Experiment 1 · Clip 3 of 54"), the clip, and one question at a time.
 
 Questions are a picker card: the survey's wording, the options as rows, a "1 of 3" step
 indicator, and Back / Next. Next needs a pick; Back keeps earlier answers and lets them be
@@ -162,16 +162,16 @@ stay), the page sets `<meta name="robots" content="noindex, nofollow">`, `next.c
 `X-Robots-Tag: noindex, nofollow` for the route, and it is not listed in any robots.txt (which
 would advertise it). Post the link on SONA as `…/arena/sonasurvey?id=%SURVEY_CODE%`.
 
-Everything happens on the one URL: **consent** (`lib/sona-consent.ts`, with `[TO FILL: …]`
-placeholders to complete before posting; "about N minutes" is the mean duration of the Exp 1
-WAVs, read from their headers, × 50 + 15 s per clip, rounded up — about 15) → **instructions**
+Everything happens on the one URL: **consent** (`lib/sona-consent.ts`; "about N minutes" is the mean duration of the Exp 1
+WAVs, read from their headers, × 54 + 15 s per clip, rounded up — about 16) → **instructions**
 (the arena's) and an **audio check** (a fixed Exp 2 human recording, never one of the trials; a
-generated tone if there is none) → **50 clips** (one take of every Exp 1 model × focus
-condition, shuffled; the arena's play screen, "Clip N of 50" and a progress bar; Back only
+generated tone if there is none) → **54 clips** (one take of every Exp 1 model × focus
+condition: 10 AI models × 5 plus the 4 human conditions, which have no "a"; shuffled; the
+arena's play screen, "Clip N of 54" and a progress bar; Back only
 within a clip) → **name and email** → **thank-you**. Declining consent sends nothing.
 
 - `POST /api/sona/session` (on consent) draws the block on the server from a random seed (503
-  unless it has exactly 50 clips) and stores it with the `?id=` (capped at 100 chars) and the
+  unless it has exactly 54 clips) and stores it with the `?id=` (capped at 100 chars) and the
   user agent in `sona_sessions`.
 - `POST /api/sona/responses` saves one answer to `sona_responses` (404 unknown session, 409
   completed, 400 unless the clip is the block's clip at that `trialIndex`; the answer itself goes
@@ -188,7 +188,7 @@ within a clip) → **name and email** → **thank-you**. Declining consent sends
   sent there, with `%SURVEY_CODE%` replaced by their URL-encoded SONA id (only if the link had an
   `?id=`).
 - **Debug:** a debug session stores `debug = true` and keeps only the first 3 clips of the (still
-  validated) 50-clip block; the page shows the session id in a corner badge and counts "of 3".
+  validated) 54-clip block; the page shows the session id in a corner badge and counts "of 3".
   Locally (no `SONA_DEBUG_KEY`, not production) `?debug=1` starts one. On the live site set
   `SONA_DEBUG_KEY` (server env, at least 16 characters, e.g. `openssl rand -hex 16`) and open
   `/arena/sonasurvey?id=<code>&debug=<key>`; any other `?debug=` value, `1` included, gives the

@@ -16,9 +16,9 @@ test('the model list matches the spec table', () => {
       ['grok_tts', 'Grok TTS', true, true],
       ['grok_sts', 'Grok Voice', true, true],
       ['nova_sts', 'Amazon Nova 2 Sonic', true, true],
-      ['human', 'Human', false, true],
+      ['human', 'Human', true, true],
     ]
   );
-  assert.equal(modelsIn(1).length, 10);
+  assert.equal(modelsIn(1).length, 11);
   assert.equal(modelsIn(2).length, 10);
 });

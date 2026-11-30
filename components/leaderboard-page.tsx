@@ -181,7 +181,8 @@ function Exp1Description() {
     <>
       <p style={{ margin: '0 0 10px' }}>
         A human perception survey on prosodic focus. Every model said the sentence &ldquo;{EXP1_SENTENCE}&rdquo; in
-        five focus conditions ({EXP1_CONDITIONS.join(', ')}), with five takes per model per condition.
+        five focus conditions ({EXP1_CONDITIONS.join(', ')}), with five takes per model per condition. The human
+        speaker recorded four of them (no &ldquo;a&rdquo;), with ten takes each.
       </p>
       <p style={{ margin: '0 0 6px' }}>After each recording, listeners answered three required questions, in this order:</p>
       <ol className="list-decimal pl-5" style={{ margin: '0 0 10px' }}>

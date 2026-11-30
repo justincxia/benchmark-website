@@ -59,9 +59,10 @@ test('a repeated (session, trial_index) inserts nothing and keeps the first answ
   assert.deepEqual(data, { naturalness: 4, response_ms: 4000 });
 });
 
-test('the table rejects a trial index outside 0–49', async () => {
+test('the table takes trial indexes 0–53 and rejects 54', async () => {
   const id = await session();
-  await assert.rejects(insertSonaResponse(answer(id, 50, 'x.wav')), /check/i);
+  await insertSonaResponse(answer(id, 53, 'y.wav'));
+  await assert.rejects(insertSonaResponse(answer(id, 54, 'x.wav')), /check/i);
 });
 
 test('completion needs every trial answered, stores one contact, and happens once', async () => {

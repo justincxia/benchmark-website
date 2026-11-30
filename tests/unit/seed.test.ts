@@ -166,10 +166,10 @@ test('Exp 1: hard-fails on a missing or unknown column', async () => {
   assert.equal(await countRows('exp1_trials'), 0);
 });
 
-test('Exp 1: hard-fails on Human, which was not in Exp 1', async () => {
+test('Exp 1: hard-fails on a human "a" trial, which was never recorded', async () => {
   await emptyTrials();
-  const bad = EXP1_FIXTURE.replace(',melon,hume,2,', ',melon,human,2,');
-  await assert.rejects(seedExp1(bad, EXP1_STIMULI), /not an Exp 1 model/);
+  const bad = EXP1_FIXTURE.replace(',melon,hume,2,', ',a,human,2,');
+  await assert.rejects(seedExp1(bad, EXP1_STIMULI), /no such recording/);
   assert.equal(await countRows('exp1_trials'), 0);
 });
 

@@ -122,7 +122,7 @@ export interface SonaSession {
   completedAt: string | null;
   sonaId: string | null;
   seed: number;
-  /** Clip basenames in play order (50, or 3 for a debug session). */
+  /** Clip basenames in play order (54, or 3 for a debug session). */
   block: string[];
   userAgent: string | null;
   debug: boolean;

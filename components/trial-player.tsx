@@ -63,7 +63,7 @@ export interface TrialPlayerProps {
   src?: string;
   /** Exp 2 only: the sentence whose two readings label the interpretation rows. */
   sentence?: Exp2Sentence | null;
-  /** Rendered above the clip card, e.g. a "Clip N of 50" line and a progress bar. */
+  /** Rendered above the clip card, e.g. a "Clip N of 54" line and a progress bar. */
   header?: ReactNode;
   /**
    * Called once on Submit, after the audio is paused. If it returns a promise that rejects, the

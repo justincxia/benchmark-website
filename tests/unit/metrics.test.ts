@@ -27,11 +27,10 @@ const e2 = (c: Partial<Exp2Counts>): Exp2Counts => ({ trials: 0, interpN: 0, int
 
 test('a model not in an experiment shows — there, even if counts exist for it', () => {
   const rows = buildMetricRows(
-    { human: e1({ focusN: 4, focusCorrect: 4 }), hume: e1({ focusN: 4, focusCorrect: 1, natN: 2, natSum: 7, humanAiN: 4, judgedHuman: 3 }) },
+    { hume: e1({ focusN: 4, focusCorrect: 1, natN: 2, natSum: 7, humanAiN: 4, judgedHuman: 3 }) },
     { elevenlabs_v4: e2({ interpN: 2, interpCorrect: 2 }), hume: e2({ interpN: 3, interpCorrect: 2, natN: 3, natSum: 10 }) }
   );
   const by = Object.fromEntries(rows.map((r) => [r.key, r.metrics]));
-  assert.equal(by.human.exp1Focus.display, DASH);
   assert.equal(by.elevenlabs_v4.exp2Interp.display, DASH);
   assert.equal(by.hume.exp1Focus.display, '25.0%');
   assert.equal(by.hume.exp1Nat.display, '3.50');

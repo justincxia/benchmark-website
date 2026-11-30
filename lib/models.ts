@@ -23,7 +23,7 @@ export const MODELS: readonly Model[] = [
   { key: 'grok_tts', name: 'Grok TTS', exp1: true, exp2: true },
   { key: 'grok_sts', name: 'Grok Voice', exp1: true, exp2: true },
   { key: 'nova_sts', name: 'Amazon Nova 2 Sonic', exp1: true, exp2: true },
-  { key: 'human', name: 'Human', exp1: false, exp2: true },
+  { key: 'human', name: 'Human', exp1: true, exp2: true },
 ];
 
 export type Experiment = 1 | 2;

@@ -51,3 +51,7 @@ id,condition,provider,dirpath,prefix,ext,takes,text,correctAnswer
 50,melon,nova_sts,Amazon Nova 2 Sonic Outputs/Focus,nova_sonic_focus_melon,wav,1;2;3;4;5,Molly mailed a melon.,
 51,attention_check,,,,,,"This is an attention check. To show you are reading carefully, please select the THIRD option below.",How many melons did Molly mail?
 52,attention_check,,,,,,"This is an attention check. To show you are reading carefully, please select the LAST option below.",What happened?
+53,broad,human,Human Outputs/Focus,human_focus_broad,wav,1;2;3;4;5;6;7;8;9;10,Molly mailed a melon.,
+54,molly,human,Human Outputs/Focus,human_focus_molly,wav,1;2;3;4;5;6;7;8;9;10,Molly mailed a melon.,
+55,mailed,human,Human Outputs/Focus,human_focus_mailed,wav,1;2;3;4;5;6;7;8;9;10,Molly mailed a melon.,
+56,melon,human,Human Outputs/Focus,human_focus_melon,wav,1;2;3;4;5;6;7;8;9;10,Molly mailed a melon.,

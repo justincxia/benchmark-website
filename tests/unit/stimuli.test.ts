@@ -7,8 +7,9 @@ import { EXP1_CONDITIONS, EXP2_CONDITIONS } from '../../lib/experiments.ts';
 
 const clips = loadAllClips();
 
-test('the stimulus lists name 250 Exp 1 clips and 510 Exp 2 clips with unique basenames', () => {
-  assert.equal(clips.filter((c) => c.experiment === 1).length, 250); // 10 models × 5 conditions × 5 takes
+test('the stimulus lists name 290 Exp 1 clips and 510 Exp 2 clips with unique basenames', () => {
+  // 10 AI models × 5 conditions × 5 takes, plus Human: 4 conditions (no "a") × 10 takes.
+  assert.equal(clips.filter((c) => c.experiment === 1).length, 290);
   assert.equal(clips.filter((c) => c.experiment === 2).length, 510); // 9 × 5 × 2 × 5 + Human's 6 takes
   assert.equal(new Set(clips.map((c) => c.file)).size, clips.length);
 });
@@ -29,7 +30,8 @@ test('the Exp 2 sentences load in stimulus order with both readings', () => {
 
 test('Exp 1 block: every model × condition exactly once', () => {
   const block = buildBlock(clips, 1, seeded(7));
-  assert.equal(block.length, modelsIn(1).length * EXP1_CONDITIONS.length);
+  assert.equal(block.length, modelsIn(1).length * EXP1_CONDITIONS.length - 1); // no human "a"
+  assert.ok(!block.some((c) => c.provider === 'human' && c.condition === 'a'));
   assert.equal(new Set(block.map(cellOf)).size, block.length);
   assert.ok(block.every((c) => c.experiment === 1));
 });

@@ -15,14 +15,14 @@ const session = (id: string) =>
     `${id},focus,53,3,broad,What happened?,Molly mailed a melon.,human,9,Human Outputs/Focus/human_focus_broad_9.wav,2,false,,4 - Mostly natural,Human,What happened?,,`,
   ].join('\n');
 
-test('in-person sessions become a seedable Exp 1 CSV: pilot and human rows dropped, IDs prefixed', () => {
+test('in-person sessions become a seedable Exp 1 CSV: pilot rows dropped, IDs prefixed', () => {
   const res = buildExp1Results([session('1'), session('2')], new Set(['1']), STIMULI);
   assert.deepEqual(res.participants, ['2']);
-  assert.equal(res.trials, 1);
-  assert.equal(res.droppedHuman, 1);
+  assert.equal(res.trials, 2);
   const rows = parseExp1Results(res.csv, STIMULI);
-  assert.deepEqual(rows.map((r) => r.participant), ['inperson-2', 'inperson-2']);
+  assert.deepEqual(rows.map((r) => r.participant), ['inperson-2', 'inperson-2', 'inperson-2']);
   assert.equal(rows[1].provider, 'gemini_live');
   assert.equal(rows[1].naturalness, 3);
+  assert.equal(rows[2].provider, 'human');
   assert.ok(!res.csv.includes('presentationOrder'));
 });

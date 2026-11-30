@@ -7,8 +7,6 @@
 // What it does to the session rows, and why:
 //   - drops the participants in --exclude (default 1: the experimenter's own pilot sessions,
 //     which analyze_in_person.py also leaves out);
-//   - drops the human recordings: Human is not an Exp 1 model on the site (no human clip for
-//     the "a" condition), so they have no leaderboard row;
 //   - prefixes participant IDs with "inperson-" so they never collide with online survey IDs;
 //   - keeps only the columns seed.ts accepts (presentationOrder and replays are dropped).
 // The result is checked with seed.ts's own parser before it is written.
@@ -48,23 +46,17 @@ export interface BuildResult {
   csv: string;
   participants: string[];
   trials: number;
-  droppedHuman: number;
 }
 
 /** sessions: the text of each session CSV. Pure apart from the stimuli it validates against. */
 export function buildExp1Results(sessions: string[], exclude: Set<string>, stimuliText: string): BuildResult {
   const lines = [OUT_COLUMNS.join(',')];
   const participants = new Set<string>();
-  let droppedHuman = 0;
   for (const text of sessions) {
     const { records } = parseCsvRecords(text);
     for (const r of records) {
       if (exclude.has(r.participantID)) continue;
       if (r.experiment !== 'focus') continue; // the practice item is not a trial
-      if (r.provider === 'human') {
-        droppedHuman++;
-        continue;
-      }
       participants.add(r.participantID);
       const row: Record<string, string> = { ...r, participantID: PARTICIPANT_PREFIX + r.participantID };
       lines.push(OUT_COLUMNS.map((c) => csvField(row[c] ?? '')).join(','));
@@ -76,7 +68,6 @@ export function buildExp1Results(sessions: string[], exclude: Set<string>, stimu
     csv,
     participants: [...participants].sort((a, b) => Number(a) - Number(b)),
     trials: parsed.filter((t) => !t.isAttentionCheck).length,
-    droppedHuman,
   };
 }
 
@@ -96,7 +87,7 @@ function main() {
   writeFileSync(out, res.csv);
   console.log(
     `${out}: ${res.trials} trials from ${res.participants.length} participants (${res.participants.join(', ')}); ` +
-      `excluded participants ${[...exclude].join(', ') || 'none'}; dropped ${res.droppedHuman} human recordings`
+      `excluded participants ${[...exclude].join(', ') || 'none'}`
   );
 }
 
