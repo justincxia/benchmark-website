@@ -126,6 +126,8 @@ export interface SonaSession {
   block: string[];
   userAgent: string | null;
   debug: boolean;
+  /** The take rotation (participant number) the block was built with; null for debug sessions. */
+  rotation: number | null;
 }
 
 /** A SONA answer: the arena's ResponseRecord minus participant/session/round, keyed by

@@ -15,6 +15,13 @@ interface SessionRow {
   block: unknown;
   user_agent: string | null;
   debug: boolean;
+  rotation: number | string | null;
+}
+
+/** The next participant number for the take rotation (0, 1, 2, … across all sessions). */
+export async function nextSonaRotation(): Promise<number> {
+  const res = check(await getSupabase().rpc('sona_next_rotation'), 'next sona rotation');
+  return Number(res.data);
 }
 
 /** Stores a consented session; returns its uuid. */
@@ -24,11 +31,13 @@ export async function createSonaSession(s: {
   sonaId: string | null;
   userAgent: string | null;
   debug: boolean;
+  /** The take rotation it was built with; null for a debug session. */
+  rotation?: number | null;
 }): Promise<string> {
   const res = check(
     await getSupabase()
       .from('sona_sessions')
-      .insert({ seed: s.seed, block: s.block, sona_id: s.sonaId, user_agent: s.userAgent, debug: s.debug })
+      .insert({ seed: s.seed, block: s.block, sona_id: s.sonaId, user_agent: s.userAgent, debug: s.debug, rotation: s.rotation ?? null })
       .select('id')
       .single(),
     'create sona session',
@@ -53,6 +62,7 @@ export async function getSonaSession(id: string): Promise<SonaSession | null> {
     block: Array.isArray(r.block) ? r.block.filter((f): f is string => typeof f === 'string') : [],
     userAgent: r.user_agent,
     debug: r.debug,
+    rotation: r.rotation == null ? null : Number(r.rotation),
   };
 }
 

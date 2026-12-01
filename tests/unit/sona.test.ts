@@ -3,18 +3,21 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { buildBlock, cellOf, seeded } from '../../lib/clips.ts';
+import { cellOf, seeded } from '../../lib/clips.ts';
 import { EXP1_CONDITIONS } from '../../lib/experiments.ts';
 import { modelsIn } from '../../lib/models.ts';
 import { loadAllClips } from '../../lib/stimuli.ts';
 import {
   backoffMs,
+  buildSonaBlock,
   checkTrialClip,
   completionRedirectUrl,
   estimateMinutes,
   normalizeSonaId,
   sameContact,
+  SONA_MAX_CONDITION_RUN,
   SONA_TRIALS,
+  sonaOrderViolation,
   validateContact,
   volumeCheckClip,
 } from '../../lib/sona.ts';
@@ -32,14 +35,56 @@ test('a SONA block is 54 Exp 1 clips covering every recorded model × condition 
   );
   assert.equal(cells.size, SONA_TRIALS);
   assert.equal(SONA_TRIALS, 54);
-  for (const seed of [1, 2, 12345, 2147483646]) {
-    const block = buildBlock(all, 1, seeded(seed));
+  for (const [rotation, seed] of [[0, 1], [1, 2], [7, 12345], [123, 2147483646]]) {
+    const block = buildSonaBlock(all, rotation, seeded(seed));
     assert.equal(block.length, SONA_TRIALS);
     assert.ok(block.every((c) => c.experiment === 1));
     const seen = block.map(cellOf);
     assert.equal(new Set(seen).size, SONA_TRIALS, 'no cell twice');
     assert.deepEqual(new Set(seen), cells);
   }
+});
+
+test('SONA takes are counterbalanced: every 5 participants hear each AI take once, every 10 each human take', () => {
+  const heard = new Map<string, Map<number, number>>(); // cell -> take -> times heard
+  for (let rotation = 0; rotation < 10; rotation++) {
+    for (const c of buildSonaBlock(all, rotation, seeded(rotation + 1))) {
+      const m = heard.get(cellOf(c)) ?? new Map<number, number>();
+      m.set(c.take, (m.get(c.take) ?? 0) + 1);
+      heard.set(cellOf(c), m);
+    }
+  }
+  assert.equal(heard.size, SONA_TRIALS);
+  for (const [cell, takes] of heard) {
+    const expected = cell.startsWith('human|') ? { n: 10, times: 1 } : { n: 5, times: 2 };
+    assert.equal(takes.size, expected.n, `${cell}: every take heard`);
+    assert.ok([...takes.values()].every((t) => t === expected.times), `${cell}: each take equally often`);
+  }
+  // Within one participant, a model's five conditions use five different takes.
+  const one = buildSonaBlock(all, 3, seeded(9));
+  for (const m of modelsIn(1).filter((m) => m.key !== 'human')) {
+    assert.equal(new Set(one.filter((c) => c.provider === m.key).map((c) => c.take)).size, 5, m.key);
+  }
+});
+
+test('SONA order: never the same model twice in a row, no condition more than twice in a row', () => {
+  const orders = new Set<string>();
+  for (let seed = 1; seed <= 30; seed++) {
+    const block = buildSonaBlock(all, seed, seeded(seed));
+    assert.equal(sonaOrderViolation(block), null);
+    for (let i = 1; i < block.length; i++) assert.notEqual(block[i].provider, block[i - 1].provider);
+    orders.add(block.map((c) => c.file).join());
+  }
+  assert.equal(orders.size, 30, 'orders differ across seeds');
+  assert.deepEqual(buildSonaBlock(all, 4, seeded(99)), buildSonaBlock(all, 4, seeded(99)), 'reproducible');
+  const clip = (provider: string, condition: string) =>
+    ({ file: `${provider}_${condition}.wav`, experiment: 1, provider, condition, variant: null, take: 1 }) as const;
+  assert.match(String(sonaOrderViolation([clip('hume', 'a'), clip('hume', 'broad')])), /hume twice in a row/);
+  assert.match(
+    String(sonaOrderViolation(Array.from({ length: SONA_MAX_CONDITION_RUN + 1 }, (_, i) => clip(`m${i}`, 'melon')))),
+    /melon 3 times in a row/
+  );
+  assert.equal(sonaOrderViolation([clip('a', 'melon'), clip('b', 'melon'), clip('a', 'molly')]), null);
 });
 
 test('an answer must be for the clip at its trial index', () => {

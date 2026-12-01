@@ -2,11 +2,68 @@
 // because the survey's client component imports this module too. The data layer is
 // lib/db/sona.ts; reading clip durations off disk is lib/sona-duration.ts.
 
-import type { ClipInfo } from './clips.ts';
+import { cellOf, type ClipInfo } from './clips.ts';
 
 /** Clips per survey block: every Exp 1 model × focus condition once (10 AI models × 5, plus the
  *  4 human conditions; there is no human "a" recording). sona_responses checks trial_index < 54. */
 export const SONA_TRIALS = 54;
+/**
+ * A participant's block: every Exp 1 model × condition once, as buildBlock's is, but neither the
+ * takes nor the order are left purely to chance.
+ *
+ * Takes are counterbalanced (a Latin-square rotation): with the cells sorted, cell i gets take
+ * index (rotation + i) mod its number of takes. `rotation` is the participant's number from
+ * sona_next_rotation(), so any 5 consecutive participants hear each AI take exactly once
+ * (Human, with 10 takes, every 10), and one participant hears a mix of take numbers.
+ *
+ * The order is pseudorandom (as in Mix, van Casteren & Davis 2006): a uniform shuffle redrawn
+ * until it meets sonaOrderViolation's constraints, so it is a uniformly random order among the
+ * acceptable ones.
+ */
+export function buildSonaBlock<T extends ClipInfo>(clips: readonly T[], rotation: number, rnd: () => number): T[] {
+  const byCell = new Map<string, T[]>();
+  for (const c of clips) {
+    if (c.experiment !== 1) continue;
+    const takes = byCell.get(cellOf(c));
+    if (takes) takes.push(c);
+    else byCell.set(cellOf(c), [c]);
+  }
+  const r = Math.max(0, Math.floor(rotation));
+  const drawn = [...byCell.keys()].sort().map((cell, i) => {
+    const takes = byCell.get(cell)!.slice().sort((a, b) => a.take - b.take);
+    return takes[(r + i) % takes.length];
+  });
+  for (let attempt = 0; attempt < SONA_ORDER_MAX_ATTEMPTS; attempt++) {
+    const order = drawn.slice();
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    if (sonaOrderViolation(order) === null) return order;
+  }
+  throw new Error(`no acceptable order in ${SONA_ORDER_MAX_ATTEMPTS} shuffles`);
+}
+
+/** Shuffles tried before buildSonaBlock gives up (about 1 in 400 is acceptable for 54 clips). */
+export const SONA_ORDER_MAX_ATTEMPTS = 200_000;
+/** Longest run of one focus condition allowed in a row. */
+export const SONA_MAX_CONDITION_RUN = 2;
+
+/**
+ * Why an order breaks the survey's constraints, or null if it does not:
+ *   - the same model never plays twice in a row (so the human clips are never adjacent either);
+ *   - no focus condition plays more than SONA_MAX_CONDITION_RUN times in a row.
+ */
+export function sonaOrderViolation(order: readonly ClipInfo[]): string | null {
+  let run = 1;
+  for (let i = 1; i < order.length; i++) {
+    if (order[i].provider === order[i - 1].provider) return `${order[i].provider} twice in a row at ${i}`;
+    run = order[i].condition === order[i - 1].condition ? run + 1 : 1;
+    if (run > SONA_MAX_CONDITION_RUN) return `${order[i].condition} ${run} times in a row at ${i}`;
+  }
+  return null;
+}
+
 /** A debug session (see sonaDebugAllowed) keeps this many clips of its block. */
 export const SONA_DEBUG_TRIALS = 3;
 

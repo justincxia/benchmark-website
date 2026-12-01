@@ -166,13 +166,22 @@ Everything happens on the one URL: **consent** (`lib/sona-consent.ts`; "about N 
 WAVs, read from their headers, × 54 + 15 s per clip, rounded up — about 16) → **instructions**
 (the arena's) and an **audio check** (a fixed Exp 2 human recording, never one of the trials; a
 generated tone if there is none) → **54 clips** (one take of every Exp 1 model × focus
-condition: 10 AI models × 5 plus the 4 human conditions, which have no "a"; shuffled; the
+condition: 10 AI models × 5 plus the 4 human conditions, which have no "a"; takes
+counterbalanced and order pseudorandomized, see below; the
 arena's play screen, "Clip N of 54" and a progress bar; Back only
 within a clip) → **name and email** → **thank-you**. Declining consent sends nothing.
 
-- `POST /api/sona/session` (on consent) draws the block on the server from a random seed (503
-  unless it has exactly 54 clips) and stores it with the `?id=` (capped at 100 chars) and the
-  user agent in `sona_sessions`.
+- `POST /api/sona/session` (on consent) builds the block on the server (`buildSonaBlock` in
+  `lib/sona.ts`; 503 unless it has exactly 54 clips) and stores it with the `?id=` (capped at 100
+  chars), the user agent and the participant's rotation number in `sona_sessions`.
+  - **Takes** are counterbalanced (Latin-square rotation): each real session takes the next
+    number from `sona_next_rotation()`, and cell *i* (cells sorted) gets take
+    *(rotation + i) mod n_takes*. So every 5 participants hear each AI take once (Human: every
+    10), and one participant's takes are mixed. Debug sessions use a random rotation and draw no
+    number. Sessions abandoned after consent still use their number.
+  - **Order** is pseudorandom (Mix-style): shuffles from a random seed are redrawn until no model
+    plays twice in a row (so the human clips are never adjacent) and no focus condition plays
+    more than twice in a row. About 1 shuffle in 400 qualifies, about 1 ms per block.
 - `POST /api/sona/responses` saves one answer to `sona_responses` (404 unknown session, 409
   completed, 400 unless the clip is the block's clip at that `trialIndex`; the answer itself goes
   through the arena's `validateResponseInput`). A repeat is 200 `{duplicate: true}`. The page

@@ -8,6 +8,7 @@ import {
   getSonaContact,
   getSonaSession,
   insertSonaResponse,
+  nextSonaRotation,
 } from '../../lib/db/sona.ts';
 import type { SonaResponseRecord } from '../../lib/db/types.ts';
 import { assertLocalSupabase, uniq } from '../db.ts';
@@ -46,7 +47,18 @@ test('a session round-trips', async () => {
   assert.equal(s.debug, true);
   assert.equal(s.userAgent, 'node-test');
   assert.equal(s.completedAt, null);
+  assert.equal(s.rotation, null);
   assert.equal(await getSonaSession('00000000-0000-4000-8000-000000000000'), null);
+});
+
+test('the take rotation counts up one per call, and a session stores its number', async () => {
+  const a = await nextSonaRotation();
+  const b = await nextSonaRotation();
+  assert.ok(Number.isInteger(a) && a >= 0);
+  assert.equal(b, a + 1);
+  const id = await createSonaSession({ seed: 7, block: ['a.wav'], sonaId: uniq('sona'), userAgent: null, debug: false, rotation: b });
+  sessions.push(id);
+  assert.equal((await getSonaSession(id))?.rotation, b);
 });
 
 test('a repeated (session, trial_index) inserts nothing and keeps the first answer', async () => {
