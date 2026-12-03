@@ -9,6 +9,7 @@ import { modelsIn } from '../../lib/models.ts';
 import { loadAllClips } from '../../lib/stimuli.ts';
 import {
   backoffMs,
+  SONA_EXCLUDED_MODELS,
   buildSonaBlock,
   checkTrialClip,
   completionRedirectUrl,
@@ -28,17 +29,18 @@ import { writeTestWav } from '../fixtures/make-audio.ts';
 
 const all = loadAllClips();
 
-test('a SONA block is 54 Exp 1 clips covering every recorded model × condition exactly once', () => {
-  // 10 AI models × 5 conditions, plus Human's 4 (no "a" was recorded).
+test('a SONA block is 49 Exp 1 clips: every recorded model × condition once, without Grok TTS', () => {
+  // 9 AI models × 5 conditions (Grok TTS left out), plus Human's 4 (no "a" was recorded).
+  assert.deepEqual(SONA_EXCLUDED_MODELS, ['grok_tts']);
   const cells = new Set(
-    modelsIn(1).flatMap((m) => EXP1_CONDITIONS.filter((c) => !(m.key === 'human' && c === 'a')).map((c) => `${m.key}|${c}`))
+    modelsIn(1).filter((m) => !SONA_EXCLUDED_MODELS.includes(m.key)).flatMap((m) => EXP1_CONDITIONS.filter((c) => !(m.key === 'human' && c === 'a')).map((c) => `${m.key}|${c}`))
   );
   assert.equal(cells.size, SONA_TRIALS);
-  assert.equal(SONA_TRIALS, 54);
+  assert.equal(SONA_TRIALS, 49);
   for (const [rotation, seed] of [[0, 1], [1, 2], [7, 12345], [123, 2147483646]]) {
     const block = buildSonaBlock(all, rotation, seeded(seed));
     assert.equal(block.length, SONA_TRIALS);
-    assert.ok(block.every((c) => c.experiment === 1));
+    assert.ok(block.every((c) => c.experiment === 1 && c.provider !== 'grok_tts'));
     const seen = block.map(cellOf);
     assert.equal(new Set(seen).size, SONA_TRIALS, 'no cell twice');
     assert.deepEqual(new Set(seen), cells);
@@ -62,7 +64,7 @@ test('SONA takes are counterbalanced: every 5 participants hear each AI take onc
   }
   // Within one participant, a model's five conditions use five different takes.
   const one = buildSonaBlock(all, 3, seeded(9));
-  for (const m of modelsIn(1).filter((m) => m.key !== 'human')) {
+  for (const m of modelsIn(1).filter((m) => m.key !== 'human' && !SONA_EXCLUDED_MODELS.includes(m.key))) {
     assert.equal(new Set(one.filter((c) => c.provider === m.key).map((c) => c.take)).size, 5, m.key);
   }
 });
@@ -111,10 +113,10 @@ test('the completion URL replaces %SURVEY_CODE% with the URL-encoded SONA id', (
 });
 
 test('the time estimate: mean clip × trials + 15 s per trial, rounded up to minutes', () => {
-  // The survey's 54 trials: 54 × 1.9 + 54 × 15 = 912.6 s = 15.2 min → 16.
-  assert.equal(estimateMinutes([1.9, 1.9]), 16);
-  assert.equal(estimateMinutes([]), 16); // the 1.9 s fallback
-  assert.equal(estimateMinutes([NaN, -1, 0, Infinity]), 16);
+  // The survey's 49 trials: 49 × 1.9 + 49 × 15 = 828.1 s = 13.8 min → 14.
+  assert.equal(estimateMinutes([1.9, 1.9]), 14);
+  assert.equal(estimateMinutes([]), 14); // the 1.9 s fallback
+  assert.equal(estimateMinutes([NaN, -1, 0, Infinity]), 14);
   // 50 × 0.6 + 750 = 780 s = exactly 13 min.
   assert.equal(estimateMinutes([0.6], 50), 13);
   // 50 × 3 + 750 = 900 s = 15; a hair more rounds up.

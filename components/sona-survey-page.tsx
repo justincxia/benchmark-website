@@ -22,7 +22,7 @@ type Stage = 'instructions' | 'trials' | 'contact' | 'done';
 /** The survey's progress, kept in localStorage (SONA_STATE_KEY) so a reload resumes it. */
 interface Stored {
   sessionId: string;
-  /** Clip basenames in play order, as the server drew them (54, or 3 in debug). */
+  /** Clip basenames in play order, as the server drew them (49, or 3 in debug). */
   block: string[];
   /** The clip on screen (stage 'trials'): the number of clips answered so far. */
   index: number;

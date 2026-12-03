@@ -71,7 +71,7 @@ test('a repeated (session, trial_index) inserts nothing and keeps the first answ
   assert.deepEqual(data, { naturalness: 4, response_ms: 4000 });
 });
 
-test('the table takes trial indexes 0–53 and rejects 54', async () => {
+test('the table takes trial indexes 0–53 (room for the 49-clip survey) and rejects 54', async () => {
   const id = await session();
   await insertSonaResponse(answer(id, 53, 'y.wav'));
   await assert.rejects(insertSonaResponse(answer(id, 54, 'x.wav')), /check/i);

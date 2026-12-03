@@ -4,11 +4,16 @@
 
 import { cellOf, type ClipInfo } from './clips.ts';
 
-/** Clips per survey block: every Exp 1 model × focus condition once (10 AI models × 5, plus the
- *  4 human conditions; there is no human "a" recording). sona_responses checks trial_index < 54. */
-export const SONA_TRIALS = 54;
+/** Exp 1 models the survey leaves out (the arena and leaderboard keep them). */
+export const SONA_EXCLUDED_MODELS: readonly string[] = ['grok_tts'];
+
+/** Clips per survey block: every Exp 1 model × focus condition once, except SONA_EXCLUDED_MODELS
+ *  (9 AI models × 5, plus the 4 human conditions; there is no human "a" recording).
+ *  sona_responses accepts trial_index 0–53, so this may grow back to 54 without a migration. */
+export const SONA_TRIALS = 49;
 /**
- * A participant's block: every Exp 1 model × condition once, as buildBlock's is, but neither the
+ * A participant's block: every Exp 1 model × condition once (except SONA_EXCLUDED_MODELS), as
+ * buildBlock's is, but neither the
  * takes nor the order are left purely to chance.
  *
  * Takes are counterbalanced (a Latin-square rotation): with the cells sorted, cell i gets take
@@ -23,7 +28,7 @@ export const SONA_TRIALS = 54;
 export function buildSonaBlock<T extends ClipInfo>(clips: readonly T[], rotation: number, rnd: () => number): T[] {
   const byCell = new Map<string, T[]>();
   for (const c of clips) {
-    if (c.experiment !== 1) continue;
+    if (c.experiment !== 1 || SONA_EXCLUDED_MODELS.includes(c.provider)) continue;
     const takes = byCell.get(cellOf(c));
     if (takes) takes.push(c);
     else byCell.set(cellOf(c), [c]);
@@ -44,7 +49,7 @@ export function buildSonaBlock<T extends ClipInfo>(clips: readonly T[], rotation
   throw new Error(`no acceptable order in ${SONA_ORDER_MAX_ATTEMPTS} shuffles`);
 }
 
-/** Shuffles tried before buildSonaBlock gives up (about 1 in 400 is acceptable for 54 clips). */
+/** Shuffles tried before buildSonaBlock gives up (about 1 in 270 is acceptable for 49 clips). */
 export const SONA_ORDER_MAX_ATTEMPTS = 200_000;
 /** Longest run of one focus condition allowed in a row. */
 export const SONA_MAX_CONDITION_RUN = 2;

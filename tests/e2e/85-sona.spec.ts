@@ -49,8 +49,8 @@ async function debugSessionId(page: Page): Promise<string> {
   return id as string;
 }
 
-test('the e2e stimuli give a full 50-cell Experiment 1 block', async ({ page }) => {
-  // The server refuses (503) to start a session without exactly 50 clips.
+test('the e2e stimuli give a full 49-clip survey block', async ({ page }) => {
+  // The server refuses (503) to start a session without exactly 49 clips.
   const res = await page.request.post('/api/sona/session', { data: { debug: true, sonaId: 'CELLS' } });
   expect(res.status()).toBe(201);
   const body = await res.json();

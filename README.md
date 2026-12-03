@@ -163,16 +163,17 @@ stay), the page sets `<meta name="robots" content="noindex, nofollow">`, `next.c
 would advertise it). Post the link on SONA as `…/arena/sonasurvey?id=%SURVEY_CODE%`.
 
 Everything happens on the one URL: **consent** (`lib/sona-consent.ts`; "about N minutes" is the mean duration of the Exp 1
-WAVs, read from their headers, × 54 + 15 s per clip, rounded up — about 16) → **instructions**
+WAVs, read from their headers, × 49 + 15 s per clip, rounded up — about 14) → **instructions**
 (the arena's) and an **audio check** (a fixed Exp 2 human recording, never one of the trials; a
-generated tone if there is none) → **54 clips** (one take of every Exp 1 model × focus
-condition: 10 AI models × 5 plus the 4 human conditions, which have no "a"; takes
+generated tone if there is none) → **49 clips** (one take of every Exp 1 model × focus
+condition except Grok TTS, which the survey leaves out (`SONA_EXCLUDED_MODELS`; the arena and
+leaderboard keep it): 9 AI models × 5 plus the 4 human conditions, which have no "a"; takes
 counterbalanced and order pseudorandomized, see below; the
-arena's play screen, "Clip N of 54" and a progress bar; Back only
+arena's play screen, "Clip N of 49" and a progress bar; Back only
 within a clip) → **name and email** → **thank-you**. Declining consent sends nothing.
 
 - `POST /api/sona/session` (on consent) builds the block on the server (`buildSonaBlock` in
-  `lib/sona.ts`; 503 unless it has exactly 54 clips) and stores it with the `?id=` (capped at 100
+  `lib/sona.ts`; 503 unless it has exactly 49 clips) and stores it with the `?id=` (capped at 100
   chars), the user agent and the participant's rotation number in `sona_sessions`.
   - **Takes** are counterbalanced (Latin-square rotation): each real session takes the next
     number from `sona_next_rotation()`, and cell *i* (cells sorted) gets take
@@ -181,7 +182,7 @@ within a clip) → **name and email** → **thank-you**. Declining consent sends
     number. Sessions abandoned after consent still use their number.
   - **Order** is pseudorandom (Mix-style): shuffles from a random seed are redrawn until no model
     plays twice in a row (so the human clips are never adjacent) and no focus condition plays
-    more than twice in a row. About 1 shuffle in 400 qualifies, about 1 ms per block.
+    more than twice in a row. About 1 shuffle in 270 qualifies, about 1 ms per block.
 - `POST /api/sona/responses` saves one answer to `sona_responses` (404 unknown session, 409
   completed, 400 unless the clip is the block's clip at that `trialIndex`; the answer itself goes
   through the arena's `validateResponseInput`). A repeat is 200 `{duplicate: true}`. The page
@@ -197,7 +198,7 @@ within a clip) → **name and email** → **thank-you**. Declining consent sends
   sent there, with `%SURVEY_CODE%` replaced by their URL-encoded SONA id (only if the link had an
   `?id=`).
 - **Debug:** a debug session stores `debug = true` and keeps only the first 3 clips of the (still
-  validated) 54-clip block; the page shows the session id in a corner badge and counts "of 3".
+  validated) 49-clip block; the page shows the session id in a corner badge and counts "of 3".
   Locally (no `SONA_DEBUG_KEY`, not production) `?debug=1` starts one. On the live site set
   `SONA_DEBUG_KEY` (server env, at least 16 characters, e.g. `openssl rand -hex 16`) and open
   `/arena/sonasurvey?id=<code>&debug=<key>`; any other `?debug=` value, `1` included, gives the
