@@ -132,11 +132,17 @@ export function LeaderboardPage({
             <InfoHeading id="charts" title="Charts">
               The same numbers as the table, one chart per column, with the models ordered from highest to
               lowest. Percentages are drawn on a 0–100% scale and naturalness on the 1–5 rating scale.
+              {experiment === 1 &&
+                ' The last chart plots each model’s naturalness against its focus accuracy; its axes are fitted to the data and do not start at zero. Colour shows whether a model is text-to-speech (TTS) or speech-to-speech (STS), the checkboxes above it hide or show each type, and hovering over or clicking a point shows its details.'}
               {experiment === 2 &&
                 ' The Sentences menu beside the Interpretation accuracy column picks which sentences count towards accuracy, in the table and in these charts; naturalness always uses all five. The last chart plots each model’s naturalness against its interpretation accuracy; its axes are fitted to the data and do not start at zero. Colour shows whether a model is text-to-speech (TTS) or speech-to-speech (STS), a diamond marks the models whose prompts had commas marking where to pause (ElevenLabs, Hume and Grok TTS), the checkboxes above it hide or show each type, and hovering over or clicking a point shows its details.'}
             </InfoHeading>
             <ScoreCharts rows={rows} columns={columns} />
-            {experiment === 2 && <ScoreScatter rows={rows} x="exp2Nat" y="exp2Interp" />}
+            {experiment === 1 ? (
+              <ScoreScatter rows={rows} x="exp1Nat" y="exp1Focus" />
+            ) : (
+              <ScoreScatter rows={rows} x="exp2Nat" y="exp2Interp" cheatSheet />
+            )}
           </section>
         )}
 

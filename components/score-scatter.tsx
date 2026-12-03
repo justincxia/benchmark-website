@@ -22,10 +22,21 @@ const TYPE_LABEL: Record<ModelType, string> = {
  * One metric against another: a labelled point per model that has both values. The axes
  * are fitted to the data rather than starting at zero, so the spread between models shows,
  * and they stay put when a model type is hidden. Colour is the model type (TTS, STS, human);
- * a diamond marks a model whose Exp 2 prompt carried a comma "cheat sheet". Hovering or
+ * with `cheatSheet`, a diamond marks a model whose Exp 2 prompt carried a comma "cheat sheet". Hovering or
  * focusing a point shows its details; clicking pins them.
  */
-export function ScoreScatter({ rows, x, y }: { rows: MetricRow[]; x: MetricKey; y: MetricKey }) {
+export function ScoreScatter({
+  rows,
+  x,
+  y,
+  cheatSheet = false,
+}: {
+  rows: MetricRow[];
+  x: MetricKey;
+  y: MetricKey;
+  /** Mark the models whose Exp 2 prompts had the comma cheat sheet (Exp 2 only). */
+  cheatSheet?: boolean;
+}) {
   const { t, isDark } = useTheme();
   const [shown, setShown] = useState<ModelType[]>([...MODEL_TYPES]);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -37,7 +48,7 @@ export function ScoreScatter({ rows, x, y }: { rows: MetricRow[]; x: MetricKey; 
     .filter((r) => r.metrics[x].value !== null && r.metrics[y].value !== null)
     .map((r) => {
       const m = modelByKey(r.key);
-      return { row: r, type: m?.type ?? 'TTS', cheat: !!m?.exp2CheatSheet };
+      return { row: r, type: m?.type ?? 'TTS', cheat: cheatSheet && !!m?.exp2CheatSheet };
     });
   if (all.length === 0) return null;
 
@@ -162,7 +173,7 @@ export function ScoreScatter({ rows, x, y }: { rows: MetricRow[]; x: MetricKey; 
                   role="button"
                   tabIndex={0}
                   aria-pressed={pinned === p.row.key}
-                  aria-label={`${p.row.name}, ${p.type}${p.cheat ? ', cheat sheet' : ''}`}
+                  aria-label={`${p.row.name}, ${p.type}${cheatSheet ? (p.cheat ? ', cheat sheet' : ', no cheat sheet') : ''}`}
                   style={{ cursor: 'pointer', outline: 'none', opacity: dim ? 0.35 : 1, transition: 'opacity 120ms' }}
                   onMouseEnter={() => setHovered(p.row.key)}
                   onMouseLeave={() => setHovered((h) => (h === p.row.key ? null : h))}
@@ -214,9 +225,11 @@ export function ScoreScatter({ rows, x, y }: { rows: MetricRow[]; x: MetricKey; 
                 <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ background: color[active.type] }} />
                 {TYPE_LABEL[active.type]}
               </div>
-              <div style={{ color: t.mutedFg }}>
-                Cheat sheet: <span style={{ color: t.fg }}>{active.cheat ? 'yes (commas marked the pauses)' : 'no'}</span>
-              </div>
+              {cheatSheet && (
+                <div style={{ color: t.mutedFg }}>
+                  Cheat sheet: <span style={{ color: t.fg }}>{active.cheat ? 'yes (commas marked the pauses)' : 'no'}</span>
+                </div>
+              )}
               <div className="mt-1" style={{ fontFamily: MONO, fontSize: 12 }}>
                 {xDef.label}: {active.row.metrics[x].display}
                 <br />

@@ -19,17 +19,18 @@ const EXP2: Array<[key: string, name: string, interp: string, nat: string]> = [
 // Exp 1 metrics per model from seed/exp1_results.csv (the in-person sessions, built by
 // scripts/build-exp1-results.ts), matching TTS Focus Task/analyze_in_person.py.
 const EXP1: Array<[key: string, focus: string, nat: string, human: string]> = [
-  ['elevenlabs', '31.3%', '2.88', '18.8%'], // n=16
-  ['elevenlabs_v4', '44.4%', '2.22', '0.0%'], // n=9
-  ['gemini_tts', '20.0%', '2.90', '40.0%'], // n=10
-  ['gemini_live', '11.1%', '2.56', '22.2%'], // n=9
-  ['openai_tts', '46.7%', '2.47', '20.0%'], // n=15
-  ['openai_sts', '10.0%', '2.90', '40.0%'], // n=10
-  ['hume', '10.0%', '3.60', '70.0%'], // n=10
-  ['grok_tts', '23.1%', '1.77', '0.0%'], // n=13
-  ['grok_sts', '18.2%', '1.91', '18.2%'], // n=11
-  ['nova_sts', '50.0%', '2.67', '25.0%'], // n=12
-  ['human', '54.5%', '3.73', '100.0%'], // n=11
+  // In-person sessions plus the online SONA survey (seed/exp1_results.csv).
+  ['elevenlabs', '17.0%', '2.56', '25.0%'], // n=176
+  ['elevenlabs_v4', '30.8%', '2.60', '23.1%'], // n=169
+  ['gemini_tts', '32.9%', '2.74', '43.5%'], // n=170
+  ['gemini_live', '18.3%', '2.89', '49.1%'], // n=169
+  ['openai_tts', '26.3%', '2.63', '20.6%'], // n=175
+  ['openai_sts', '18.8%', '2.85', '38.8%'], // n=170
+  ['hume', '21.8%', '3.31', '67.6%'], // n=170
+  ['grok_tts', '18.5%', '2.38', '12.1%'], // n=173
+  ['grok_sts', '17.5%', '2.26', '12.3%'], // n=171
+  ['nova_sts', '34.9%', '2.66', '25.0%'], // n=172
+  ['human', '53.2%', '4.26', '97.9%'], // n=47
 ];
 
 test('page title and header are Prosody Bench, with no other branding', async ({ page }) => {
@@ -60,7 +61,7 @@ test('Experiment 2 shows the numbers computed from the seeded survey data', asyn
   await expect(page.getByTestId('no-data')).toHaveCount(0);
 });
 
-test('Experiment 1 shows the numbers from the in-person sessions', async ({ page }) => {
+test('Experiment 1 shows the numbers from the in-person and SONA sessions', async ({ page }) => {
   await page.goto('/leaderboard?exp=1');
   const rows = await rowOrder(page, 'lb');
   expect(rows).toHaveLength(11);
@@ -148,13 +149,17 @@ test('charts: one per column with data, bars ordered highest first; none without
       expect(a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3], `labels ${i} and ${j} overlap`).toBe(false);
     }
 
-  // Experiment 1 has a chart per column too, but no scatter.
+  // Experiment 1 has a chart per column too, and its own scatter (no cheat-sheet key).
   await page.goto('/leaderboard?exp=1');
   expect(await bars('exp1Focus')).toEqual([
-    'human', 'nova_sts', 'openai_tts', 'elevenlabs_v4', 'elevenlabs', 'grok_tts', 'gemini_tts', 'grok_sts', 'gemini_live', 'openai_sts', 'hume',
+    'human', 'nova_sts', 'gemini_tts', 'elevenlabs_v4', 'openai_tts', 'hume', 'openai_sts', 'grok_tts', 'gemini_live', 'grok_sts', 'elevenlabs',
   ]);
   expect((await bars('exp1Human')).slice(0, 2)).toEqual(['human', 'hume']);
-  await expect(page.getByTestId('scatter')).toHaveCount(0);
+  await expect(page.locator('[data-testid^="scatter-point-"]')).toHaveCount(11);
+  await expect(page.getByTestId('scatter')).toContainText('Naturalness against focus accuracy');
+  await expect(page.getByTestId('scatter-key')).not.toContainText('Cheat sheet');
+  await page.getByTestId('scatter-type-STS').uncheck();
+  await expect(page.locator('[data-testid^="scatter-point-"]')).toHaveCount(7);
 });
 
 test('acoustic plots: the picked model and sentence choose the image, and every image loads', async ({ page }) => {
