@@ -88,7 +88,8 @@ this directory):
 | `exp2_stimuli.csv` | `TTS MOS Task_copy/chunk_includes/stimuli_ambiguity_baseline.csv` |
 | `exp2_audio_sources.csv` | `TTS MOS Task_copy/chunk_includes/audio_sources.csv` |
 | `exp2_results.csv` | `TTS MOS Task_copy/summary.csv` (Exp 2 results) |
-| `exp1_results.csv` | *not yet collected* — drop the per-trial Exp 1 results here (or pass `--exp1=`) |
+| `exp1_sona_responses.csv` | export of the live `sona_responses` table (the online SONA survey) |
+| `exp1_results.csv` | built by `scripts/build-exp1-results.ts` from `TTS Focus Task/in_person_results/` plus `exp1_sona_responses.csv` |
 
 Exp 1 results have not been collected, so the Exp 1 columns show `—`. When the CSV exists
 (the output of `analyze_results.py` on the Focus survey's PCIbex export; columns per

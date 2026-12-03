@@ -207,8 +207,9 @@ function Exp1Description() {
         human is the share of trials where the listener answered Human. Attention-check trials are excluded.
       </p>
       <p style={{ margin: '10px 0 0' }}>
-        These results come from in-person lab sessions with 10 listeners, each hearing a sample of the recordings, so
-        every model has only 9 to 16 rated trials. Treat the differences between models as preliminary.
+        These results pool 42 listeners: 10 in in-person lab sessions, each hearing a sample of the recordings, and 32
+        in the online SONA survey, each hearing every model in every focus condition once. Each AI model has about 170
+        rated trials; the human recordings have about 50.
       </p>
     </>
   );

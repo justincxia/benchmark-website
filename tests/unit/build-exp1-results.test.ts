@@ -26,3 +26,22 @@ test('in-person sessions become a seedable Exp 1 CSV: pilot rows dropped, IDs pr
   assert.equal(rows[2].provider, 'human');
   assert.ok(!res.csv.includes('presentationOrder'));
 });
+
+test('a sona_responses export joins in: Exp 1 rows only, option text, stimulus paths', async () => {
+  const { SONA_HEADER } = await import('../../scripts/build-exp1-results.ts');
+  const sona = [
+    SONA_HEADER,
+    '13,fe388f72-aadd-4883-b95f-547ac8a2e0f5,0,1,gemini_tts,gemini_focus_molly_3.wav,molly,,3,2,Human,What did Molly mail?,Who mailed a melon?,,,3219,24559,2026-11-28 22:20:36+00',
+    '14,fe388f72-aadd-4883-b95f-547ac8a2e0f5,1,1,human,human_focus_broad_7.wav,broad,,7,5,Human,What happened?,What happened?,,,2000,9000,2026-11-28 22:21:00+00',
+    '15,fe388f72-aadd-4883-b95f-547ac8a2e0f5,2,2,hume,hume_ambiguity_x.wav,lisa_telescope,a,1,3,,,,A,A,2000,9000,2026-11-28 22:22:00+00',
+  ].join('\n');
+  const res = buildExp1Results([session('2')], new Set(), STIMULI, sona);
+  assert.deepEqual(res.sonaParticipants, ['sona-fe388f72']);
+  assert.equal(res.trials, 4);
+  const rows = parseExp1Results(res.csv, STIMULI).filter((r) => r.participant === 'sona-fe388f72');
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].naturalness, 2);
+  assert.equal(rows[0].audioFile, 'Gemini 3.1 Flash TTS Outputs/Focus/gemini_focus_molly_3.wav');
+  assert.equal(rows[0].trialNumber, 12);
+  assert.equal(rows[1].questionAnswered, 'What happened?');
+});
