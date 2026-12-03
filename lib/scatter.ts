@@ -39,7 +39,7 @@ const overlaps = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y <
 
 /**
  * Puts each point's label beside it without covering another label or point: tries right,
- * left, above, below, then the four diagonals, and takes the first free spot inside `bounds` (right if none is).
+ * left, above, below, then the four diagonals, and takes the first free spot inside `bounds` (else the first inside `bounds`, else right).
  */
 export function placeLabels(
   points: Array<{ x: number; y: number; text: string }>,
@@ -61,7 +61,10 @@ export function placeLabels(
     ];
     const inside = (b: Box) =>
       b.x >= bounds.x && b.x + b.w <= bounds.x + bounds.w && b.y >= bounds.y && b.y + b.h <= bounds.y + bounds.h;
-    const box = candidates.find((b) => inside(b) && !taken.some((o) => overlaps(b, o))) ?? candidates[0];
+    const box =
+      candidates.find((b) => inside(b) && !taken.some((o) => overlaps(b, o))) ??
+      candidates.find(inside) ??
+      candidates[0];
     taken.push(box);
     return { x: box.x, y: box.y + height - 5.5, box };
   });
