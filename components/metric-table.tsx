@@ -15,7 +15,10 @@ export function MetricTable({
   headerExtras,
   testId,
   nameLabel = 'Model',
+  marked,
 }: {
+  /** Row keys that get an asterisk after their name (explained in a note under the table). */
+  marked?: ReadonlySet<string>;
   /** Header of the first column. */
   nameLabel?: string;
   rows: MetricRow[];
@@ -69,14 +72,26 @@ export function MetricTable({
         </div>
 
         {shown.map((r) => (
-          <Row key={r.key} row={r} grid={grid} columns={columns} testId={testId} />
+          <Row key={r.key} row={r} grid={grid} columns={columns} testId={testId} marked={marked?.has(r.key) ?? false} />
         ))}
       </div>
     </div>
   );
 }
 
-function Row({ row, grid, columns, testId }: { row: MetricRow; grid: string; columns: MetricKey[]; testId: string }) {
+function Row({
+  row,
+  grid,
+  columns,
+  testId,
+  marked,
+}: {
+  row: MetricRow;
+  grid: string;
+  columns: MetricKey[];
+  testId: string;
+  marked: boolean;
+}) {
   const { t } = useTheme();
   const [hovered, setHovered] = useState(false);
   return (
@@ -87,7 +102,14 @@ function Row({ row, grid, columns, testId }: { row: MetricRow; grid: string; col
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="truncate text-[13.5px] font-semibold tracking-tight">{row.name}</div>
+      <div className="truncate text-[13.5px] font-semibold tracking-tight">
+        {row.name}
+        {marked && (
+          <span data-testid={`${testId}-${row.key}-marked`} title="Had a cheat sheet (see the note below the table)">
+            *
+          </span>
+        )}
+      </div>
       {columns.map((key) => (
         <div
           key={key}

@@ -23,8 +23,12 @@ import { MetricTable } from '@/components/metric-table';
 import { InfoHeading } from '@/components/info-heading';
 import { ScoreCharts } from '@/components/score-charts';
 import { ScoreScatter } from '@/components/score-scatter';
+import { MODELS } from '@/lib/models';
 import { PlotGallery } from '@/components/plot-gallery';
 import { ExampleClips, type ExampleClip } from '@/components/example-clips';
+
+/** Exp 2 models whose prompts had the comma cheat sheet, marked with * in the table. */
+const CHEAT_SHEET_MODELS: ReadonlySet<string> = new Set(MODELS.filter((m) => m.exp2CheatSheet).map((m) => m.key));
 
 const EXPERIMENTS: Array<{ id: View; title: string }> = [
   { id: 1, title: 'Experiment 1: Focus' },
@@ -119,7 +123,13 @@ export function LeaderboardPage({
                 ? { exp2Interp: <SentenceFilter sentences={sentences} counted={counted} onChange={setCounted} /> }
                 : undefined
             }
+            marked={experiment === 2 ? CHEAT_SHEET_MODELS : undefined}
           />
+          {experiment === 2 && (
+            <p data-testid="cheat-sheet-note" className="text-[12.5px]" style={{ margin: '8px 0 0', color: t.mutedFg }}>
+              * These models had a cheat sheet: commas in the prompt marked where to pause
+            </p>
+          )}
           {!anyData && (
             <p data-testid="no-data" className="text-[13.5px]" style={{ margin: '12px 0 0', color: t.mutedFg }}>
               This experiment has no results yet.
