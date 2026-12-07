@@ -273,8 +273,12 @@ function ListenerView({
 }) {
   const { t } = useTheme();
   const columns = metricsFor('listeners');
-  const c1 = counts ? Object.values(counts['1'])[0] : undefined;
-  const c2 = counts ? Object.values(counts['2'])[0] : undefined;
+  // A model listener's counts (every model heard the whole set), and the human listeners'.
+  const firstModel = (e: '1' | '2') =>
+    counts ? Object.entries(counts[e]).find(([k]) => k !== 'human')?.[1] : undefined;
+  const c1 = firstModel('1');
+  const c2 = firstModel('2');
+  const h1 = counts?.['1'].human;
   return (
     <>
       <section>
@@ -287,7 +291,10 @@ function ListenerView({
           <p style={{ margin: '0 0 10px' }}>
             <strong>Focus accuracy</strong> (Experiment 1 task): {c1 ? `${c1.recordings} human recordings` : 'human recordings'}{' '}
             of &ldquo;{EXP1_SENTENCE}&rdquo; in four conditions (broad, molly, mailed, melon); the model says which
-            question the sentence answers. Chance is 25%. There is no human-listener baseline for this task yet.
+            question the sentence answers. Chance is 25%. The human listeners are the Experiment 1 survey
+            listeners who heard these same recordings{h1 ? ` (${h1.n} trials from ${h1.runs} listeners, each hearing at most one recording per condition)` : ''};
+            they chose among five questions, so their extra option (&ldquo;How many melons did Molly mail?&rdquo;)
+            counts as wrong.
           </p>
           <p style={{ margin: '0 0 10px' }}>
             <strong>Interpretation accuracy</strong> (Experiment 2 task):{' '}
@@ -296,7 +303,7 @@ function ListenerView({
             Human listeners heard the same recordings and are shown for comparison.
           </p>
           <p style={{ margin: 0 }}>
-            Each model ran the whole set {c1?.runs ?? c2?.runs ?? 10} times (each human listener once); accuracy pools
+            Each model ran the whole set {c1?.runs ?? c2?.runs ?? 10} times (each Experiment 2 human listener heard it once); accuracy pools
             all runs, with the options in their original order. A score near chance often means the model gave
             nearly the same answer to every recording.
           </p>
