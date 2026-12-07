@@ -20,17 +20,17 @@ const EXP2: Array<[key: string, name: string, interp: string, nat: string]> = [
 // scripts/build-exp1-results.ts), matching TTS Focus Task/analyze_in_person.py.
 const EXP1: Array<[key: string, focus: string, nat: string, human: string]> = [
   // In-person sessions plus the online SONA survey (seed/exp1_results.csv).
-  ['elevenlabs', '17.0%', '2.56', '25.0%'], // n=176
-  ['elevenlabs_v4', '30.8%', '2.60', '23.1%'], // n=169
-  ['gemini_tts', '32.9%', '2.74', '43.5%'], // n=170
-  ['gemini_live', '18.3%', '2.89', '49.1%'], // n=169
-  ['openai_tts', '26.3%', '2.63', '20.6%'], // n=175
-  ['openai_sts', '18.8%', '2.85', '38.8%'], // n=170
-  ['hume', '21.8%', '3.31', '67.6%'], // n=170
+  ['elevenlabs', '18.3%', '2.56', '25.3%'], // n=241
+  ['elevenlabs_v4', '32.1%', '2.56', '20.1%'], // n=234
+  ['gemini_tts', '33.6%', '2.69', '40.4%'], // n=235
+  ['gemini_live', '20.9%', '2.86', '47.0%'], // n=234
+  ['openai_tts', '25.0%', '2.65', '19.2%'], // n=240
+  ['openai_sts', '20.0%', '2.91', '39.6%'], // n=235
+  ['hume', '23.8%', '3.32', '71.1%'], // n=235
   ['grok_tts', '18.5%', '2.38', '12.1%'], // n=173
-  ['grok_sts', '17.5%', '2.26', '12.3%'], // n=171
-  ['nova_sts', '34.9%', '2.66', '25.0%'], // n=172
-  ['human', '53.2%', '4.26', '97.9%'], // n=47
+  ['grok_sts', '17.8%', '2.42', '15.3%'], // n=236
+  ['nova_sts', '35.9%', '2.64', '24.9%'], // n=237
+  ['human', '56.6%', '4.12', '94.9%'], // n=99
 ];
 
 test('page title and header are Prosody Bench, with no other branding', async ({ page }) => {
@@ -152,7 +152,7 @@ test('charts: one per column with data, bars ordered highest first; none without
   // Experiment 1 has a chart per column too, and its own scatter (no cheat-sheet key).
   await page.goto('/leaderboard?exp=1');
   expect(await bars('exp1Focus')).toEqual([
-    'human', 'nova_sts', 'gemini_tts', 'elevenlabs_v4', 'openai_tts', 'hume', 'openai_sts', 'grok_tts', 'gemini_live', 'grok_sts', 'elevenlabs',
+    'human', 'nova_sts', 'gemini_tts', 'elevenlabs_v4', 'openai_tts', 'hume', 'gemini_live', 'openai_sts', 'grok_tts', 'elevenlabs', 'grok_sts',
   ]);
   expect((await bars('exp1Human')).slice(0, 2)).toEqual(['human', 'hume']);
   await expect(page.locator('[data-testid^="scatter-point-"]')).toHaveCount(11);

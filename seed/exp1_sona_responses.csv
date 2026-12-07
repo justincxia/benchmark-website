@@ -1635,3 +1635,640 @@ id,session_id,trial_index,experiment,model,clip,condition,variant,take,naturalne
 1646,25511045-0c53-41c9-911f-e2f6fab5fd74,51,1,nova_sts,nova_sonic_focus_melon_1.wav,melon,,1,4,Human,What did Molly mail?,What did Molly mail?,,,2280,13362,2026-12-03 04:32:56.749618+00
 1647,25511045-0c53-41c9-911f-e2f6fab5fd74,52,1,grok_sts,grok_sts_focus_a_4.wav,a,,4,1,AI,What happened?,How many melons did Molly mail?,,,1590,11553,2026-12-03 04:33:08.302983+00
 1648,25511045-0c53-41c9-911f-e2f6fab5fd74,53,1,human,human_focus_molly_2.wav,molly,,2,5,Human,Who mailed a melon?,Who mailed a melon?,,,1979,10969,2026-12-03 04:33:19.348873+00
+1649,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,0,1,elevenlabs,elevenlabs_focus_molly_4.wav,molly,,4,4,Human,What happened?,Who mailed a melon?,,,2580,31878,2026-12-03 18:31:42.831075+00
+1650,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,1,1,openai_tts,openai_focus_broad_5.wav,broad,,5,2,AI,What did Molly mail?,What happened?,,,2050,15861,2026-12-03 18:31:58.24276+00
+1651,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,2,1,gemini_live,gemini_live_focus_molly_4.wav,molly,,4,4,AI,What did Molly mail?,Who mailed a melon?,,,3060,17494,2026-12-03 18:32:15.859487+00
+1652,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,3,1,gemini_tts,gemini_focus_mailed_2.wav,mailed,,2,4,AI,What did Molly mail?,What did Molly do with the melon?,,,4540,13782,2026-12-03 18:32:29.465149+00
+1653,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,4,1,elevenlabs,elevenlabs_focus_broad_1.wav,broad,,1,4,AI,What happened?,What happened?,,,1440,12646,2026-12-03 18:32:42.110855+00
+1654,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,5,1,hume,hume_focus_a_4.wav,a,,4,5,Human,What did Molly do with the melon?,How many melons did Molly mail?,,,12826,25878,2026-12-03 18:33:08.046225+00
+1655,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,6,1,nova_sts,nova_sonic_focus_a_4.wav,a,,4,3,AI,What happened?,How many melons did Molly mail?,,,2200,11471,2026-12-03 18:33:19.504569+00
+1656,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,7,1,openai_sts,openai_sts_focus_molly_3.wav,molly,,3,3,AI,What happened?,Who mailed a melon?,,,2350,8806,2026-12-03 18:33:28.248298+00
+1657,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,8,1,gemini_tts,gemini_focus_a_5.wav,a,,5,3,Human,What happened?,How many melons did Molly mail?,,,6658,127550,2026-12-03 18:35:36.24363+00
+1658,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,9,1,openai_tts,openai_focus_mailed_1.wav,mailed,,1,2,AI,What happened?,What did Molly do with the melon?,,,1350,8406,2026-12-03 18:35:44.272586+00
+1659,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,10,1,elevenlabs_v4,elevenlabs_v4_focus_molly_4.wav,molly,,4,3,AI,Who mailed a melon?,Who mailed a melon?,,,4617,17982,2026-12-03 18:36:02.228469+00
+1660,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,11,1,human,human_focus_broad_5.wav,broad,,5,5,Human,What happened?,What happened?,,,1544,6662,2026-12-03 18:36:08.870778+00
+1661,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,12,1,gemini_tts,gemini_focus_broad_1.wav,broad,,1,3,Human,What happened?,What happened?,,,2880,10774,2026-12-03 18:36:19.649239+00
+1662,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,13,1,hume,hume_focus_molly_3.wav,molly,,3,5,Human,What happened?,Who mailed a melon?,,,6153,240534,2026-12-03 18:40:20.483467+00
+1663,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,14,1,openai_tts,openai_focus_melon_2.wav,melon,,2,2,AI,What happened?,What did Molly mail?,,,1650,7022,2026-12-03 18:40:27.247286+00
+1664,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,15,1,gemini_live,gemini_live_focus_broad_1.wav,broad,,1,4,AI,What did Molly mail?,What happened?,,,1990,12926,2026-12-03 18:40:40.13453+00
+1665,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,16,1,elevenlabs,elevenlabs_focus_a_5.wav,a,,5,4,Human,What did Molly mail?,How many melons did Molly mail?,,,6338,73038,2026-12-03 18:41:53.773031+00
+1666,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,17,1,grok_sts,grok_sts_focus_mailed_2.wav,mailed,,2,4,Human,What happened?,What did Molly do with the melon?,,,1677,7038,2026-12-03 18:42:00.222866+00
+1667,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,18,1,gemini_tts,gemini_focus_molly_4.wav,molly,,4,3,AI,Who mailed a melon?,Who mailed a melon?,,,3908,42623,2026-12-03 18:42:42.960891+00
+1668,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,19,1,nova_sts,nova_sonic_focus_mailed_1.wav,mailed,,1,3,AI,What did Molly mail?,What did Molly do with the melon?,,,2000,12782,2026-12-03 18:42:55.829821+00
+1669,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,20,1,hume,hume_focus_melon_2.wav,melon,,2,4,Human,What did Molly mail?,What did Molly mail?,,,3097,9062,2026-12-03 18:43:04.721374+00
+1670,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,21,1,openai_sts,openai_sts_focus_melon_2.wav,melon,,2,4,Human,How many melons did Molly mail?,What did Molly mail?,,,5334,15990,2026-12-03 18:43:20.689778+00
+1671,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,22,1,gemini_live,gemini_live_focus_mailed_2.wav,mailed,,2,4,AI,What did Molly mail?,What did Molly do with the melon?,,,1830,14334,2026-12-03 18:43:35.053234+00
+1672,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,23,1,elevenlabs,elevenlabs_focus_melon_3.wav,melon,,3,4,Human,What did Molly mail?,What did Molly mail?,,,2747,11438,2026-12-03 18:43:46.5466+00
+1673,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,24,1,openai_sts,openai_sts_focus_mailed_1.wav,mailed,,1,4,Human,What did Molly mail?,What did Molly do with the melon?,,,2000,8998,2026-12-03 18:43:55.464068+00
+1674,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,25,1,human,human_focus_melon_7.wav,melon,,7,5,Human,What did Molly mail?,What did Molly mail?,,,3558,10270,2026-12-03 18:44:05.717265+00
+1675,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,26,1,grok_sts,grok_sts_focus_broad_1.wav,broad,,1,4,Human,What did Molly mail?,What happened?,,,3188,21542,2026-12-03 18:44:27.270623+00
+1676,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,27,1,openai_tts,openai_focus_a_4.wav,a,,4,3,AI,What did Molly mail?,How many melons did Molly mail?,,,4530,16191,2026-12-03 18:44:43.462343+00
+1677,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,28,1,gemini_live,gemini_live_focus_melon_3.wav,melon,,3,3,Human,What did Molly mail?,What did Molly mail?,,,2280,10110,2026-12-03 18:44:53.719448+00
+1678,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,29,1,grok_sts,grok_sts_focus_melon_3.wav,melon,,3,2,AI,What did Molly mail?,What did Molly mail?,,,9540,56958,2026-12-03 18:45:50.665825+00
+1679,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,30,1,human,human_focus_molly_8.wav,molly,,8,5,Human,Who mailed a melon?,Who mailed a melon?,,,2250,7622,2026-12-03 18:45:58.155927+00
+1680,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,31,1,elevenlabs,elevenlabs_focus_mailed_2.wav,mailed,,2,4,AI,What happened?,What did Molly do with the melon?,,,2960,18398,2026-12-03 18:46:16.538755+00
+1681,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,32,1,nova_sts,nova_sonic_focus_molly_3.wav,molly,,3,4,AI,Who mailed a melon?,Who mailed a melon?,,,1720,7886,2026-12-03 18:46:24.482981+00
+1682,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,33,1,grok_sts,grok_sts_focus_molly_4.wav,molly,,4,3,AI,What happened?,Who mailed a melon?,,,1674,6670,2026-12-03 18:46:31.092335+00
+1683,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,34,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_2.wav,mailed,,2,4,AI,What did Molly mail?,What did Molly do with the melon?,,,3540,15614,2026-12-03 18:46:46.735652+00
+1684,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,35,1,nova_sts,nova_sonic_focus_broad_5.wav,broad,,5,4,AI,What did Molly mail?,What happened?,,,6600,21062,2026-12-03 18:47:07.873018+00
+1685,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,36,1,grok_sts,grok_sts_focus_a_5.wav,a,,5,2,AI,What did Molly mail?,How many melons did Molly mail?,,,1510,7022,2026-12-03 18:47:14.812501+00
+1686,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,37,1,gemini_tts,gemini_focus_melon_3.wav,melon,,3,4,AI,What did Molly mail?,What did Molly mail?,,,2120,10278,2026-12-03 18:47:25.09737+00
+1687,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,38,1,human,human_focus_mailed_6.wav,mailed,,6,5,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,2715,12911,2026-12-03 18:47:38.016885+00
+1688,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,39,1,openai_sts,openai_sts_focus_broad_5.wav,broad,,5,4,AI,What happened?,What happened?,,,1750,5413,2026-12-03 18:47:43.42764+00
+1689,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,40,1,openai_tts,openai_focus_molly_3.wav,molly,,3,3,AI,What happened?,Who mailed a melon?,,,1960,7094,2026-12-03 18:47:50.507347+00
+1690,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,41,1,elevenlabs_v4,elevenlabs_v4_focus_melon_3.wav,melon,,3,4,AI,What happened?,What did Molly mail?,,,1670,5870,2026-12-03 18:47:56.418986+00
+1691,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,42,1,hume,hume_focus_broad_5.wav,broad,,5,2,AI,What did Molly do with the melon?,What happened?,,,3653,12288,2026-12-03 18:48:08.723003+00
+1692,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,43,1,elevenlabs_v4,elevenlabs_v4_focus_a_5.wav,a,,5,4,AI,What happened?,How many melons did Molly mail?,,,1600,7622,2026-12-03 18:48:16.280236+00
+1693,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,44,1,hume,hume_focus_mailed_1.wav,mailed,,1,4,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,19027,46615,2026-12-03 18:49:03.14284+00
+1694,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,45,1,openai_sts,openai_sts_focus_a_4.wav,a,,4,3,AI,What happened?,How many melons did Molly mail?,,,1750,8254,2026-12-03 18:49:11.205147+00
+1695,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,46,1,gemini_live,gemini_live_focus_a_5.wav,a,,5,4,AI,What did Molly do with the melon?,How many melons did Molly mail?,,,1780,7534,2026-12-03 18:49:18.727709+00
+1696,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,47,1,nova_sts,nova_sonic_focus_melon_2.wav,melon,,2,4,AI,What did Molly mail?,What did Molly mail?,,,2280,13182,2026-12-03 18:49:31.874867+00
+1697,8d7be1e1-8d86-46ef-ae8c-801a5820b3b4,48,1,elevenlabs_v4,elevenlabs_v4_focus_broad_1.wav,broad,,1,4,AI,What happened?,What happened?,,,1748,7822,2026-12-03 18:49:39.708235+00
+1698,e74b455e-494f-4b9a-980c-0f744d1651f4,0,1,hume,hume_focus_broad_1.wav,broad,,1,2,Human,What did Molly do with the melon?,What happened?,,,5489,23211,2026-12-03 18:59:22.132458+00
+1699,e74b455e-494f-4b9a-980c-0f744d1651f4,1,1,human,human_focus_melon_8.wav,melon,,8,3,AI,What did Molly mail?,What did Molly mail?,,,2365,18161,2026-12-03 18:59:39.96798+00
+1700,e74b455e-494f-4b9a-980c-0f744d1651f4,2,1,gemini_tts,gemini_focus_melon_4.wav,melon,,4,2,AI,Who mailed a melon?,What did Molly mail?,,,2004,44395,2026-12-03 19:00:24.456904+00
+1701,e74b455e-494f-4b9a-980c-0f744d1651f4,3,1,hume,hume_focus_mailed_2.wav,mailed,,2,3,Human,Who mailed a melon?,What did Molly do with the melon?,,,7069,18780,2026-12-03 19:00:43.108054+00
+1702,e74b455e-494f-4b9a-980c-0f744d1651f4,4,1,nova_sts,nova_sonic_focus_molly_4.wav,molly,,4,2,AI,Who mailed a melon?,Who mailed a melon?,,,1720,34404,2026-12-03 19:01:17.648274+00
+1703,e74b455e-494f-4b9a-980c-0f744d1651f4,5,1,grok_sts,grok_sts_focus_broad_2.wav,broad,,2,4,AI,Who mailed a melon?,What happened?,,,1510,51073,2026-12-03 19:02:09.119709+00
+1704,e74b455e-494f-4b9a-980c-0f744d1651f4,6,1,nova_sts,nova_sonic_focus_a_5.wav,a,,5,2,AI,What did Molly mail?,How many melons did Molly mail?,,,2040,55881,2026-12-03 19:03:04.731186+00
+1705,e74b455e-494f-4b9a-980c-0f744d1651f4,7,1,elevenlabs_v4,elevenlabs_v4_focus_molly_5.wav,molly,,5,1,AI,Who mailed a melon?,Who mailed a melon?,,,3117,21030,2026-12-03 19:03:25.544408+00
+1706,e74b455e-494f-4b9a-980c-0f744d1651f4,8,1,grok_sts,grok_sts_focus_molly_5.wav,molly,,5,3,AI,How many melons did Molly mail?,Who mailed a melon?,,,3177,10699,2026-12-03 19:03:36.188946+00
+1707,e74b455e-494f-4b9a-980c-0f744d1651f4,9,1,nova_sts,nova_sonic_focus_melon_3.wav,melon,,3,4,Human,What did Molly mail?,What did Molly mail?,,,8959,88695,2026-12-03 19:05:05.179015+00
+1708,e74b455e-494f-4b9a-980c-0f744d1651f4,10,1,gemini_live,gemini_live_focus_broad_2.wav,broad,,2,2,AI,What did Molly do with the melon?,What happened?,,,3734,14389,2026-12-03 19:05:19.29284+00
+1709,e74b455e-494f-4b9a-980c-0f744d1651f4,11,1,human,human_focus_molly_9.wav,molly,,9,2,Human,Who mailed a melon?,Who mailed a melon?,,,1274,7425,2026-12-03 19:05:26.7129+00
+1710,e74b455e-494f-4b9a-980c-0f744d1651f4,12,1,gemini_live,gemini_live_focus_molly_5.wav,molly,,5,4,Human,What did Molly mail?,Who mailed a melon?,,,2290,10443,2026-12-03 19:05:37.233413+00
+1711,e74b455e-494f-4b9a-980c-0f744d1651f4,13,1,openai_sts,openai_sts_focus_mailed_2.wav,mailed,,2,3,AI,What did Molly do with the melon?,What did Molly do with the melon?,,,3895,22329,2026-12-03 19:05:59.528796+00
+1712,e74b455e-494f-4b9a-980c-0f744d1651f4,14,1,gemini_tts,gemini_focus_a_1.wav,a,,1,3,AI,What did Molly do with the melon?,How many melons did Molly mail?,,,2020,37296,2026-12-03 19:06:36.836588+00
+1713,e74b455e-494f-4b9a-980c-0f744d1651f4,15,1,gemini_live,gemini_live_focus_melon_4.wav,melon,,4,4,Human,Who mailed a melon?,What did Molly mail?,,,2230,8747,2026-12-03 19:06:45.552249+00
+1714,e74b455e-494f-4b9a-980c-0f744d1651f4,16,1,openai_sts,openai_sts_focus_broad_1.wav,broad,,1,5,Human,Who mailed a melon?,What happened?,,,2292,13063,2026-12-03 19:06:58.709977+00
+1715,e74b455e-494f-4b9a-980c-0f744d1651f4,17,1,openai_tts,openai_focus_broad_1.wav,broad,,1,2,AI,Who mailed a melon?,What happened?,,,2095,11279,2026-12-03 19:07:09.985406+00
+1716,e74b455e-494f-4b9a-980c-0f744d1651f4,18,1,human,human_focus_mailed_7.wav,mailed,,7,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,3619,56696,2026-12-03 19:08:06.686478+00
+1717,e74b455e-494f-4b9a-980c-0f744d1651f4,19,1,gemini_tts,gemini_focus_molly_5.wav,molly,,5,2,AI,What did Molly do with the melon?,Who mailed a melon?,,,2030,10313,2026-12-03 19:08:16.903661+00
+1718,e74b455e-494f-4b9a-980c-0f744d1651f4,20,1,gemini_live,gemini_live_focus_a_1.wav,a,,1,3,Human,Who mailed a melon?,How many melons did Molly mail?,,,6351,19112,2026-12-03 19:08:36.04376+00
+1719,e74b455e-494f-4b9a-980c-0f744d1651f4,21,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_3.wav,mailed,,3,3,AI,What did Molly do with the melon?,What did Molly do with the melon?,,,1870,27498,2026-12-03 19:09:03.715361+00
+1720,e74b455e-494f-4b9a-980c-0f744d1651f4,22,1,openai_tts,openai_focus_mailed_2.wav,mailed,,2,2,AI,Who mailed a melon?,What did Molly do with the melon?,,,1740,8930,2026-12-03 19:09:12.458662+00
+1721,e74b455e-494f-4b9a-980c-0f744d1651f4,23,1,elevenlabs,elevenlabs_focus_broad_2.wav,broad,,2,3,AI,Who mailed a melon?,What happened?,,,3200,47930,2026-12-03 19:10:00.597267+00
+1722,e74b455e-494f-4b9a-980c-0f744d1651f4,24,1,gemini_tts,gemini_focus_broad_2.wav,broad,,2,3,AI,What did Molly do with the melon?,What happened?,,,2480,9495,2026-12-03 19:10:09.953137+00
+1723,e74b455e-494f-4b9a-980c-0f744d1651f4,25,1,hume,hume_focus_a_5.wav,a,,5,3,Human,What did Molly do with the melon?,How many melons did Molly mail?,,,5830,19097,2026-12-03 19:10:29.36993+00
+1724,e74b455e-494f-4b9a-980c-0f744d1651f4,26,1,grok_sts,grok_sts_focus_a_1.wav,a,,1,1,AI,Who mailed a melon?,How many melons did Molly mail?,,,1594,11213,2026-12-03 19:10:40.236163+00
+1725,e74b455e-494f-4b9a-980c-0f744d1651f4,27,1,elevenlabs_v4,elevenlabs_v4_focus_melon_4.wav,melon,,4,3,AI,Who mailed a melon?,What did Molly mail?,,,1740,8712,2026-12-03 19:10:48.923568+00
+1726,e74b455e-494f-4b9a-980c-0f744d1651f4,28,1,human,human_focus_broad_6.wav,broad,,6,4,Human,Who mailed a melon?,What happened?,,,2493,11896,2026-12-03 19:11:00.859117+00
+1727,e74b455e-494f-4b9a-980c-0f744d1651f4,29,1,grok_sts,grok_sts_focus_mailed_3.wav,mailed,,3,3,AI,What did Molly do with the melon?,What did Molly do with the melon?,,,3500,64381,2026-12-03 19:12:05.535252+00
+1728,e74b455e-494f-4b9a-980c-0f744d1651f4,30,1,hume,hume_focus_melon_3.wav,melon,,3,4,Human,What did Molly do with the melon?,What did Molly mail?,,,2113,8544,2026-12-03 19:12:13.76795+00
+1729,e74b455e-494f-4b9a-980c-0f744d1651f4,31,1,elevenlabs,elevenlabs_focus_molly_5.wav,molly,,5,2,AI,Who mailed a melon?,Who mailed a melon?,,,3832,22529,2026-12-03 19:12:36.312668+00
+1730,e74b455e-494f-4b9a-980c-0f744d1651f4,32,1,openai_tts,openai_focus_melon_3.wav,melon,,3,2,AI,Who mailed a melon?,What did Molly mail?,,,1880,7547,2026-12-03 19:12:43.866115+00
+1731,e74b455e-494f-4b9a-980c-0f744d1651f4,33,1,openai_sts,openai_sts_focus_molly_4.wav,molly,,4,3,AI,What did Molly mail?,Who mailed a melon?,,,3996,12312,2026-12-03 19:12:56.160361+00
+1732,e74b455e-494f-4b9a-980c-0f744d1651f4,34,1,hume,hume_focus_molly_4.wav,molly,,4,4,Human,Who mailed a melon?,Who mailed a melon?,,,2765,10014,2026-12-03 19:13:06.243805+00
+1733,e74b455e-494f-4b9a-980c-0f744d1651f4,35,1,elevenlabs,elevenlabs_focus_a_1.wav,a,,1,2,Human,Who mailed a melon?,How many melons did Molly mail?,,,2380,11045,2026-12-03 19:13:17.388246+00
+1734,e74b455e-494f-4b9a-980c-0f744d1651f4,36,1,nova_sts,nova_sonic_focus_broad_1.wav,broad,,1,3,Human,Who mailed a melon?,What happened?,,,2440,44213,2026-12-03 19:14:01.633892+00
+1735,e74b455e-494f-4b9a-980c-0f744d1651f4,37,1,elevenlabs_v4,elevenlabs_v4_focus_broad_2.wav,broad,,2,2,AI,What did Molly do with the melon?,What happened?,,,1672,12329,2026-12-03 19:14:13.893211+00
+1736,e74b455e-494f-4b9a-980c-0f744d1651f4,38,1,gemini_tts,gemini_focus_mailed_3.wav,mailed,,3,3,AI,What did Molly do with the melon?,What did Molly do with the melon?,,,4936,18628,2026-12-03 19:14:32.42444+00
+1737,e74b455e-494f-4b9a-980c-0f744d1651f4,39,1,openai_tts,openai_focus_molly_4.wav,molly,,4,3,AI,Who mailed a melon?,Who mailed a melon?,,,2911,12679,2026-12-03 19:14:45.114733+00
+1738,e74b455e-494f-4b9a-980c-0f744d1651f4,40,1,openai_sts,openai_sts_focus_a_5.wav,a,,5,4,AI,What did Molly do with the melon?,How many melons did Molly mail?,,,5399,11279,2026-12-03 19:14:56.61099+00
+1739,e74b455e-494f-4b9a-980c-0f744d1651f4,41,1,elevenlabs,elevenlabs_focus_mailed_3.wav,mailed,,3,3,AI,Who mailed a melon?,What did Molly do with the melon?,,,1300,9366,2026-12-03 19:15:05.763883+00
+1740,e74b455e-494f-4b9a-980c-0f744d1651f4,42,1,openai_tts,openai_focus_a_5.wav,a,,5,3,AI,What did Molly do with the melon?,How many melons did Molly mail?,,,5123,22395,2026-12-03 19:15:28.31624+00
+1741,e74b455e-494f-4b9a-980c-0f744d1651f4,43,1,grok_sts,grok_sts_focus_melon_4.wav,melon,,4,1,AI,What did Molly do with the melon?,What did Molly mail?,,,1674,7963,2026-12-03 19:15:36.17049+00
+1742,e74b455e-494f-4b9a-980c-0f744d1651f4,44,1,elevenlabs,elevenlabs_focus_melon_4.wav,melon,,4,3,AI,How many melons did Molly mail?,What did Molly mail?,,,1220,8262,2026-12-03 19:15:44.420733+00
+1743,e74b455e-494f-4b9a-980c-0f744d1651f4,45,1,elevenlabs_v4,elevenlabs_v4_focus_a_1.wav,a,,1,2,AI,What did Molly do with the melon?,How many melons did Molly mail?,,,3280,9779,2026-12-03 19:15:54.218262+00
+1744,e74b455e-494f-4b9a-980c-0f744d1651f4,46,1,openai_sts,openai_sts_focus_melon_3.wav,melon,,3,3,AI,Who mailed a melon?,What did Molly mail?,,,1700,7547,2026-12-03 19:16:01.762257+00
+1745,e74b455e-494f-4b9a-980c-0f744d1651f4,47,1,nova_sts,nova_sonic_focus_mailed_2.wav,mailed,,2,2,AI,Who mailed a melon?,What did Molly do with the melon?,,,2360,8411,2026-12-03 19:16:11.136994+00
+1746,e74b455e-494f-4b9a-980c-0f744d1651f4,48,1,gemini_live,gemini_live_focus_mailed_3.wav,mailed,,3,3,AI,Who mailed a melon?,What did Molly do with the melon?,,,1610,8830,2026-12-03 19:16:18.964069+00
+1747,75266988-b76d-4d14-a887-b1d15966db44,0,1,human,human_focus_molly_10.wav,molly,,10,3,Human,What happened?,Who mailed a melon?,,,2172,40664,2026-12-03 20:03:54.994853+00
+1748,75266988-b76d-4d14-a887-b1d15966db44,1,1,hume,hume_focus_mailed_3.wav,mailed,,3,2,AI,What happened?,What did Molly do with the melon?,,,4503,21614,2026-12-03 20:04:16.208988+00
+1749,75266988-b76d-4d14-a887-b1d15966db44,2,1,openai_tts,openai_focus_broad_2.wav,broad,,2,3,AI,What happened?,What happened?,,,1650,12448,2026-12-03 20:04:28.57553+00
+1750,75266988-b76d-4d14-a887-b1d15966db44,3,1,grok_sts,grok_sts_focus_molly_1.wav,molly,,1,4,Human,What happened?,Who mailed a melon?,,,1750,13248,2026-12-03 20:04:41.884367+00
+1751,75266988-b76d-4d14-a887-b1d15966db44,4,1,elevenlabs,elevenlabs_focus_mailed_4.wav,mailed,,4,4,AI,What happened?,What did Molly do with the melon?,,,5276,28982,2026-12-03 20:05:10.997503+00
+1752,75266988-b76d-4d14-a887-b1d15966db44,5,1,nova_sts,nova_sonic_focus_melon_4.wav,melon,,4,1,AI,What happened?,What did Molly mail?,,,4800,22281,2026-12-03 20:05:33.090109+00
+1753,75266988-b76d-4d14-a887-b1d15966db44,6,1,openai_sts,openai_sts_focus_broad_2.wav,broad,,2,4,AI,What happened?,What happened?,,,3801,12581,2026-12-03 20:05:45.675222+00
+1754,75266988-b76d-4d14-a887-b1d15966db44,7,1,gemini_tts,gemini_focus_broad_3.wav,broad,,3,1,AI,What happened?,What happened?,,,2560,8381,2026-12-03 20:05:54.090773+00
+1755,75266988-b76d-4d14-a887-b1d15966db44,8,1,elevenlabs_v4,elevenlabs_v4_focus_molly_1.wav,molly,,1,1,AI,Who mailed a melon?,Who mailed a melon?,,,1550,11865,2026-12-03 20:06:05.932136+00
+1756,75266988-b76d-4d14-a887-b1d15966db44,9,1,openai_sts,openai_sts_focus_melon_4.wav,melon,,4,2,AI,What happened?,What did Molly mail?,,,1800,8448,2026-12-03 20:06:14.376643+00
+1757,75266988-b76d-4d14-a887-b1d15966db44,10,1,gemini_live,gemini_live_focus_a_2.wav,a,,2,2,Human,What happened?,How many melons did Molly mail?,,,1560,7748,2026-12-03 20:06:22.141115+00
+1758,75266988-b76d-4d14-a887-b1d15966db44,11,1,grok_sts,grok_sts_focus_a_2.wav,a,,2,4,Human,What happened?,How many melons did Molly mail?,,,1750,8348,2026-12-03 20:06:30.550409+00
+1759,75266988-b76d-4d14-a887-b1d15966db44,12,1,gemini_tts,gemini_focus_melon_5.wav,melon,,5,2,Human,What happened?,What did Molly mail?,,,2160,14831,2026-12-03 20:06:45.372723+00
+1760,75266988-b76d-4d14-a887-b1d15966db44,13,1,openai_sts,openai_sts_focus_molly_5.wav,molly,,5,2,Human,What happened?,Who mailed a melon?,,,1950,9815,2026-12-03 20:06:55.122834+00
+1761,75266988-b76d-4d14-a887-b1d15966db44,14,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_4.wav,mailed,,4,2,AI,What happened?,What did Molly do with the melon?,,,1760,12415,2026-12-03 20:07:07.760812+00
+1762,75266988-b76d-4d14-a887-b1d15966db44,15,1,openai_tts,openai_focus_mailed_3.wav,mailed,,3,2,AI,What happened?,What did Molly do with the melon?,,,3840,14548,2026-12-03 20:07:22.082756+00
+1763,75266988-b76d-4d14-a887-b1d15966db44,16,1,grok_sts,grok_sts_focus_melon_5.wav,melon,,5,5,AI,What happened?,What did Molly mail?,,,4762,12998,2026-12-03 20:07:35.091397+00
+1764,75266988-b76d-4d14-a887-b1d15966db44,17,1,elevenlabs,elevenlabs_focus_a_2.wav,a,,2,2,Human,What happened?,How many melons did Molly mail?,,,2236,13331,2026-12-03 20:07:48.428384+00
+1765,75266988-b76d-4d14-a887-b1d15966db44,18,1,hume,hume_focus_molly_5.wav,molly,,5,3,Human,What happened?,Who mailed a melon?,,,1647,9931,2026-12-03 20:07:58.426854+00
+1766,75266988-b76d-4d14-a887-b1d15966db44,19,1,elevenlabs_v4,elevenlabs_v4_focus_melon_5.wav,melon,,5,2,Human,What happened?,What did Molly mail?,,,1710,9382,2026-12-03 20:08:07.784497+00
+1767,75266988-b76d-4d14-a887-b1d15966db44,20,1,gemini_tts,gemini_focus_a_2.wav,a,,2,1,AI,What happened?,How many melons did Molly mail?,,,1960,7115,2026-12-03 20:08:14.849372+00
+1768,75266988-b76d-4d14-a887-b1d15966db44,21,1,elevenlabs,elevenlabs_focus_molly_1.wav,molly,,1,3,Human,What happened?,Who mailed a melon?,,,1320,14815,2026-12-03 20:08:29.732997+00
+1769,75266988-b76d-4d14-a887-b1d15966db44,22,1,human,human_focus_mailed_8.wav,mailed,,8,2,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,2342,11198,2026-12-03 20:08:40.875304+00
+1770,75266988-b76d-4d14-a887-b1d15966db44,23,1,openai_sts,openai_sts_focus_a_1.wav,a,,1,3,AI,Who mailed a melon?,How many melons did Molly mail?,,,1850,13698,2026-12-03 20:08:54.560655+00
+1771,75266988-b76d-4d14-a887-b1d15966db44,24,1,nova_sts,nova_sonic_focus_mailed_3.wav,mailed,,3,4,AI,What happened?,What did Molly do with the melon?,,,4398,16181,2026-12-03 20:09:10.778424+00
+1772,75266988-b76d-4d14-a887-b1d15966db44,25,1,human,human_focus_broad_7.wav,broad,,7,1,Human,What happened?,What happened?,,,2989,10815,2026-12-03 20:09:21.652061+00
+1773,75266988-b76d-4d14-a887-b1d15966db44,26,1,nova_sts,nova_sonic_focus_broad_2.wav,broad,,2,2,Human,What happened?,What happened?,,,2400,9414,2026-12-03 20:09:30.986108+00
+1774,75266988-b76d-4d14-a887-b1d15966db44,27,1,human,human_focus_melon_9.wav,melon,,9,4,Human,What happened?,What did Molly mail?,,,1201,9832,2026-12-03 20:09:40.812677+00
+1775,75266988-b76d-4d14-a887-b1d15966db44,28,1,gemini_live,gemini_live_focus_melon_5.wav,melon,,5,2,AI,What did Molly mail?,What did Molly mail?,,,1920,13182,2026-12-03 20:09:54.016071+00
+1776,75266988-b76d-4d14-a887-b1d15966db44,29,1,grok_sts,grok_sts_focus_mailed_4.wav,mailed,,4,4,AI,What happened?,What did Molly do with the melon?,,,1670,6765,2026-12-03 20:10:00.842296+00
+1777,75266988-b76d-4d14-a887-b1d15966db44,30,1,nova_sts,nova_sonic_focus_a_1.wav,a,,1,2,Human,Who mailed a melon?,How many melons did Molly mail?,,,2080,13781,2026-12-03 20:10:14.610015+00
+1778,75266988-b76d-4d14-a887-b1d15966db44,31,1,elevenlabs_v4,elevenlabs_v4_focus_broad_3.wav,broad,,3,3,Human,What happened?,What happened?,,,1920,14548,2026-12-03 20:10:29.112109+00
+1779,75266988-b76d-4d14-a887-b1d15966db44,32,1,openai_sts,openai_sts_focus_mailed_3.wav,mailed,,3,3,Human,What happened?,What did Molly do with the melon?,,,2400,9831,2026-12-03 20:10:38.942906+00
+1780,75266988-b76d-4d14-a887-b1d15966db44,33,1,hume,hume_focus_broad_2.wav,broad,,2,2,Human,What happened?,What happened?,,,2707,10064,2026-12-03 20:10:48.994691+00
+1781,75266988-b76d-4d14-a887-b1d15966db44,34,1,elevenlabs,elevenlabs_focus_broad_3.wav,broad,,3,3,Human,What happened?,What happened?,,,2560,13065,2026-12-03 20:11:02.090411+00
+1782,75266988-b76d-4d14-a887-b1d15966db44,35,1,hume,hume_focus_a_1.wav,a,,1,3,Human,What happened?,How many melons did Molly mail?,,,4833,22515,2026-12-03 20:11:24.631414+00
+1783,75266988-b76d-4d14-a887-b1d15966db44,36,1,gemini_live,gemini_live_focus_mailed_4.wav,mailed,,4,1,Human,What happened?,What did Molly do with the melon?,,,1990,8898,2026-12-03 20:11:33.473718+00
+1784,75266988-b76d-4d14-a887-b1d15966db44,37,1,openai_tts,openai_focus_a_1.wav,a,,1,4,AI,What happened?,How many melons did Molly mail?,,,1740,12665,2026-12-03 20:11:46.25516+00
+1785,75266988-b76d-4d14-a887-b1d15966db44,38,1,elevenlabs,elevenlabs_focus_melon_5.wav,melon,,5,4,AI,What happened?,What did Molly mail?,,,1290,10082,2026-12-03 20:11:56.437945+00
+1786,75266988-b76d-4d14-a887-b1d15966db44,39,1,gemini_live,gemini_live_focus_broad_3.wav,broad,,3,1,AI,What happened?,What happened?,,,7478,43348,2026-12-03 20:12:39.755125+00
+1787,75266988-b76d-4d14-a887-b1d15966db44,40,1,hume,hume_focus_melon_4.wav,melon,,4,1,Human,What did Molly do with the melon?,What did Molly mail?,,,2537,10530,2026-12-03 20:12:50.122405+00
+1788,75266988-b76d-4d14-a887-b1d15966db44,41,1,gemini_live,gemini_live_focus_molly_1.wav,molly,,1,3,AI,What happened?,Who mailed a melon?,,,1850,23681,2026-12-03 20:13:13.878574+00
+1789,75266988-b76d-4d14-a887-b1d15966db44,42,1,nova_sts,nova_sonic_focus_molly_5.wav,molly,,5,3,AI,Who mailed a melon?,Who mailed a melon?,,,1960,10615,2026-12-03 20:13:24.434502+00
+1790,75266988-b76d-4d14-a887-b1d15966db44,43,1,elevenlabs_v4,elevenlabs_v4_focus_a_2.wav,a,,2,4,Human,What happened?,How many melons did Molly mail?,,,1570,9498,2026-12-03 20:13:33.903067+00
+1791,75266988-b76d-4d14-a887-b1d15966db44,44,1,gemini_tts,gemini_focus_mailed_4.wav,mailed,,4,3,Human,What did Molly mail?,What did Molly do with the melon?,,,2180,14848,2026-12-03 20:13:48.793294+00
+1792,75266988-b76d-4d14-a887-b1d15966db44,45,1,openai_tts,openai_focus_molly_5.wav,molly,,5,4,AI,What happened?,Who mailed a melon?,,,1350,8798,2026-12-03 20:13:57.58451+00
+1793,75266988-b76d-4d14-a887-b1d15966db44,46,1,gemini_tts,gemini_focus_molly_1.wav,molly,,1,2,Human,Who mailed a melon?,Who mailed a melon?,,,1710,7582,2026-12-03 20:14:05.197163+00
+1794,75266988-b76d-4d14-a887-b1d15966db44,47,1,openai_tts,openai_focus_melon_4.wav,melon,,4,5,AI,What happened?,What did Molly mail?,,,3020,11265,2026-12-03 20:14:16.469822+00
+1795,75266988-b76d-4d14-a887-b1d15966db44,48,1,grok_sts,grok_sts_focus_broad_3.wav,broad,,3,5,Human,What happened?,What happened?,,,3180,12248,2026-12-03 20:14:28.72086+00
+1796,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,0,1,grok_sts,grok_sts_focus_melon_1.wav,melon,,1,2,AI,Who mailed a melon?,What did Molly mail?,,,1590,17344,2026-12-03 20:23:45.761299+00
+1797,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,1,1,nova_sts,nova_sonic_focus_mailed_4.wav,mailed,,4,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,2400,21927,2026-12-03 20:24:06.706542+00
+1798,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,2,1,gemini_live,gemini_live_focus_broad_4.wav,broad,,4,3,AI,Who mailed a melon?,What happened?,,,1700,11878,2026-12-03 20:24:18.58314+00
+1799,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,3,1,hume,hume_focus_molly_1.wav,molly,,1,4,Human,Who mailed a melon?,Who mailed a melon?,,,3856,10114,2026-12-03 20:24:28.634363+00
+1800,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,4,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_5.wav,mailed,,5,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,1880,7745,2026-12-03 20:24:36.497563+00
+1801,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,5,1,nova_sts,nova_sonic_focus_broad_3.wav,broad,,3,2,AI,Who mailed a melon?,What happened?,,,2944,8713,2026-12-03 20:24:45.02402+00
+1802,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,6,1,elevenlabs_v4,elevenlabs_v4_focus_a_3.wav,a,,3,1,AI,Who mailed a melon?,How many melons did Molly mail?,,,1630,8644,2026-12-03 20:24:53.673413+00
+1803,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,7,1,elevenlabs,elevenlabs_focus_broad_4.wav,broad,,4,1,AI,Who mailed a melon?,What happened?,,,1360,6565,2026-12-03 20:25:00.330463+00
+1804,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,8,1,openai_sts,openai_sts_focus_molly_1.wav,molly,,1,1,AI,Who mailed a melon?,Who mailed a melon?,,,2000,6261,2026-12-03 20:25:06.533547+00
+1805,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,9,1,hume,hume_focus_a_2.wav,a,,2,4,Human,Who mailed a melon?,How many melons did Molly mail?,,,2865,7863,2026-12-03 20:25:14.408566+00
+1806,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,10,1,gemini_live,gemini_live_focus_melon_1.wav,melon,,1,2,AI,Who mailed a melon?,What did Molly mail?,,,1900,6912,2026-12-03 20:25:21.31349+00
+1807,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,11,1,grok_sts,grok_sts_focus_mailed_5.wav,mailed,,5,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,1750,5963,2026-12-03 20:25:27.316062+00
+1808,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,12,1,elevenlabs_v4,elevenlabs_v4_focus_molly_2.wav,molly,,2,1,AI,Who mailed a melon?,Who mailed a melon?,,,1570,5879,2026-12-03 20:25:33.143574+00
+1809,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,13,1,gemini_live,gemini_live_focus_mailed_5.wav,mailed,,5,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,1730,6879,2026-12-03 20:25:40.010586+00
+1810,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,14,1,openai_sts,openai_sts_focus_a_2.wav,a,,2,1,AI,Who mailed a melon?,How many melons did Molly mail?,,,1750,5731,2026-12-03 20:25:45.789484+00
+1811,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,15,1,elevenlabs,elevenlabs_focus_melon_1.wav,melon,,1,1,AI,Who mailed a melon?,What did Molly mail?,,,1220,5445,2026-12-03 20:25:51.209549+00
+1812,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,16,1,hume,hume_focus_mailed_4.wav,mailed,,4,4,Human,Who mailed a melon?,What did Molly do with the melon?,,,2946,7098,2026-12-03 20:25:58.337634+00
+1813,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,17,1,openai_tts,openai_focus_melon_5.wav,melon,,5,4,Human,Who mailed a melon?,What did Molly mail?,,,1630,6516,2026-12-03 20:26:04.85553+00
+1814,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,18,1,human,human_focus_molly_1.wav,molly,,1,5,Human,Who mailed a melon?,Who mailed a melon?,,,1737,6081,2026-12-03 20:26:10.935752+00
+1815,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,19,1,gemini_live,gemini_live_focus_molly_2.wav,molly,,2,2,AI,Who mailed a melon?,Who mailed a melon?,,,1610,6827,2026-12-03 20:26:17.753643+00
+1816,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,20,1,gemini_tts,gemini_focus_broad_4.wav,broad,,4,1,AI,Who mailed a melon?,What happened?,,,2480,6212,2026-12-03 20:26:23.973249+00
+1817,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,21,1,elevenlabs,elevenlabs_focus_molly_2.wav,molly,,2,1,AI,Who mailed a melon?,Who mailed a melon?,,,1240,6649,2026-12-03 20:26:30.628331+00
+1818,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,22,1,hume,hume_focus_broad_3.wav,broad,,3,5,Human,Who mailed a melon?,What happened?,,,2346,7680,2026-12-03 20:26:38.291982+00
+1819,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,23,1,human,human_focus_mailed_9.wav,mailed,,9,5,Human,Who mailed a melon?,What did Molly do with the melon?,,,1330,6562,2026-12-03 20:26:44.882999+00
+1820,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,24,1,gemini_tts,gemini_focus_mailed_5.wav,mailed,,5,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,2200,7162,2026-12-03 20:26:52.013977+00
+1821,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,25,1,openai_tts,openai_focus_broad_3.wav,broad,,3,1,AI,Who mailed a melon?,What happened?,,,3150,7630,2026-12-03 20:26:59.712687+00
+1822,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,26,1,nova_sts,nova_sonic_focus_a_2.wav,a,,2,1,AI,Who mailed a melon?,How many melons did Molly mail?,,,2080,7395,2026-12-03 20:27:07.06415+00
+1823,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,27,1,openai_tts,openai_focus_a_2.wav,a,,2,1,AI,Who mailed a melon?,How many melons did Molly mail?,,,1540,6847,2026-12-03 20:27:13.921129+00
+1824,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,28,1,gemini_tts,gemini_focus_melon_1.wav,melon,,1,1,AI,Who mailed a melon?,What did Molly mail?,,,2140,7395,2026-12-03 20:27:21.339112+00
+1825,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,29,1,nova_sts,nova_sonic_focus_melon_5.wav,melon,,5,1,AI,Who mailed a melon?,What did Molly mail?,,,2400,7629,2026-12-03 20:27:29.265434+00
+1826,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,30,1,openai_sts,openai_sts_focus_mailed_4.wav,mailed,,4,2,AI,Who mailed a melon?,What did Molly do with the melon?,,,1950,7447,2026-12-03 20:27:36.392507+00
+1827,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,31,1,grok_sts,grok_sts_focus_a_3.wav,a,,3,3,AI,Who mailed a melon?,How many melons did Molly mail?,,,1590,6862,2026-12-03 20:27:43.276965+00
+1828,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,32,1,human,human_focus_melon_10.wav,melon,,10,5,Human,Who mailed a melon?,What did Molly mail?,,,1168,6564,2026-12-03 20:27:49.858505+00
+1829,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,33,1,gemini_tts,gemini_focus_a_3.wav,a,,3,3,AI,Who mailed a melon?,How many melons did Molly mail?,,,2080,6696,2026-12-03 20:27:56.552825+00
+1830,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,34,1,nova_sts,nova_sonic_focus_molly_1.wav,molly,,1,1,AI,Who mailed a melon?,Who mailed a melon?,,,1640,6497,2026-12-03 20:28:03.057682+00
+1831,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,35,1,elevenlabs_v4,elevenlabs_v4_focus_melon_1.wav,melon,,1,1,AI,Who mailed a melon?,What did Molly mail?,,,1720,9861,2026-12-03 20:28:12.937425+00
+1832,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,36,1,gemini_live,gemini_live_focus_a_3.wav,a,,3,3,Human,What did Molly do with the melon?,How many melons did Molly mail?,,,1870,10479,2026-12-03 20:28:23.423395+00
+1833,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,37,1,elevenlabs,elevenlabs_focus_mailed_5.wav,mailed,,5,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,1310,7196,2026-12-03 20:28:30.587849+00
+1834,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,38,1,openai_sts,openai_sts_focus_broad_3.wav,broad,,3,1,AI,Who mailed a melon?,What happened?,,,2150,7730,2026-12-03 20:28:38.309097+00
+1835,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,39,1,elevenlabs,elevenlabs_focus_a_3.wav,a,,3,1,AI,Who mailed a melon?,How many melons did Molly mail?,,,1120,16946,2026-12-03 20:28:55.330418+00
+1836,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,40,1,grok_sts,grok_sts_focus_broad_4.wav,broad,,4,1,AI,Who mailed a melon?,What happened?,,,1750,5730,2026-12-03 20:29:01.225523+00
+1837,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,41,1,hume,hume_focus_melon_5.wav,melon,,5,4,Human,Who mailed a melon?,What did Molly mail?,,,2256,6196,2026-12-03 20:29:07.188379+00
+1838,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,42,1,openai_tts,openai_focus_molly_1.wav,molly,,1,2,AI,Who mailed a melon?,Who mailed a melon?,,,2170,6779,2026-12-03 20:29:14.017787+00
+1839,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,43,1,grok_sts,grok_sts_focus_molly_2.wav,molly,,2,3,AI,Who mailed a melon?,Who mailed a melon?,,,1599,5979,2026-12-03 20:29:19.98766+00
+1840,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,44,1,openai_sts,openai_sts_focus_melon_5.wav,melon,,5,3,Human,Who mailed a melon?,What did Molly mail?,,,1950,6780,2026-12-03 20:29:26.787589+00
+1841,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,45,1,elevenlabs_v4,elevenlabs_v4_focus_broad_4.wav,broad,,4,1,AI,Who mailed a melon?,What happened?,,,1760,5546,2026-12-03 20:29:32.317885+00
+1842,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,46,1,gemini_tts,gemini_focus_molly_2.wav,molly,,2,2,AI,Who mailed a melon?,Who mailed a melon?,,,1760,7730,2026-12-03 20:29:40.034523+00
+1843,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,47,1,openai_tts,openai_focus_mailed_4.wav,mailed,,4,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,2954,7530,2026-12-03 20:29:47.547213+00
+1844,7c4b26c9-b1f9-4ee5-b4ef-1863e74dc140,48,1,human,human_focus_broad_8.wav,broad,,8,5,Human,Who mailed a melon?,What happened?,,,1847,6595,2026-12-03 20:29:54.161311+00
+1845,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,0,1,hume,hume_focus_melon_1.wav,melon,,1,2,AI,What did Molly mail?,What did Molly mail?,,,5170,29276,2026-12-03 21:32:14.15712+00
+1846,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,1,1,human,human_focus_melon_1.wav,melon,,1,4,Human,What did Molly mail?,What did Molly mail?,,,1627,22210,2026-12-03 21:32:36.139323+00
+1847,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,2,1,nova_sts,nova_sonic_focus_molly_2.wav,molly,,2,2,AI,Who mailed a melon?,Who mailed a melon?,,,1960,10320,2026-12-03 21:32:46.718823+00
+1848,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,3,1,gemini_tts,gemini_focus_a_4.wav,a,,4,2,AI,What happened?,How many melons did Molly mail?,,,1900,13141,2026-12-03 21:32:59.750519+00
+1849,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,4,1,human,human_focus_mailed_10.wav,mailed,,10,4,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,2572,14507,2026-12-03 21:33:14.141053+00
+1850,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,5,1,gemini_live,gemini_live_focus_mailed_1.wav,mailed,,1,2,AI,What did Molly do with the melon?,What did Molly do with the melon?,,,2180,11090,2026-12-03 21:33:25.178962+00
+1851,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,6,1,gemini_tts,gemini_focus_melon_2.wav,melon,,2,2,AI,What did Molly mail?,What did Molly mail?,,,2160,12550,2026-12-03 21:33:37.762365+00
+1852,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,7,1,gemini_live,gemini_live_focus_molly_3.wav,molly,,3,3,AI,What did Molly mail?,Who mailed a melon?,,,1940,10007,2026-12-03 21:33:47.728248+00
+1853,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,8,1,grok_sts,grok_sts_focus_melon_2.wav,melon,,2,2,AI,What happened?,What did Molly mail?,,,1594,8674,2026-12-03 21:33:56.382691+00
+1854,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,9,1,human,human_focus_molly_2.wav,molly,,2,5,Human,Who mailed a melon?,Who mailed a melon?,,,1979,9289,2026-12-03 21:34:05.720024+00
+1855,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,10,1,elevenlabs,elevenlabs_focus_melon_2.wav,melon,,2,2,AI,What happened?,What did Molly mail?,,,1250,7641,2026-12-03 21:34:13.317174+00
+1856,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,11,1,nova_sts,nova_sonic_focus_a_3.wav,a,,3,2,AI,What happened?,How many melons did Molly mail?,,,2080,8627,2026-12-03 21:34:21.95143+00
+1857,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,12,1,openai_tts,openai_focus_molly_2.wav,molly,,2,2,AI,Who mailed a melon?,Who mailed a melon?,,,1530,11112,2026-12-03 21:34:33.070475+00
+1858,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,13,1,elevenlabs,elevenlabs_focus_broad_5.wav,broad,,5,1,AI,What happened?,What happened?,,,2720,322218,2026-12-03 21:39:55.742246+00
+1859,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,14,1,gemini_live,gemini_live_focus_broad_5.wav,broad,,5,2,AI,What happened?,What happened?,,,2160,10176,2026-12-03 21:40:06.494153+00
+1860,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,15,1,elevenlabs,elevenlabs_focus_a_4.wav,a,,4,2,AI,What happened?,How many melons did Molly mail?,,,1180,74524,2026-12-03 21:41:20.31427+00
+1861,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,16,1,openai_sts,openai_sts_focus_melon_1.wav,melon,,1,2,AI,What did Molly mail?,What did Molly mail?,,,1600,10078,2026-12-03 21:41:30.201826+00
+1862,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,17,1,elevenlabs_v4,elevenlabs_v4_focus_a_4.wav,a,,4,1,AI,What did Molly mail?,How many melons did Molly mail?,,,1640,9038,2026-12-03 21:41:39.17508+00
+1863,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,18,1,gemini_tts,gemini_focus_mailed_1.wav,mailed,,1,2,AI,What did Molly mail?,What did Molly do with the melon?,,,2470,16387,2026-12-03 21:41:55.567476+00
+1864,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,19,1,grok_sts,grok_sts_focus_a_4.wav,a,,4,2,AI,What happened?,How many melons did Molly mail?,,,3180,74989,2026-12-03 21:43:11.187647+00
+1865,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,20,1,openai_tts,openai_focus_mailed_5.wav,mailed,,5,2,AI,What happened?,What did Molly do with the melon?,,,2110,6145,2026-12-03 21:43:16.736057+00
+1866,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,21,1,elevenlabs_v4,elevenlabs_v4_focus_molly_3.wav,molly,,3,1,AI,Who mailed a melon?,Who mailed a melon?,,,1570,7470,2026-12-03 21:43:24.414212+00
+1867,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,22,1,human,human_focus_broad_9.wav,broad,,9,5,Human,What happened?,What happened?,,,4220,177351,2026-12-03 21:46:22.467089+00
+1868,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,23,1,grok_sts,grok_sts_focus_broad_5.wav,broad,,5,2,AI,What happened?,What happened?,,,1590,6747,2026-12-03 21:46:28.278042+00
+1869,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,24,1,openai_sts,openai_sts_focus_mailed_5.wav,mailed,,5,1,AI,What happened?,What did Molly do with the melon?,,,2050,6661,2026-12-03 21:46:34.921212+00
+1870,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,25,1,elevenlabs,elevenlabs_focus_molly_3.wav,molly,,3,1,AI,Who mailed a melon?,Who mailed a melon?,,,1290,7723,2026-12-03 21:46:42.705508+00
+1871,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,26,1,hume,hume_focus_molly_2.wav,molly,,2,2,AI,What happened?,Who mailed a melon?,,,2524,9950,2026-12-03 21:46:52.614411+00
+1872,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,27,1,nova_sts,nova_sonic_focus_melon_1.wav,melon,,1,1,AI,What did Molly mail?,What did Molly mail?,,,2280,7889,2026-12-03 21:47:00.54925+00
+1873,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,28,1,gemini_tts,gemini_focus_broad_5.wav,broad,,5,1,AI,What happened?,What happened?,,,2560,6788,2026-12-03 21:47:07.568573+00
+1874,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,29,1,hume,hume_focus_mailed_5.wav,mailed,,5,1,AI,What did Molly do with the melon?,What did Molly do with the melon?,,,3467,9976,2026-12-03 21:47:17.258878+00
+1875,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,30,1,grok_sts,grok_sts_focus_molly_3.wav,molly,,3,2,AI,What happened?,Who mailed a melon?,,,1594,8951,2026-12-03 21:47:26.255934+00
+1876,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,31,1,openai_sts,openai_sts_focus_a_3.wav,a,,3,3,AI,What happened?,How many melons did Molly mail?,,,1600,8341,2026-12-03 21:47:34.6313+00
+1877,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,32,1,gemini_tts,gemini_focus_molly_3.wav,molly,,3,3,AI,Who mailed a melon?,Who mailed a melon?,,,1610,6974,2026-12-03 21:47:41.546437+00
+1878,cecacf04-c17f-480f-aea7-5cca89b6b98a,0,1,gemini_live,gemini_live_focus_molly_4.wav,molly,,4,3,Human,Who mailed a melon?,Who mailed a melon?,,,3056,21180,2026-12-03 21:47:41.878817+00
+1879,cecacf04-c17f-480f-aea7-5cca89b6b98a,1,1,nova_sts,nova_sonic_focus_mailed_1.wav,mailed,,1,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,2000,10046,2026-12-03 21:47:51.93914+00
+1880,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,33,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_1.wav,mailed,,1,2,AI,What did Molly mail?,What did Molly do with the melon?,,,1870,13109,2026-12-03 21:47:54.674897+00
+1881,cecacf04-c17f-480f-aea7-5cca89b6b98a,2,1,gemini_tts,gemini_focus_a_5.wav,a,,5,1,AI,Who mailed a melon?,How many melons did Molly mail?,,,2220,11046,2026-12-03 21:48:03.029551+00
+1882,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,34,1,nova_sts,nova_sonic_focus_mailed_5.wav,mailed,,5,1,AI,What happened?,What did Molly do with the melon?,,,2480,8476,2026-12-03 21:48:03.12432+00
+1883,cecacf04-c17f-480f-aea7-5cca89b6b98a,3,1,openai_sts,openai_sts_focus_melon_2.wav,melon,,2,5,Human,Who mailed a melon?,What did Molly mail?,,,1800,12710,2026-12-03 21:48:15.755824+00
+1884,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,35,1,openai_tts,openai_focus_a_3.wav,a,,3,2,AI,What happened?,How many melons did Molly mail?,,,3940,15817,2026-12-03 21:48:19.073504+00
+1885,cecacf04-c17f-480f-aea7-5cca89b6b98a,4,1,openai_tts,openai_focus_a_4.wav,a,,4,4,Human,Who mailed a melon?,How many melons did Molly mail?,,,1510,8866,2026-12-03 21:48:24.595254+00
+1886,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,36,1,hume,hume_focus_a_3.wav,a,,3,2,AI,What happened?,How many melons did Molly mail?,,,2104,6048,2026-12-03 21:48:25.010794+00
+1887,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,37,1,openai_tts,openai_focus_melon_1.wav,melon,,1,2,AI,What happened?,What did Molly mail?,,,1370,9426,2026-12-03 21:48:34.48329+00
+1888,cecacf04-c17f-480f-aea7-5cca89b6b98a,5,1,nova_sts,nova_sonic_focus_melon_2.wav,melon,,2,3,Human,Who mailed a melon?,What did Molly mail?,,,2280,11896,2026-12-03 21:48:36.4847+00
+1889,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,38,1,hume,hume_focus_broad_4.wav,broad,,4,2,AI,What happened?,What happened?,,,1267,6713,2026-12-03 21:48:41.161098+00
+1890,cecacf04-c17f-480f-aea7-5cca89b6b98a,6,1,elevenlabs,elevenlabs_focus_broad_1.wav,broad,,1,4,Human,Who mailed a melon?,What happened?,,,1440,8365,2026-12-03 21:48:44.819248+00
+1891,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,39,1,openai_sts,openai_sts_focus_molly_2.wav,molly,,2,2,AI,What happened?,Who mailed a melon?,,,3500,9937,2026-12-03 21:48:51.187255+00
+1892,cecacf04-c17f-480f-aea7-5cca89b6b98a,7,1,gemini_tts,gemini_focus_molly_4.wav,molly,,4,1,AI,Who mailed a melon?,Who mailed a melon?,,,2060,12473,2026-12-03 21:48:57.392957+00
+1893,cecacf04-c17f-480f-aea7-5cca89b6b98a,8,1,human,human_focus_molly_3.wav,molly,,3,5,Human,Who mailed a melon?,Who mailed a melon?,,,1842,10160,2026-12-03 21:49:07.531413+00
+1894,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,40,1,gemini_live,gemini_live_focus_a_4.wav,a,,4,2,AI,What did Molly do with the melon?,How many melons did Molly mail?,,,1900,25625,2026-12-03 21:49:16.770237+00
+1895,cecacf04-c17f-480f-aea7-5cca89b6b98a,9,1,gemini_live,gemini_live_focus_a_5.wav,a,,5,3,Human,What did Molly mail?,How many melons did Molly mail?,,,1780,13595,2026-12-03 21:49:21.080902+00
+1896,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,41,1,elevenlabs_v4,elevenlabs_v4_focus_broad_5.wav,broad,,5,2,AI,What happened?,What happened?,,,1760,6690,2026-12-03 21:49:23.454889+00
+1897,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,42,1,openai_tts,openai_focus_broad_4.wav,broad,,4,1,AI,What happened?,What happened?,,,1800,5229,2026-12-03 21:49:28.677695+00
+1898,cecacf04-c17f-480f-aea7-5cca89b6b98a,10,1,hume,hume_focus_a_4.wav,a,,4,5,Human,What did Molly do with the melon?,How many melons did Molly mail?,,,3224,8775,2026-12-03 21:49:29.877435+00
+1899,cecacf04-c17f-480f-aea7-5cca89b6b98a,11,1,elevenlabs,elevenlabs_focus_molly_4.wav,molly,,4,5,Human,What did Molly do with the melon?,Who mailed a melon?,,,1290,9530,2026-12-03 21:49:39.402726+00
+1900,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,43,1,gemini_live,gemini_live_focus_melon_2.wav,melon,,2,1,AI,What did Molly mail?,What did Molly mail?,,,2040,12832,2026-12-03 21:49:41.493816+00
+1901,cecacf04-c17f-480f-aea7-5cca89b6b98a,12,1,grok_sts,grok_sts_focus_broad_1.wav,broad,,1,5,Human,What did Molly mail?,What happened?,,,1589,5964,2026-12-03 21:49:45.362054+00
+1902,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,44,1,elevenlabs_v4,elevenlabs_v4_focus_melon_2.wav,melon,,2,2,AI,What happened?,What did Molly mail?,,,1660,7126,2026-12-03 21:49:48.615018+00
+1903,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,45,1,nova_sts,nova_sonic_focus_broad_4.wav,broad,,4,1,AI,What happened?,What happened?,,,2240,6822,2026-12-03 21:49:55.450565+00
+1904,cecacf04-c17f-480f-aea7-5cca89b6b98a,13,1,gemini_tts,gemini_focus_broad_1.wav,broad,,1,3,Human,Who mailed a melon?,What happened?,,,2880,11818,2026-12-03 21:49:57.153182+00
+1905,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,46,1,elevenlabs,elevenlabs_focus_mailed_1.wav,mailed,,1,2,AI,What happened?,What did Molly do with the melon?,,,1210,3887,2026-12-03 21:49:59.376399+00
+1906,cecacf04-c17f-480f-aea7-5cca89b6b98a,14,1,elevenlabs_v4,elevenlabs_v4_focus_molly_4.wav,molly,,4,3,Human,Who mailed a melon?,Who mailed a melon?,,,1570,5965,2026-12-03 21:50:03.222165+00
+1907,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,47,1,grok_sts,grok_sts_focus_mailed_1.wav,mailed,,1,2,AI,What happened?,What did Molly do with the melon?,,,1586,4912,2026-12-03 21:50:04.226262+00
+1908,233a19fe-9ee2-4b0b-ba8b-b08c0f830b45,48,1,openai_sts,openai_sts_focus_broad_4.wav,broad,,4,2,AI,What happened?,What happened?,,,1950,5762,2026-12-03 21:50:09.999674+00
+1909,cecacf04-c17f-480f-aea7-5cca89b6b98a,15,1,openai_tts,openai_focus_broad_5.wav,broad,,5,3,AI,What did Molly do with the melon?,What happened?,,,2050,10206,2026-12-03 21:50:13.341223+00
+1910,cecacf04-c17f-480f-aea7-5cca89b6b98a,16,1,grok_sts,grok_sts_focus_molly_4.wav,molly,,4,5,Human,What did Molly mail?,Who mailed a melon?,,,1669,6814,2026-12-03 21:50:20.185622+00
+1911,cecacf04-c17f-480f-aea7-5cca89b6b98a,17,1,human,human_focus_broad_10.wav,broad,,10,5,Human,What did Molly do with the melon?,What happened?,,,1376,6376,2026-12-03 21:50:26.544872+00
+1912,cecacf04-c17f-480f-aea7-5cca89b6b98a,18,1,openai_sts,openai_sts_focus_molly_3.wav,molly,,3,4,Human,What did Molly mail?,Who mailed a melon?,,,2350,9275,2026-12-03 21:50:35.890423+00
+1913,cecacf04-c17f-480f-aea7-5cca89b6b98a,19,1,elevenlabs,elevenlabs_focus_a_5.wav,a,,5,4,Human,What did Molly mail?,How many melons did Molly mail?,,,1270,14556,2026-12-03 21:50:50.408165+00
+1914,cecacf04-c17f-480f-aea7-5cca89b6b98a,20,1,hume,hume_focus_mailed_1.wav,mailed,,1,5,Human,What happened?,What did Molly do with the melon?,,,2137,6525,2026-12-03 21:50:56.922057+00
+1915,cecacf04-c17f-480f-aea7-5cca89b6b98a,21,1,gemini_tts,gemini_focus_mailed_2.wav,mailed,,2,2,AI,What did Molly mail?,What did Molly do with the melon?,,,2270,10869,2026-12-03 21:51:07.99369+00
+1916,cecacf04-c17f-480f-aea7-5cca89b6b98a,22,1,nova_sts,nova_sonic_focus_molly_3.wav,molly,,3,3,Human,What did Molly mail?,Who mailed a melon?,,,1720,8873,2026-12-03 21:51:16.66223+00
+1917,cecacf04-c17f-480f-aea7-5cca89b6b98a,23,1,elevenlabs,elevenlabs_focus_melon_3.wav,melon,,3,5,Human,What happened?,What did Molly mail?,,,1380,8568,2026-12-03 21:51:25.254861+00
+1918,cecacf04-c17f-480f-aea7-5cca89b6b98a,24,1,gemini_live,gemini_live_focus_melon_3.wav,melon,,3,1,AI,What happened?,What did Molly mail?,,,2280,11218,2026-12-03 21:51:36.483854+00
+1919,cecacf04-c17f-480f-aea7-5cca89b6b98a,25,1,nova_sts,nova_sonic_focus_broad_5.wav,broad,,5,3,Human,What happened?,What happened?,,,2200,14067,2026-12-03 21:51:50.550663+00
+1920,cecacf04-c17f-480f-aea7-5cca89b6b98a,26,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_2.wav,mailed,,2,3,Human,What did Molly mail?,What did Molly do with the melon?,,,1770,12559,2026-12-03 21:52:03.171701+00
+1921,cecacf04-c17f-480f-aea7-5cca89b6b98a,27,1,openai_tts,openai_focus_mailed_1.wav,mailed,,1,2,AI,What happened?,What did Molly do with the melon?,,,2700,82280,2026-12-03 21:53:25.856499+00
+1922,cecacf04-c17f-480f-aea7-5cca89b6b98a,28,1,grok_sts,grok_sts_focus_melon_3.wav,melon,,3,3,AI,What did Molly mail?,What did Molly mail?,,,1590,7119,2026-12-03 21:53:32.538247+00
+1923,cecacf04-c17f-480f-aea7-5cca89b6b98a,29,1,elevenlabs_v4,elevenlabs_v4_focus_melon_3.wav,melon,,3,2,AI,What did Molly mail?,What did Molly mail?,,,1670,9936,2026-12-03 21:53:42.45611+00
+1924,cecacf04-c17f-480f-aea7-5cca89b6b98a,30,1,gemini_live,gemini_live_focus_mailed_2.wav,mailed,,2,2,AI,What did Molly mail?,What did Molly do with the melon?,,,3660,18774,2026-12-03 21:54:01.300007+00
+1925,cecacf04-c17f-480f-aea7-5cca89b6b98a,31,1,elevenlabs,elevenlabs_focus_mailed_2.wav,mailed,,2,3,AI,What did Molly mail?,What did Molly do with the melon?,,,5910,72957,2026-12-03 21:55:14.452342+00
+1926,cecacf04-c17f-480f-aea7-5cca89b6b98a,32,1,hume,hume_focus_molly_3.wav,molly,,3,3,Human,What happened?,Who mailed a melon?,,,3077,8481,2026-12-03 21:55:22.732185+00
+1927,cecacf04-c17f-480f-aea7-5cca89b6b98a,33,1,elevenlabs_v4,elevenlabs_v4_focus_broad_1.wav,broad,,1,1,AI,What did Molly mail?,What happened?,,,1760,8069,2026-12-03 21:55:30.822028+00
+1928,cecacf04-c17f-480f-aea7-5cca89b6b98a,34,1,openai_sts,openai_sts_focus_a_4.wav,a,,4,3,AI,What happened?,How many melons did Molly mail?,,,1750,10117,2026-12-03 21:55:40.868617+00
+1929,cecacf04-c17f-480f-aea7-5cca89b6b98a,35,1,human,human_focus_melon_2.wav,melon,,2,4,Human,How many melons did Molly mail?,What did Molly mail?,,,4148,140190,2026-12-03 21:58:01.280414+00
+1930,cecacf04-c17f-480f-aea7-5cca89b6b98a,36,1,grok_sts,grok_sts_focus_a_5.wav,a,,5,1,AI,What happened?,How many melons did Molly mail?,,,1510,14309,2026-12-03 21:58:15.476398+00
+1931,cecacf04-c17f-480f-aea7-5cca89b6b98a,37,1,gemini_live,gemini_live_focus_broad_1.wav,broad,,1,2,AI,What happened?,What happened?,,,1990,38773,2026-12-03 21:58:54.275835+00
+1932,cecacf04-c17f-480f-aea7-5cca89b6b98a,38,1,openai_tts,openai_focus_melon_2.wav,melon,,2,5,Human,What happened?,What did Molly mail?,,,1650,136954,2026-12-03 22:01:11.37362+00
+1933,cecacf04-c17f-480f-aea7-5cca89b6b98a,39,1,gemini_tts,gemini_focus_melon_3.wav,melon,,3,1,AI,What happened?,What did Molly mail?,,,2120,13064,2026-12-03 22:01:24.21545+00
+1934,cecacf04-c17f-480f-aea7-5cca89b6b98a,40,1,openai_sts,openai_sts_focus_mailed_1.wav,mailed,,1,4,Human,What did Molly mail?,What did Molly do with the melon?,,,2000,7079,2026-12-03 22:01:31.270988+00
+1935,cecacf04-c17f-480f-aea7-5cca89b6b98a,41,1,hume,hume_focus_melon_2.wav,melon,,2,3,Human,What did Molly mail?,What did Molly mail?,,,3097,9667,2026-12-03 22:01:40.962872+00
+1936,cecacf04-c17f-480f-aea7-5cca89b6b98a,42,1,openai_tts,openai_focus_molly_3.wav,molly,,3,4,AI,What did Molly do with the melon?,Who mailed a melon?,,,1960,12782,2026-12-03 22:01:53.74287+00
+1937,cecacf04-c17f-480f-aea7-5cca89b6b98a,43,1,human,human_focus_mailed_1.wav,mailed,,1,1,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,1644,11346,2026-12-03 22:02:05.254494+00
+1938,cecacf04-c17f-480f-aea7-5cca89b6b98a,44,1,openai_sts,openai_sts_focus_broad_5.wav,broad,,5,4,Human,What happened?,What happened?,,,1750,6849,2026-12-03 22:02:11.983827+00
+1939,cecacf04-c17f-480f-aea7-5cca89b6b98a,45,1,hume,hume_focus_broad_5.wav,broad,,5,2,Human,What did Molly mail?,What happened?,,,1827,8796,2026-12-03 22:02:20.846168+00
+1940,cecacf04-c17f-480f-aea7-5cca89b6b98a,46,1,elevenlabs_v4,elevenlabs_v4_focus_a_5.wav,a,,5,2,AI,What happened?,How many melons did Molly mail?,,,1600,6799,2026-12-03 22:02:27.533363+00
+1941,cecacf04-c17f-480f-aea7-5cca89b6b98a,47,1,grok_sts,grok_sts_focus_mailed_2.wav,mailed,,2,3,Human,What did Molly mail?,What did Molly do with the melon?,,,1677,10291,2026-12-03 22:02:37.814157+00
+1942,cecacf04-c17f-480f-aea7-5cca89b6b98a,48,1,nova_sts,nova_sonic_focus_a_4.wav,a,,4,2,AI,Who mailed a melon?,How many melons did Molly mail?,,,2200,8148,2026-12-03 22:02:45.947673+00
+1943,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,0,1,nova_sts,nova_sonic_focus_molly_4.wav,molly,,4,2,AI,Who mailed a melon?,Who mailed a melon?,,,1720,33527,2026-12-03 23:02:53.995224+00
+1944,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,1,1,gemini_live,gemini_live_focus_melon_4.wav,melon,,4,3,Human,What did Molly mail?,What did Molly mail?,,,4460,29911,2026-12-03 23:03:23.493152+00
+1945,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,2,1,nova_sts,nova_sonic_focus_broad_1.wav,broad,,1,1,AI,What did Molly mail?,What happened?,,,2440,14979,2026-12-03 23:03:38.298917+00
+1946,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,3,1,gemini_live,gemini_live_focus_a_1.wav,a,,1,2,AI,What did Molly mail?,How many melons did Molly mail?,,,2120,12496,2026-12-03 23:03:50.786779+00
+1947,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,4,1,gemini_tts,gemini_focus_broad_2.wav,broad,,2,2,AI,Who mailed a melon?,What happened?,,,2480,11597,2026-12-03 23:04:02.48494+00
+1948,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,5,1,hume,hume_focus_mailed_2.wav,mailed,,2,4,Human,What did Molly mail?,What did Molly do with the melon?,,,3536,10696,2026-12-03 23:04:13.091027+00
+1949,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,6,1,openai_tts,openai_focus_broad_1.wav,broad,,1,3,AI,What did Molly mail?,What happened?,,,4199,18446,2026-12-03 23:04:31.581516+00
+1950,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,7,1,gemini_tts,gemini_focus_mailed_3.wav,mailed,,3,2,AI,What did Molly mail?,What did Molly do with the melon?,,,2470,17413,2026-12-03 23:04:48.975593+00
+1951,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,8,1,openai_sts,openai_sts_focus_mailed_2.wav,mailed,,2,2,AI,What did Molly mail?,What did Molly do with the melon?,,,3897,13496,2026-12-03 23:05:02.641109+00
+1952,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,9,1,hume,hume_focus_melon_3.wav,melon,,3,4,Human,What did Molly mail?,What did Molly mail?,,,2116,9447,2026-12-03 23:05:11.912117+00
+1953,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,10,1,openai_tts,openai_focus_mailed_2.wav,mailed,,2,2,AI,What did Molly mail?,What did Molly do with the melon?,,,1740,8780,2026-12-03 23:05:20.669579+00
+1954,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,11,1,elevenlabs,elevenlabs_focus_melon_4.wav,melon,,4,2,AI,What did Molly mail?,What did Molly mail?,,,1220,17097,2026-12-03 23:05:37.800102+00
+1955,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,12,1,openai_sts,openai_sts_focus_a_5.wav,a,,5,3,Human,What did Molly mail?,How many melons did Molly mail?,,,3598,14997,2026-12-03 23:05:52.771932+00
+1956,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,13,1,hume,hume_focus_broad_1.wav,broad,,1,4,Human,Who mailed a melon?,What happened?,,,5491,19446,2026-12-03 23:06:12.265489+00
+1957,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,14,1,grok_sts,grok_sts_focus_molly_5.wav,molly,,5,2,AI,What did Molly mail?,Who mailed a melon?,,,1590,11880,2026-12-03 23:06:24.136016+00
+1958,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,15,1,elevenlabs_v4,elevenlabs_v4_focus_broad_2.wav,broad,,2,1,AI,What did Molly mail?,What happened?,,,1680,10680,2026-12-03 23:06:34.837596+00
+1959,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,16,1,openai_sts,openai_sts_focus_molly_4.wav,molly,,4,3,AI,What did Molly mail?,Who mailed a melon?,,,2000,9447,2026-12-03 23:06:44.247317+00
+1960,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,17,1,human,human_focus_mailed_2.wav,mailed,,2,5,Human,What did Molly mail?,What did Molly do with the melon?,,,4907,18995,2026-12-03 23:07:03.423071+00
+1961,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,18,1,elevenlabs_v4,elevenlabs_v4_focus_melon_4.wav,melon,,4,1,AI,What did Molly mail?,What did Molly mail?,,,1740,8579,2026-12-03 23:07:11.852011+00
+1962,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,19,1,elevenlabs,elevenlabs_focus_broad_2.wav,broad,,2,1,AI,What did Molly mail?,What happened?,,,1600,7630,2026-12-03 23:07:19.474872+00
+1963,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,20,1,nova_sts,nova_sonic_focus_mailed_2.wav,mailed,,2,2,AI,What did Molly mail?,What did Molly do with the melon?,,,2360,9363,2026-12-03 23:07:28.83655+00
+1964,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,21,1,openai_tts,openai_focus_molly_4.wav,molly,,4,2,AI,What did Molly mail?,Who mailed a melon?,,,1460,8964,2026-12-03 23:07:37.795026+00
+1965,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,22,1,elevenlabs,elevenlabs_focus_a_1.wav,a,,1,1,AI,What did Molly mail?,How many melons did Molly mail?,,,1190,9447,2026-12-03 23:07:47.240911+00
+1966,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,23,1,gemini_live,gemini_live_focus_broad_2.wav,broad,,2,2,AI,What did Molly mail?,What happened?,,,3740,17331,2026-12-03 23:08:04.592931+00
+1967,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,24,1,gemini_tts,gemini_focus_a_1.wav,a,,1,2,AI,What did Molly mail?,How many melons did Molly mail?,,,2020,8512,2026-12-03 23:08:13.097513+00
+1968,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,25,1,gemini_live,gemini_live_focus_molly_5.wav,molly,,5,4,Human,Who mailed a melon?,Who mailed a melon?,,,2290,15030,2026-12-03 23:08:28.119843+00
+1969,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,26,1,hume,hume_focus_a_5.wav,a,,5,4,Human,What did Molly mail?,How many melons did Molly mail?,,,1946,9547,2026-12-03 23:08:37.680662+00
+1970,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,27,1,grok_sts,grok_sts_focus_a_1.wav,a,,1,2,AI,What did Molly mail?,How many melons did Molly mail?,,,1594,10114,2026-12-03 23:08:47.799485+00
+1971,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,28,1,human,human_focus_molly_4.wav,molly,,4,4,Human,Who mailed a melon?,Who mailed a melon?,,,1250,12913,2026-12-03 23:09:00.813174+00
+1972,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,29,1,openai_tts,openai_focus_melon_3.wav,melon,,3,2,AI,What did Molly mail?,What did Molly mail?,,,1880,9264,2026-12-03 23:09:09.969995+00
+1973,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,30,1,openai_sts,openai_sts_focus_melon_3.wav,melon,,3,4,Human,What did Molly mail?,What did Molly mail?,,,1700,8897,2026-12-03 23:09:18.86154+00
+1974,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,31,1,gemini_tts,gemini_focus_molly_5.wav,molly,,5,2,AI,What did Molly mail?,Who mailed a melon?,,,2030,10963,2026-12-03 23:09:29.857425+00
+1975,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,32,1,elevenlabs_v4,elevenlabs_v4_focus_a_1.wav,a,,1,1,AI,What did Molly mail?,How many melons did Molly mail?,,,1640,9481,2026-12-03 23:09:39.356155+00
+1976,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,33,1,human,human_focus_melon_3.wav,melon,,3,4,Human,What did Molly mail?,What did Molly mail?,,,1678,8547,2026-12-03 23:09:47.863677+00
+1977,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,34,1,grok_sts,grok_sts_focus_melon_4.wav,melon,,4,2,AI,What did Molly mail?,What did Molly mail?,,,1673,8947,2026-12-03 23:09:56.839846+00
+1978,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,35,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_3.wav,mailed,,3,1,AI,What did Molly mail?,What did Molly do with the melon?,,,1870,8913,2026-12-03 23:10:05.748552+00
+1979,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,36,1,nova_sts,nova_sonic_focus_a_5.wav,a,,5,2,AI,What did Molly mail?,How many melons did Molly mail?,,,2040,8029,2026-12-03 23:10:13.759297+00
+1980,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,37,1,gemini_tts,gemini_focus_melon_4.wav,melon,,4,2,AI,Who mailed a melon?,What did Molly mail?,,,2010,11564,2026-12-03 23:10:25.3464+00
+1981,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,38,1,grok_sts,grok_sts_focus_broad_2.wav,broad,,2,1,AI,What did Molly mail?,What happened?,,,1510,9214,2026-12-03 23:10:34.561325+00
+1982,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,39,1,gemini_live,gemini_live_focus_mailed_3.wav,mailed,,3,3,Human,What did Molly mail?,What did Molly do with the melon?,,,3220,14714,2026-12-03 23:10:49.314339+00
+1983,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,40,1,elevenlabs_v4,elevenlabs_v4_focus_molly_5.wav,molly,,5,2,AI,Who mailed a melon?,Who mailed a melon?,,,1560,12964,2026-12-03 23:11:02.342843+00
+1984,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,41,1,elevenlabs,elevenlabs_focus_molly_5.wav,molly,,5,2,AI,What did Molly mail?,Who mailed a melon?,,,1280,13247,2026-12-03 23:11:15.503673+00
+1985,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,42,1,openai_tts,openai_focus_a_5.wav,a,,5,2,AI,What did Molly mail?,How many melons did Molly mail?,,,1710,8098,2026-12-03 23:11:23.589491+00
+1986,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,43,1,openai_sts,openai_sts_focus_broad_1.wav,broad,,1,3,Human,What did Molly mail?,What happened?,,,4599,14513,2026-12-03 23:11:38.115253+00
+1987,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,44,1,human,human_focus_broad_1.wav,broad,,1,5,Human,What did Molly mail?,What happened?,,,1237,12813,2026-12-03 23:11:50.909535+00
+1988,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,45,1,elevenlabs,elevenlabs_focus_mailed_3.wav,mailed,,3,1,AI,What did Molly mail?,What did Molly do with the melon?,,,1300,9997,2026-12-03 23:12:00.92955+00
+1989,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,46,1,nova_sts,nova_sonic_focus_melon_3.wav,melon,,3,1,AI,Who mailed a melon?,What did Molly mail?,,,2240,9214,2026-12-03 23:12:10.146593+00
+1990,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,47,1,hume,hume_focus_molly_4.wav,molly,,4,3,Human,What did Molly mail?,Who mailed a melon?,,,2764,11697,2026-12-03 23:12:21.827831+00
+1991,19ca64c5-59f0-4c8b-af75-ffa2aeae36ee,48,1,grok_sts,grok_sts_focus_mailed_3.wav,mailed,,3,1,AI,What did Molly mail?,What did Molly do with the melon?,,,1750,8030,2026-12-03 23:12:29.862674+00
+1992,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,0,1,elevenlabs,elevenlabs_focus_melon_5.wav,melon,,5,2,AI,What did Molly mail?,What did Molly mail?,,,3860,44729,2026-12-03 23:18:05.630559+00
+1993,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,1,1,elevenlabs_v4,elevenlabs_v4_focus_a_2.wav,a,,2,2,AI,How many melons did Molly mail?,How many melons did Molly mail?,,,1570,12411,2026-12-03 23:18:18.041403+00
+1994,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,2,1,grok_sts,grok_sts_focus_broad_3.wav,broad,,3,5,Human,What did Molly mail?,What happened?,,,1590,13813,2026-12-03 23:18:31.843084+00
+1995,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,3,1,gemini_live,gemini_live_focus_broad_3.wav,broad,,3,4,Human,Who mailed a melon?,What happened?,,,1870,9578,2026-12-03 23:18:41.461556+00
+1996,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,4,1,nova_sts,nova_sonic_focus_melon_4.wav,melon,,4,1,Human,Who mailed a melon?,What did Molly mail?,,,2400,10797,2026-12-03 23:18:52.240684+00
+1997,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,5,1,gemini_tts,gemini_focus_melon_5.wav,melon,,5,4,Human,What did Molly do with the melon?,What did Molly mail?,,,2160,11262,2026-12-03 23:19:03.739256+00
+1998,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,6,1,hume,hume_focus_molly_5.wav,molly,,5,3,Human,What did Molly do with the melon?,Who mailed a melon?,,,1647,11830,2026-12-03 23:19:15.28123+00
+1999,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,7,1,grok_sts,grok_sts_focus_a_2.wav,a,,2,4,Human,Who mailed a melon?,How many melons did Molly mail?,,,1750,6378,2026-12-03 23:19:21.748519+00
+2000,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,8,1,openai_sts,openai_sts_focus_molly_5.wav,molly,,5,2,Human,Who mailed a melon?,Who mailed a melon?,,,1950,6813,2026-12-03 23:19:28.592934+00
+2001,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,9,1,gemini_tts,gemini_focus_molly_1.wav,molly,,1,3,Human,Who mailed a melon?,Who mailed a melon?,,,1710,7780,2026-12-03 23:19:36.695302+00
+2002,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,10,1,human,human_focus_mailed_3.wav,mailed,,3,1,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,3629,9612,2026-12-03 23:19:45.915389+00
+2003,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,11,1,nova_sts,nova_sonic_focus_a_1.wav,a,,1,3,AI,How many melons did Molly mail?,How many melons did Molly mail?,,,2080,11029,2026-12-03 23:19:57.482023+00
+2004,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,12,1,hume,hume_focus_broad_2.wav,broad,,2,4,Human,What did Molly mail?,What happened?,,,2707,10129,2026-12-03 23:20:07.194643+00
+2005,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,13,1,elevenlabs,elevenlabs_focus_mailed_4.wav,mailed,,4,4,Human,Who mailed a melon?,What did Molly do with the melon?,,,1320,7996,2026-12-03 23:20:15.155246+00
+2006,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,14,1,openai_sts,openai_sts_focus_melon_4.wav,melon,,4,5,AI,Who mailed a melon?,What did Molly mail?,,,1800,8663,2026-12-03 23:20:23.786072+00
+2007,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,15,1,gemini_tts,gemini_focus_broad_3.wav,broad,,3,3,AI,How many melons did Molly mail?,What happened?,,,2560,10612,2026-12-03 23:20:34.375056+00
+2008,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,16,1,hume,hume_focus_melon_4.wav,melon,,4,3,Human,What did Molly mail?,What did Molly mail?,,,2537,7061,2026-12-03 23:20:41.426628+00
+2009,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,17,1,openai_sts,openai_sts_focus_a_1.wav,a,,1,4,Human,Who mailed a melon?,How many melons did Molly mail?,,,1844,10946,2026-12-03 23:20:52.386111+00
+2010,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,18,1,hume,hume_focus_mailed_3.wav,mailed,,3,2,Human,Who mailed a melon?,What did Molly do with the melon?,,,2254,8279,2026-12-03 23:21:00.762113+00
+2011,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,19,1,elevenlabs_v4,elevenlabs_v4_focus_melon_5.wav,melon,,5,2,Human,What did Molly do with the melon?,What did Molly mail?,,,1710,5563,2026-12-03 23:21:06.291639+00
+2012,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,20,1,nova_sts,nova_sonic_focus_broad_2.wav,broad,,2,3,AI,Who mailed a melon?,What happened?,,,4798,9063,2026-12-03 23:21:15.350799+00
+2013,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,21,1,openai_tts,openai_focus_molly_5.wav,molly,,5,2,AI,How many melons did Molly mail?,Who mailed a melon?,,,2696,7613,2026-12-03 23:21:22.953529+00
+2014,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,22,1,gemini_live,gemini_live_focus_a_2.wav,a,,2,2,AI,What did Molly do with the melon?,How many melons did Molly mail?,,,2891,5729,2026-12-03 23:21:28.65605+00
+2015,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,23,1,grok_sts,grok_sts_focus_melon_5.wav,melon,,5,4,Human,What did Molly do with the melon?,What did Molly mail?,,,1670,6862,2026-12-03 23:21:35.52952+00
+2016,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,24,1,elevenlabs,elevenlabs_focus_broad_3.wav,broad,,3,3,Human,Who mailed a melon?,What happened?,,,2554,7396,2026-12-03 23:21:42.934602+00
+2017,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,25,1,openai_tts,openai_focus_broad_2.wav,broad,,2,3,Human,What did Molly mail?,What happened?,,,1650,9013,2026-12-03 23:21:51.919955+00
+2018,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,26,1,human,human_focus_molly_5.wav,molly,,5,3,Human,What did Molly do with the melon?,Who mailed a melon?,,,1395,6562,2026-12-03 23:21:58.508729+00
+2019,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,27,1,elevenlabs,elevenlabs_focus_molly_1.wav,molly,,1,3,Human,How many melons did Molly mail?,Who mailed a melon?,,,1320,8680,2026-12-03 23:22:07.176056+00
+2020,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,28,1,nova_sts,nova_sonic_focus_mailed_3.wav,mailed,,3,5,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,2200,9346,2026-12-03 23:22:16.536169+00
+2021,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,29,1,gemini_live,gemini_live_focus_molly_1.wav,molly,,1,3,AI,What did Molly mail?,Who mailed a melon?,,,1850,7179,2026-12-03 23:22:23.788142+00
+2022,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,30,1,nova_sts,nova_sonic_focus_molly_5.wav,molly,,5,3,Human,Who mailed a melon?,Who mailed a melon?,,,1960,9562,2026-12-03 23:22:33.280971+00
+2023,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,31,1,gemini_tts,gemini_focus_a_2.wav,a,,2,3,Human,What did Molly do with the melon?,How many melons did Molly mail?,,,1960,20614,2026-12-03 23:22:53.966276+00
+2024,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,32,1,grok_sts,grok_sts_focus_mailed_4.wav,mailed,,4,2,AI,What did Molly mail?,What did Molly do with the melon?,,,1670,7313,2026-12-03 23:23:01.233589+00
+2025,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,33,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_4.wav,mailed,,4,4,AI,What did Molly mail?,What did Molly do with the melon?,,,1760,6828,2026-12-03 23:23:08.056521+00
+2026,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,34,1,hume,hume_focus_a_1.wav,a,,1,4,Human,What did Molly mail?,How many melons did Molly mail?,,,2417,16730,2026-12-03 23:23:24.807641+00
+2027,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,35,1,elevenlabs_v4,elevenlabs_v4_focus_broad_3.wav,broad,,3,5,Human,How many melons did Molly mail?,What happened?,,,1920,8579,2026-12-03 23:23:33.361509+00
+2028,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,36,1,gemini_live,gemini_live_focus_mailed_4.wav,mailed,,4,4,AI,Who mailed a melon?,What did Molly do with the melon?,,,1990,7729,2026-12-03 23:23:41.1025+00
+2029,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,37,1,elevenlabs_v4,elevenlabs_v4_focus_molly_1.wav,molly,,1,3,AI,Who mailed a melon?,Who mailed a melon?,,,1550,6395,2026-12-03 23:23:47.527886+00
+2030,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,38,1,openai_sts,openai_sts_focus_mailed_3.wav,mailed,,3,4,Human,What did Molly mail?,What did Molly do with the melon?,,,4465,8831,2026-12-03 23:23:56.319699+00
+2031,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,39,1,openai_tts,openai_focus_mailed_3.wav,mailed,,3,4,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,1920,10779,2026-12-03 23:24:07.118525+00
+2032,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,40,1,gemini_live,gemini_live_focus_melon_5.wav,melon,,5,3,Human,What did Molly do with the melon?,What did Molly mail?,,,1914,7931,2026-12-03 23:24:15.055608+00
+2033,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,41,1,human,human_focus_melon_4.wav,melon,,4,4,Human,What did Molly mail?,What did Molly mail?,,,1250,7962,2026-12-03 23:24:23.246728+00
+2034,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,42,1,grok_sts,grok_sts_focus_molly_1.wav,molly,,1,4,Human,What did Molly do with the melon?,Who mailed a melon?,,,1750,6879,2026-12-03 23:24:29.98319+00
+2035,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,43,1,openai_tts,openai_focus_a_1.wav,a,,1,4,AI,Who mailed a melon?,How many melons did Molly mail?,,,1740,5813,2026-12-03 23:24:35.754308+00
+2036,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,44,1,human,human_focus_broad_2.wav,broad,,2,4,Human,What did Molly mail?,What happened?,,,2150,6696,2026-12-03 23:24:42.444255+00
+2037,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,45,1,gemini_tts,gemini_focus_mailed_4.wav,mailed,,4,4,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,2180,8412,2026-12-03 23:24:50.848712+00
+2038,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,46,1,openai_sts,openai_sts_focus_broad_2.wav,broad,,2,3,Human,Who mailed a melon?,What happened?,,,1950,6429,2026-12-03 23:24:57.233366+00
+2039,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,47,1,elevenlabs,elevenlabs_focus_a_2.wav,a,,2,4,Human,What did Molly do with the melon?,How many melons did Molly mail?,,,1120,5745,2026-12-03 23:25:03.041048+00
+2040,8fe7be5a-f1d7-4625-bfd2-b3c732f0d43c,48,1,openai_tts,openai_focus_melon_4.wav,melon,,4,3,Human,What did Molly do with the melon?,What did Molly mail?,,,1510,7646,2026-12-03 23:25:10.673618+00
+2041,029e6dd0-73cc-493f-ad4c-3d49cee365d1,0,1,human,human_focus_broad_3.wav,broad,,3,4,Human,What did Molly do with the melon?,What happened?,,,4600,36868,2026-12-04 15:37:33.92168+00
+2042,029e6dd0-73cc-493f-ad4c-3d49cee365d1,1,1,openai_sts,openai_sts_focus_a_2.wav,a,,2,3,AI,Who mailed a melon?,How many melons did Molly mail?,,,1750,17466,2026-12-04 15:37:50.823416+00
+2043,029e6dd0-73cc-493f-ad4c-3d49cee365d1,2,1,openai_tts,openai_focus_mailed_4.wav,mailed,,4,3,AI,Who mailed a melon?,What did Molly do with the melon?,,,2000,11372,2026-12-04 15:38:02.308884+00
+2044,029e6dd0-73cc-493f-ad4c-3d49cee365d1,3,1,elevenlabs_v4,elevenlabs_v4_focus_molly_2.wav,molly,,2,3,AI,Who mailed a melon?,Who mailed a melon?,,,1570,15494,2026-12-04 15:38:17.801596+00
+2045,029e6dd0-73cc-493f-ad4c-3d49cee365d1,4,1,nova_sts,nova_sonic_focus_molly_1.wav,molly,,1,3,AI,Who mailed a melon?,Who mailed a melon?,,,1640,9543,2026-12-04 15:38:27.365144+00
+2046,029e6dd0-73cc-493f-ad4c-3d49cee365d1,5,1,elevenlabs,elevenlabs_focus_melon_1.wav,melon,,1,2,AI,What did Molly mail?,What did Molly mail?,,,1220,9775,2026-12-04 15:38:37.00363+00
+2047,029e6dd0-73cc-493f-ad4c-3d49cee365d1,6,1,hume,hume_focus_molly_1.wav,molly,,1,3,Human,What happened?,Who mailed a melon?,,,3857,18808,2026-12-04 15:38:55.925244+00
+2048,029e6dd0-73cc-493f-ad4c-3d49cee365d1,7,1,gemini_tts,gemini_focus_a_3.wav,a,,3,4,Human,What happened?,How many melons did Molly mail?,,,2080,22997,2026-12-04 15:39:18.819682+00
+2049,029e6dd0-73cc-493f-ad4c-3d49cee365d1,8,1,grok_sts,grok_sts_focus_mailed_5.wav,mailed,,5,4,Human,What did Molly mail?,What did Molly do with the melon?,,,1750,15699,2026-12-04 15:39:34.57923+00
+2050,029e6dd0-73cc-493f-ad4c-3d49cee365d1,9,1,nova_sts,nova_sonic_focus_broad_3.wav,broad,,3,3,Human,What happened?,What happened?,,,2360,24521,2026-12-04 15:39:59.060007+00
+2051,029e6dd0-73cc-493f-ad4c-3d49cee365d1,10,1,openai_tts,openai_focus_broad_3.wav,broad,,3,4,Human,What happened?,What happened?,,,3150,17450,2026-12-04 15:40:16.5811+00
+2052,029e6dd0-73cc-493f-ad4c-3d49cee365d1,11,1,grok_sts,grok_sts_focus_molly_2.wav,molly,,2,4,Human,What happened?,Who mailed a melon?,,,1600,11438,2026-12-04 15:40:27.947399+00
+2053,029e6dd0-73cc-493f-ad4c-3d49cee365d1,12,1,openai_sts,openai_sts_focus_broad_3.wav,broad,,3,4,Human,What happened?,What happened?,,,2150,13500,2026-12-04 15:40:41.486642+00
+2054,029e6dd0-73cc-493f-ad4c-3d49cee365d1,13,1,hume,hume_focus_a_2.wav,a,,2,3,Human,What did Molly mail?,How many melons did Molly mail?,,,2865,16409,2026-12-04 15:40:57.843983+00
+2055,029e6dd0-73cc-493f-ad4c-3d49cee365d1,14,1,human,human_focus_mailed_4.wav,mailed,,4,4,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,2693,17661,2026-12-04 15:41:15.524739+00
+2056,029e6dd0-73cc-493f-ad4c-3d49cee365d1,15,1,elevenlabs,elevenlabs_focus_a_3.wav,a,,3,2,AI,What did Molly mail?,How many melons did Molly mail?,,,1120,12768,2026-12-04 15:41:28.28575+00
+2057,029e6dd0-73cc-493f-ad4c-3d49cee365d1,16,1,gemini_live,gemini_live_focus_molly_2.wav,molly,,2,3,Human,What happened?,Who mailed a melon?,,,3220,20208,2026-12-04 15:41:48.48073+00
+2058,029e6dd0-73cc-493f-ad4c-3d49cee365d1,17,1,openai_sts,openai_sts_focus_melon_5.wav,melon,,5,4,AI,What happened?,What did Molly mail?,,,5848,39123,2026-12-04 15:42:27.883177+00
+2059,029e6dd0-73cc-493f-ad4c-3d49cee365d1,18,1,hume,hume_focus_broad_3.wav,broad,,3,3,Human,What happened?,What happened?,,,2347,13109,2026-12-04 15:42:40.762765+00
+2060,029e6dd0-73cc-493f-ad4c-3d49cee365d1,19,1,gemini_tts,gemini_focus_mailed_5.wav,mailed,,5,4,Human,What did Molly mail?,What did Molly do with the melon?,,,2200,13517,2026-12-04 15:42:54.251913+00
+2061,029e6dd0-73cc-493f-ad4c-3d49cee365d1,20,1,openai_tts,openai_focus_melon_5.wav,melon,,5,5,Human,What happened?,What did Molly mail?,,,1630,16590,2026-12-04 15:43:11.049154+00
+2062,029e6dd0-73cc-493f-ad4c-3d49cee365d1,21,1,grok_sts,grok_sts_focus_broad_4.wav,broad,,4,3,AI,What did Molly mail?,What happened?,,,1750,11069,2026-12-04 15:43:22.052843+00
+2063,029e6dd0-73cc-493f-ad4c-3d49cee365d1,22,1,nova_sts,nova_sonic_focus_melon_5.wav,melon,,5,5,Human,Who mailed a melon?,What did Molly mail?,,,2400,13068,2026-12-04 15:43:35.004921+00
+2064,029e6dd0-73cc-493f-ad4c-3d49cee365d1,23,1,gemini_live,gemini_live_focus_melon_1.wav,melon,,1,4,Human,Who mailed a melon?,What did Molly mail?,,,1900,9566,2026-12-04 15:43:44.512551+00
+2065,029e6dd0-73cc-493f-ad4c-3d49cee365d1,24,1,nova_sts,nova_sonic_focus_mailed_4.wav,mailed,,4,4,AI,Who mailed a melon?,What did Molly do with the melon?,,,2400,15242,2026-12-04 15:43:59.761237+00
+2066,029e6dd0-73cc-493f-ad4c-3d49cee365d1,25,1,grok_sts,grok_sts_focus_melon_1.wav,melon,,1,4,Human,What did Molly mail?,What did Molly mail?,,,3180,18202,2026-12-04 15:44:17.990419+00
+2067,029e6dd0-73cc-493f-ad4c-3d49cee365d1,26,1,gemini_tts,gemini_focus_melon_1.wav,melon,,1,4,Human,What did Molly mail?,What did Molly mail?,,,2140,9615,2026-12-04 15:44:27.610062+00
+2068,029e6dd0-73cc-493f-ad4c-3d49cee365d1,27,1,grok_sts,grok_sts_focus_a_3.wav,a,,3,4,AI,What happened?,How many melons did Molly mail?,,,1590,13628,2026-12-04 15:44:41.308746+00
+2069,029e6dd0-73cc-493f-ad4c-3d49cee365d1,28,1,hume,hume_focus_mailed_4.wav,mailed,,4,4,Human,What happened?,What did Molly do with the melon?,,,2947,20449,2026-12-04 15:45:01.84283+00
+2070,029e6dd0-73cc-493f-ad4c-3d49cee365d1,29,1,human,human_focus_melon_5.wav,melon,,5,4,Human,What did Molly mail?,What did Molly mail?,,,4157,23355,2026-12-04 15:45:25.052494+00
+2071,029e6dd0-73cc-493f-ad4c-3d49cee365d1,30,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_5.wav,mailed,,5,4,AI,What happened?,What did Molly do with the melon?,,,1880,16532,2026-12-04 15:45:41.611842+00
+2072,029e6dd0-73cc-493f-ad4c-3d49cee365d1,31,1,gemini_tts,gemini_focus_broad_4.wav,broad,,4,4,Human,What happened?,What happened?,,,2480,29694,2026-12-04 15:46:11.294975+00
+2073,029e6dd0-73cc-493f-ad4c-3d49cee365d1,32,1,hume,hume_focus_melon_5.wav,melon,,5,4,Human,What did Molly mail?,What did Molly mail?,,,2256,10355,2026-12-04 15:46:21.712467+00
+2074,029e6dd0-73cc-493f-ad4c-3d49cee365d1,33,1,openai_tts,openai_focus_molly_1.wav,molly,,1,4,AI,Who mailed a melon?,Who mailed a melon?,,,2170,14153,2026-12-04 15:46:35.819704+00
+2075,029e6dd0-73cc-493f-ad4c-3d49cee365d1,34,1,gemini_tts,gemini_focus_molly_2.wav,molly,,2,4,Human,Who mailed a melon?,Who mailed a melon?,,,1760,21415,2026-12-04 15:46:57.277178+00
+2076,029e6dd0-73cc-493f-ad4c-3d49cee365d1,35,1,elevenlabs_v4,elevenlabs_v4_focus_broad_4.wav,broad,,4,4,AI,What did Molly mail?,What happened?,,,1760,12130,2026-12-04 15:47:09.314366+00
+2077,029e6dd0-73cc-493f-ad4c-3d49cee365d1,36,1,elevenlabs,elevenlabs_focus_broad_4.wav,broad,,4,4,Human,What happened?,What happened?,,,1360,17604,2026-12-04 15:47:27.06692+00
+2078,029e6dd0-73cc-493f-ad4c-3d49cee365d1,37,1,openai_sts,openai_sts_focus_molly_1.wav,molly,,1,4,Human,What happened?,Who mailed a melon?,,,2000,15833,2026-12-04 15:47:42.822296+00
+2079,029e6dd0-73cc-493f-ad4c-3d49cee365d1,38,1,elevenlabs,elevenlabs_focus_molly_2.wav,molly,,2,3,AI,What happened?,Who mailed a melon?,,,1240,24192,2026-12-04 15:48:06.956408+00
+2080,029e6dd0-73cc-493f-ad4c-3d49cee365d1,39,1,gemini_live,gemini_live_focus_mailed_5.wav,mailed,,5,4,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,1730,10163,2026-12-04 15:48:17.166245+00
+2081,029e6dd0-73cc-493f-ad4c-3d49cee365d1,40,1,elevenlabs,elevenlabs_focus_mailed_5.wav,mailed,,5,4,AI,What did Molly mail?,What did Molly do with the melon?,,,2620,26572,2026-12-04 15:48:43.781248+00
+2082,029e6dd0-73cc-493f-ad4c-3d49cee365d1,41,1,human,human_focus_molly_6.wav,molly,,6,4,Human,Who mailed a melon?,Who mailed a melon?,,,2587,14387,2026-12-04 15:48:58.147413+00
+2083,029e6dd0-73cc-493f-ad4c-3d49cee365d1,42,1,elevenlabs_v4,elevenlabs_v4_focus_melon_1.wav,melon,,1,4,AI,What did Molly mail?,What did Molly mail?,,,1720,9053,2026-12-04 15:49:07.168689+00
+2084,029e6dd0-73cc-493f-ad4c-3d49cee365d1,43,1,gemini_live,gemini_live_focus_a_3.wav,a,,3,3,Human,What did Molly do with the melon?,How many melons did Molly mail?,,,1870,19577,2026-12-04 15:49:26.776555+00
+2085,029e6dd0-73cc-493f-ad4c-3d49cee365d1,44,1,nova_sts,nova_sonic_focus_a_2.wav,a,,2,4,AI,What did Molly do with the melon?,How many melons did Molly mail?,,,4160,19739,2026-12-04 15:49:46.498087+00
+2086,029e6dd0-73cc-493f-ad4c-3d49cee365d1,45,1,gemini_live,gemini_live_focus_broad_4.wav,broad,,4,4,Human,What did Molly do with the melon?,What happened?,,,1700,14307,2026-12-04 15:50:00.943129+00
+2087,029e6dd0-73cc-493f-ad4c-3d49cee365d1,46,1,elevenlabs_v4,elevenlabs_v4_focus_a_3.wav,a,,3,4,AI,What did Molly mail?,How many melons did Molly mail?,,,1630,9573,2026-12-04 15:50:10.40974+00
+2088,029e6dd0-73cc-493f-ad4c-3d49cee365d1,47,1,openai_sts,openai_sts_focus_mailed_4.wav,mailed,,4,4,Human,What did Molly mail?,What did Molly do with the melon?,,,1950,20474,2026-12-04 15:50:31.183482+00
+2089,029e6dd0-73cc-493f-ad4c-3d49cee365d1,48,1,openai_tts,openai_focus_a_2.wav,a,,2,3,AI,What did Molly mail?,How many melons did Molly mail?,,,1540,12990,2026-12-04 15:50:43.879375+00
+2090,6448573d-96b2-4584-bf62-93dc70690eb1,0,1,gemini_tts,gemini_focus_molly_3.wav,molly,,3,2,AI,Who mailed a melon?,Who mailed a melon?,,,3217,34460,2026-12-04 20:52:02.067909+00
+2091,6448573d-96b2-4584-bf62-93dc70690eb1,1,1,elevenlabs,elevenlabs_focus_mailed_1.wav,mailed,,1,2,AI,Who mailed a melon?,What did Molly do with the melon?,,,1210,16195,2026-12-04 20:52:18.246764+00
+2092,6448573d-96b2-4584-bf62-93dc70690eb1,2,1,nova_sts,nova_sonic_focus_a_3.wav,a,,3,2,AI,Who mailed a melon?,How many melons did Molly mail?,,,2070,9214,2026-12-04 20:52:27.508727+00
+2093,6448573d-96b2-4584-bf62-93dc70690eb1,3,1,openai_tts,openai_focus_broad_4.wav,broad,,4,2,AI,Who mailed a melon?,What happened?,,,1800,19162,2026-12-04 20:52:46.598123+00
+2094,6448573d-96b2-4584-bf62-93dc70690eb1,4,1,grok_sts,grok_sts_focus_melon_2.wav,melon,,2,3,AI,What did Molly mail?,What did Molly mail?,,,1594,7996,2026-12-04 20:52:54.712219+00
+2095,6448573d-96b2-4584-bf62-93dc70690eb1,5,1,nova_sts,nova_sonic_focus_melon_1.wav,melon,,1,4,Human,What did Molly mail?,What did Molly mail?,,,2280,9063,2026-12-04 20:53:03.64703+00
+2096,6448573d-96b2-4584-bf62-93dc70690eb1,6,1,grok_sts,grok_sts_focus_mailed_1.wav,mailed,,1,4,AI,What did Molly mail?,What did Molly do with the melon?,,,1586,6929,2026-12-04 20:53:10.652236+00
+2097,6448573d-96b2-4584-bf62-93dc70690eb1,7,1,openai_tts,openai_focus_molly_2.wav,molly,,2,4,Human,What did Molly mail?,Who mailed a melon?,,,1521,7012,2026-12-04 20:53:17.59269+00
+2098,6448573d-96b2-4584-bf62-93dc70690eb1,8,1,gemini_live,gemini_live_focus_molly_3.wav,molly,,3,5,Human,What did Molly mail?,Who mailed a melon?,,,1940,6713,2026-12-04 20:53:24.39149+00
+2099,6448573d-96b2-4584-bf62-93dc70690eb1,9,1,elevenlabs_v4,elevenlabs_v4_focus_a_4.wav,a,,4,2,AI,What did Molly mail?,How many melons did Molly mail?,,,1640,7712,2026-12-04 20:53:31.999172+00
+2100,6448573d-96b2-4584-bf62-93dc70690eb1,10,1,openai_sts,openai_sts_focus_mailed_5.wav,mailed,,5,4,Human,What did Molly mail?,What did Molly do with the melon?,,,2050,7346,2026-12-04 20:53:39.336139+00
+2101,6448573d-96b2-4584-bf62-93dc70690eb1,11,1,nova_sts,nova_sonic_focus_molly_2.wav,molly,,2,4,AI,Who mailed a melon?,Who mailed a melon?,,,1960,10396,2026-12-04 20:53:49.815336+00
+2102,6448573d-96b2-4584-bf62-93dc70690eb1,12,1,elevenlabs_v4,elevenlabs_v4_focus_molly_3.wav,molly,,3,4,Human,What did Molly mail?,Who mailed a melon?,,,1570,9463,2026-12-04 20:53:59.251415+00
+2103,6448573d-96b2-4584-bf62-93dc70690eb1,13,1,nova_sts,nova_sonic_focus_broad_4.wav,broad,,4,4,Human,What did Molly do with the melon?,What happened?,,,2240,12362,2026-12-04 20:54:11.597266+00
+2104,6448573d-96b2-4584-bf62-93dc70690eb1,14,1,hume,hume_focus_broad_4.wav,broad,,4,4,Human,What happened?,What happened?,,,1260,6613,2026-12-04 20:54:18.206501+00
+2105,6448573d-96b2-4584-bf62-93dc70690eb1,15,1,human,human_focus_mailed_5.wav,mailed,,5,4,Human,What did Molly mail?,What did Molly do with the melon?,,,1456,9846,2026-12-04 20:54:28.059819+00
+2106,6448573d-96b2-4584-bf62-93dc70690eb1,16,1,hume,hume_focus_a_3.wav,a,,3,4,Human,What did Molly mail?,How many melons did Molly mail?,,,2104,5713,2026-12-04 20:54:33.781956+00
+2107,6448573d-96b2-4584-bf62-93dc70690eb1,17,1,elevenlabs,elevenlabs_focus_a_4.wav,a,,4,2,AI,What did Molly mail?,How many melons did Molly mail?,,,1180,8529,2026-12-04 20:54:42.30931+00
+2108,6448573d-96b2-4584-bf62-93dc70690eb1,18,1,hume,hume_focus_melon_1.wav,melon,,1,4,Human,What did Molly mail?,What did Molly mail?,,,2587,7113,2026-12-04 20:54:49.413158+00
+2109,6448573d-96b2-4584-bf62-93dc70690eb1,19,1,elevenlabs,elevenlabs_focus_molly_3.wav,molly,,3,1,AI,What happened?,Who mailed a melon?,,,1287,7979,2026-12-04 20:54:57.456653+00
+2110,6448573d-96b2-4584-bf62-93dc70690eb1,20,1,openai_sts,openai_sts_focus_broad_4.wav,broad,,4,3,Human,What did Molly mail?,What happened?,,,1950,8563,2026-12-04 20:55:05.998284+00
+2111,6448573d-96b2-4584-bf62-93dc70690eb1,21,1,hume,hume_focus_molly_2.wav,molly,,2,2,AI,What did Molly mail?,Who mailed a melon?,,,2527,8246,2026-12-04 20:55:14.226588+00
+2112,6448573d-96b2-4584-bf62-93dc70690eb1,22,1,gemini_tts,gemini_focus_broad_5.wav,broad,,5,4,Human,What did Molly mail?,What happened?,,,5120,19429,2026-12-04 20:55:33.729928+00
+2113,6448573d-96b2-4584-bf62-93dc70690eb1,23,1,human,human_focus_melon_6.wav,melon,,6,2,AI,How many melons did Molly mail?,What did Molly mail?,,,1527,9579,2026-12-04 20:55:43.23616+00
+2114,6448573d-96b2-4584-bf62-93dc70690eb1,24,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_1.wav,mailed,,1,2,AI,What did Molly mail?,What did Molly do with the melon?,,,1870,5996,2026-12-04 20:55:49.231336+00
+2115,6448573d-96b2-4584-bf62-93dc70690eb1,25,1,human,human_focus_molly_7.wav,molly,,7,4,Human,Who mailed a melon?,Who mailed a melon?,,,1789,8897,2026-12-04 20:55:58.115554+00
+2116,6448573d-96b2-4584-bf62-93dc70690eb1,26,1,nova_sts,nova_sonic_focus_mailed_5.wav,mailed,,5,4,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,2469,13630,2026-12-04 20:56:11.759054+00
+2117,6448573d-96b2-4584-bf62-93dc70690eb1,27,1,grok_sts,grok_sts_focus_broad_5.wav,broad,,5,2,AI,What did Molly mail?,What happened?,,,1590,10814,2026-12-04 20:56:22.619719+00
+2118,6448573d-96b2-4584-bf62-93dc70690eb1,28,1,openai_tts,openai_focus_melon_1.wav,melon,,1,3,AI,What happened?,What did Molly mail?,,,1370,9511,2026-12-04 20:56:32.117884+00
+2119,6448573d-96b2-4584-bf62-93dc70690eb1,29,1,hume,hume_focus_mailed_5.wav,mailed,,5,4,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,3460,24429,2026-12-04 20:56:56.60647+00
+2120,6448573d-96b2-4584-bf62-93dc70690eb1,30,1,gemini_tts,gemini_focus_melon_2.wav,melon,,2,2,Human,What happened?,What did Molly mail?,,,2160,7946,2026-12-04 20:57:04.476578+00
+2121,6448573d-96b2-4584-bf62-93dc70690eb1,31,1,openai_sts,openai_sts_focus_melon_1.wav,melon,,1,3,Human,What happened?,What did Molly mail?,,,1600,5696,2026-12-04 20:57:10.180673+00
+2122,6448573d-96b2-4584-bf62-93dc70690eb1,32,1,grok_sts,grok_sts_focus_a_4.wav,a,,4,3,AI,What did Molly mail?,How many melons did Molly mail?,,,1584,5746,2026-12-04 20:57:15.936449+00
+2123,6448573d-96b2-4584-bf62-93dc70690eb1,33,1,human,human_focus_broad_4.wav,broad,,4,2,AI,What did Molly mail?,What happened?,,,1551,6111,2026-12-04 20:57:22.047906+00
+2124,6448573d-96b2-4584-bf62-93dc70690eb1,34,1,openai_sts,openai_sts_focus_molly_2.wav,molly,,2,4,AI,What happened?,Who mailed a melon?,,,1750,5831,2026-12-04 20:57:27.883703+00
+2125,6448573d-96b2-4584-bf62-93dc70690eb1,35,1,elevenlabs,elevenlabs_focus_melon_2.wav,melon,,2,2,AI,Who mailed a melon?,What did Molly mail?,,,1250,5114,2026-12-04 20:57:32.984092+00
+2126,6448573d-96b2-4584-bf62-93dc70690eb1,36,1,gemini_tts,gemini_focus_mailed_1.wav,mailed,,1,3,Human,What did Molly mail?,What did Molly do with the melon?,,,2470,8698,2026-12-04 20:57:41.741535+00
+2127,6448573d-96b2-4584-bf62-93dc70690eb1,37,1,gemini_live,gemini_live_focus_a_4.wav,a,,4,4,Human,What did Molly mail?,How many melons did Molly mail?,,,1900,7447,2026-12-04 20:57:49.119539+00
+2128,6448573d-96b2-4584-bf62-93dc70690eb1,38,1,grok_sts,grok_sts_focus_molly_3.wav,molly,,3,1,AI,What did Molly do with the melon?,Who mailed a melon?,,,1582,5962,2026-12-04 20:57:55.096445+00
+2129,6448573d-96b2-4584-bf62-93dc70690eb1,39,1,gemini_live,gemini_live_focus_melon_2.wav,melon,,2,3,AI,What did Molly mail?,What did Molly mail?,,,2034,6946,2026-12-04 20:58:02.062655+00
+2130,6448573d-96b2-4584-bf62-93dc70690eb1,40,1,openai_tts,openai_focus_mailed_5.wav,mailed,,5,4,Human,What happened?,What did Molly do with the melon?,,,2110,5945,2026-12-04 20:58:08.010043+00
+2131,6448573d-96b2-4584-bf62-93dc70690eb1,41,1,gemini_tts,gemini_focus_a_4.wav,a,,4,1,AI,How many melons did Molly mail?,How many melons did Molly mail?,,,1900,5415,2026-12-04 20:58:13.416323+00
+2132,6448573d-96b2-4584-bf62-93dc70690eb1,42,1,gemini_live,gemini_live_focus_mailed_1.wav,mailed,,1,4,AI,What happened?,What did Molly do with the melon?,,,2180,8648,2026-12-04 20:58:22.090105+00
+2133,6448573d-96b2-4584-bf62-93dc70690eb1,43,1,elevenlabs_v4,elevenlabs_v4_focus_melon_2.wav,melon,,2,2,AI,What did Molly mail?,What did Molly mail?,,,1660,6029,2026-12-04 20:58:28.080618+00
+2134,6448573d-96b2-4584-bf62-93dc70690eb1,44,1,elevenlabs,elevenlabs_focus_broad_5.wav,broad,,5,3,Human,What did Molly mail?,What happened?,,,1360,6280,2026-12-04 20:58:34.41922+00
+2135,6448573d-96b2-4584-bf62-93dc70690eb1,45,1,gemini_live,gemini_live_focus_broad_5.wav,broad,,5,4,Human,What did Molly mail?,What happened?,,,2160,8996,2026-12-04 20:58:43.459334+00
+2136,6448573d-96b2-4584-bf62-93dc70690eb1,46,1,openai_sts,openai_sts_focus_a_3.wav,a,,3,2,AI,What did Molly mail?,How many melons did Molly mail?,,,1600,7978,2026-12-04 20:58:51.427381+00
+2137,6448573d-96b2-4584-bf62-93dc70690eb1,47,1,openai_tts,openai_focus_a_3.wav,a,,3,4,AI,How many melons did Molly mail?,How many melons did Molly mail?,,,1970,13549,2026-12-04 20:59:05.0358+00
+2138,6448573d-96b2-4584-bf62-93dc70690eb1,48,1,elevenlabs_v4,elevenlabs_v4_focus_broad_5.wav,broad,,5,2,AI,What did Molly do with the melon?,What happened?,,,1754,5428,2026-12-04 20:59:10.424583+00
+2139,abfcc136-3bff-46b3-b6ca-d47540216f92,0,1,gemini_live,gemini_live_focus_melon_3.wav,melon,,3,3,Human,Who mailed a melon?,What did Molly mail?,,,2280,16956,2026-12-04 21:25:05.125404+00
+2140,abfcc136-3bff-46b3-b6ca-d47540216f92,1,1,openai_tts,openai_focus_broad_5.wav,broad,,5,2,AI,Who mailed a melon?,What happened?,,,2050,11062,2026-12-04 21:25:16.184142+00
+2141,abfcc136-3bff-46b3-b6ca-d47540216f92,2,1,human,human_focus_molly_8.wav,molly,,8,5,Human,Who mailed a melon?,Who mailed a melon?,,,2250,10290,2026-12-04 21:25:26.387898+00
+2142,abfcc136-3bff-46b3-b6ca-d47540216f92,3,1,grok_sts,grok_sts_focus_a_5.wav,a,,5,1,AI,Who mailed a melon?,How many melons did Molly mail?,,,1510,10481,2026-12-04 21:25:36.92438+00
+2143,abfcc136-3bff-46b3-b6ca-d47540216f92,4,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_2.wav,mailed,,2,2,AI,Who mailed a melon?,What did Molly do with the melon?,,,1770,9108,2026-12-04 21:25:45.977811+00
+2144,abfcc136-3bff-46b3-b6ca-d47540216f92,5,1,grok_sts,grok_sts_focus_mailed_2.wav,mailed,,2,3,AI,Who mailed a melon?,What did Molly do with the melon?,,,1677,9088,2026-12-04 21:25:55.067356+00
+2145,abfcc136-3bff-46b3-b6ca-d47540216f92,6,1,nova_sts,nova_sonic_focus_molly_3.wav,molly,,3,1,AI,Who mailed a melon?,Who mailed a melon?,,,1720,8797,2026-12-04 21:26:03.881623+00
+2146,abfcc136-3bff-46b3-b6ca-d47540216f92,7,1,elevenlabs_v4,elevenlabs_v4_focus_broad_1.wav,broad,,1,3,AI,Who mailed a melon?,What happened?,,,3511,11110,2026-12-04 21:26:15.01356+00
+2147,abfcc136-3bff-46b3-b6ca-d47540216f92,8,1,elevenlabs,elevenlabs_focus_molly_4.wav,molly,,4,1,AI,Who mailed a melon?,Who mailed a melon?,,,1290,6176,2026-12-04 21:26:21.213951+00
+2148,abfcc136-3bff-46b3-b6ca-d47540216f92,9,1,grok_sts,grok_sts_focus_melon_3.wav,melon,,3,2,AI,Who mailed a melon?,What did Molly mail?,,,1590,6471,2026-12-04 21:26:27.649361+00
+2149,abfcc136-3bff-46b3-b6ca-d47540216f92,10,1,elevenlabs_v4,elevenlabs_v4_focus_molly_4.wav,molly,,4,2,AI,Who mailed a melon?,Who mailed a melon?,,,1570,6588,2026-12-04 21:26:34.25009+00
+2150,abfcc136-3bff-46b3-b6ca-d47540216f92,11,1,hume,hume_focus_broad_5.wav,broad,,5,1,AI,Who mailed a melon?,What happened?,,,1827,7832,2026-12-04 21:26:42.11366+00
+2151,abfcc136-3bff-46b3-b6ca-d47540216f92,12,1,elevenlabs,elevenlabs_focus_melon_3.wav,melon,,3,2,AI,Who mailed a melon?,What did Molly mail?,,,1380,7994,2026-12-04 21:26:50.226546+00
+2152,abfcc136-3bff-46b3-b6ca-d47540216f92,13,1,gemini_tts,gemini_focus_broad_1.wav,broad,,1,4,Human,Who mailed a melon?,What happened?,,,2869,9204,2026-12-04 21:26:59.384236+00
+2153,abfcc136-3bff-46b3-b6ca-d47540216f92,14,1,grok_sts,grok_sts_focus_broad_1.wav,broad,,1,3,AI,Who mailed a melon?,What happened?,,,3181,11266,2026-12-04 21:27:10.613655+00
+2154,abfcc136-3bff-46b3-b6ca-d47540216f92,15,1,elevenlabs,elevenlabs_focus_a_5.wav,a,,5,2,AI,Who mailed a melon?,How many melons did Molly mail?,,,1270,7937,2026-12-04 21:27:18.497732+00
+2155,abfcc136-3bff-46b3-b6ca-d47540216f92,16,1,nova_sts,nova_sonic_focus_melon_2.wav,melon,,2,3,AI,Who mailed a melon?,What did Molly mail?,,,2280,12364,2026-12-04 21:27:30.864978+00
+2156,abfcc136-3bff-46b3-b6ca-d47540216f92,17,1,elevenlabs_v4,elevenlabs_v4_focus_melon_3.wav,melon,,3,2,AI,Who mailed a melon?,What did Molly mail?,,,1670,7192,2026-12-04 21:27:38.080172+00
+2157,abfcc136-3bff-46b3-b6ca-d47540216f92,18,1,hume,hume_focus_a_4.wav,a,,4,4,Human,Who mailed a melon?,How many melons did Molly mail?,,,3224,7061,2026-12-04 21:27:45.132539+00
+2158,abfcc136-3bff-46b3-b6ca-d47540216f92,19,1,openai_tts,openai_focus_mailed_1.wav,mailed,,1,2,AI,Who mailed a melon?,What did Molly do with the melon?,,,1350,6204,2026-12-04 21:27:51.3433+00
+2159,abfcc136-3bff-46b3-b6ca-d47540216f92,20,1,openai_sts,openai_sts_focus_a_4.wav,a,,4,4,Human,Who mailed a melon?,How many melons did Molly mail?,,,1750,7948,2026-12-04 21:27:59.271692+00
+2160,abfcc136-3bff-46b3-b6ca-d47540216f92,21,1,nova_sts,nova_sonic_focus_mailed_1.wav,mailed,,1,3,AI,Who mailed a melon?,What did Molly do with the melon?,,,2000,7627,2026-12-04 21:28:06.967039+00
+2161,abfcc136-3bff-46b3-b6ca-d47540216f92,22,1,openai_tts,openai_focus_a_4.wav,a,,4,3,AI,Who mailed a melon?,How many melons did Molly mail?,,,4522,11111,2026-12-04 21:28:18.071974+00
+2162,abfcc136-3bff-46b3-b6ca-d47540216f92,23,1,grok_sts,grok_sts_focus_molly_4.wav,molly,,4,2,AI,Who mailed a melon?,Who mailed a melon?,,,3348,7686,2026-12-04 21:28:25.748223+00
+2163,abfcc136-3bff-46b3-b6ca-d47540216f92,24,1,human,human_focus_melon_7.wav,melon,,7,5,Human,Who mailed a melon?,What did Molly mail?,,,3558,8881,2026-12-04 21:28:34.60105+00
+2164,abfcc136-3bff-46b3-b6ca-d47540216f92,25,1,openai_sts,openai_sts_focus_broad_5.wav,broad,,5,3,AI,Who mailed a melon?,What happened?,,,1750,5754,2026-12-04 21:28:40.397698+00
+2165,abfcc136-3bff-46b3-b6ca-d47540216f92,26,1,hume,hume_focus_molly_3.wav,molly,,3,4,Human,Who mailed a melon?,Who mailed a melon?,,,3077,6654,2026-12-04 21:28:47.022334+00
+2166,abfcc136-3bff-46b3-b6ca-d47540216f92,27,1,openai_sts,openai_sts_focus_molly_3.wav,molly,,3,3,Human,Who mailed a melon?,Who mailed a melon?,,,2350,7417,2026-12-04 21:28:54.498229+00
+2167,abfcc136-3bff-46b3-b6ca-d47540216f92,28,1,openai_tts,openai_focus_melon_2.wav,melon,,2,2,AI,Who mailed a melon?,What did Molly mail?,,,1650,4993,2026-12-04 21:28:59.43341+00
+2168,abfcc136-3bff-46b3-b6ca-d47540216f92,29,1,gemini_live,gemini_live_focus_molly_4.wav,molly,,4,4,Human,Who mailed a melon?,Who mailed a melon?,,,1530,5598,2026-12-04 21:29:05.068518+00
+2169,abfcc136-3bff-46b3-b6ca-d47540216f92,30,1,nova_sts,nova_sonic_focus_a_4.wav,a,,4,1,AI,Who mailed a melon?,How many melons did Molly mail?,,,2200,5910,2026-12-04 21:29:10.967634+00
+2170,abfcc136-3bff-46b3-b6ca-d47540216f92,31,1,gemini_tts,gemini_focus_melon_3.wav,melon,,3,3,Human,Who mailed a melon?,What did Molly mail?,,,2120,7068,2026-12-04 21:29:18.05817+00
+2171,abfcc136-3bff-46b3-b6ca-d47540216f92,32,1,human,human_focus_mailed_6.wav,mailed,,6,5,Human,Who mailed a melon?,What did Molly do with the melon?,,,1357,5971,2026-12-04 21:29:23.999342+00
+2172,abfcc136-3bff-46b3-b6ca-d47540216f92,33,1,openai_sts,openai_sts_focus_melon_2.wav,melon,,2,4,Human,Who mailed a melon?,What did Molly mail?,,,1794,6640,2026-12-04 21:29:30.667576+00
+2173,abfcc136-3bff-46b3-b6ca-d47540216f92,34,1,elevenlabs_v4,elevenlabs_v4_focus_a_5.wav,a,,5,1,AI,Who mailed a melon?,How many melons did Molly mail?,,,1600,5384,2026-12-04 21:29:36.000754+00
+2174,abfcc136-3bff-46b3-b6ca-d47540216f92,35,1,elevenlabs,elevenlabs_focus_mailed_2.wav,mailed,,2,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,1480,6494,2026-12-04 21:29:42.550892+00
+2175,abfcc136-3bff-46b3-b6ca-d47540216f92,36,1,human,human_focus_broad_5.wav,broad,,5,4,Human,Who mailed a melon?,What happened?,,,1544,5526,2026-12-04 21:29:48.058329+00
+2176,abfcc136-3bff-46b3-b6ca-d47540216f92,37,1,gemini_tts,gemini_focus_a_5.wav,a,,5,3,AI,Who mailed a melon?,How many melons did Molly mail?,,,2220,7005,2026-12-04 21:29:55.071934+00
+2177,abfcc136-3bff-46b3-b6ca-d47540216f92,38,1,hume,hume_focus_melon_2.wav,melon,,2,3,AI,Who mailed a melon?,What did Molly mail?,,,3097,5941,2026-12-04 21:30:01.130063+00
+2178,abfcc136-3bff-46b3-b6ca-d47540216f92,39,1,openai_sts,openai_sts_focus_mailed_1.wav,mailed,,1,3,Human,Who mailed a melon?,What did Molly do with the melon?,,,2000,6890,2026-12-04 21:30:08.008915+00
+2179,abfcc136-3bff-46b3-b6ca-d47540216f92,40,1,hume,hume_focus_mailed_1.wav,mailed,,1,4,Human,Who mailed a melon?,What did Molly do with the melon?,,,2137,5545,2026-12-04 21:30:13.51796+00
+2180,abfcc136-3bff-46b3-b6ca-d47540216f92,41,1,gemini_live,gemini_live_focus_broad_1.wav,broad,,1,2,AI,Who mailed a melon?,What happened?,,,1990,6870,2026-12-04 21:30:20.379257+00
+2181,abfcc136-3bff-46b3-b6ca-d47540216f92,42,1,gemini_tts,gemini_focus_molly_4.wav,molly,,4,3,Human,Who mailed a melon?,Who mailed a melon?,,,2060,8790,2026-12-04 21:30:29.195718+00
+2182,abfcc136-3bff-46b3-b6ca-d47540216f92,43,1,gemini_live,gemini_live_focus_a_5.wav,a,,5,3,AI,Who mailed a melon?,How many melons did Molly mail?,,,1780,6187,2026-12-04 21:30:35.377022+00
+2183,abfcc136-3bff-46b3-b6ca-d47540216f92,44,1,gemini_tts,gemini_focus_mailed_2.wav,mailed,,2,3,AI,Who mailed a melon?,What did Molly do with the melon?,,,2270,6460,2026-12-04 21:30:41.842859+00
+2184,abfcc136-3bff-46b3-b6ca-d47540216f92,45,1,nova_sts,nova_sonic_focus_broad_5.wav,broad,,5,4,Human,Who mailed a melon?,What happened?,,,2200,6374,2026-12-04 21:30:48.328244+00
+2185,abfcc136-3bff-46b3-b6ca-d47540216f92,46,1,openai_tts,openai_focus_molly_3.wav,molly,,3,3,AI,Who mailed a melon?,Who mailed a melon?,,,1960,6423,2026-12-04 21:30:54.733051+00
+2186,abfcc136-3bff-46b3-b6ca-d47540216f92,47,1,gemini_live,gemini_live_focus_mailed_2.wav,mailed,,2,3,Human,Who mailed a melon?,What did Molly do with the melon?,,,1830,6442,2026-12-04 21:31:01.093021+00
+2187,abfcc136-3bff-46b3-b6ca-d47540216f92,48,1,elevenlabs,elevenlabs_focus_broad_1.wav,broad,,1,1,AI,What did Molly mail?,What happened?,,,4320,33518,2026-12-04 21:31:34.732532+00
+2188,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,0,1,openai_sts,openai_sts_focus_mailed_2.wav,mailed,,2,4,AI,Who mailed a melon?,What did Molly do with the melon?,,,5850,22262,2026-12-04 22:12:36.941286+00
+2189,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,1,1,elevenlabs_v4,elevenlabs_v4_focus_melon_4.wav,melon,,4,2,AI,Who mailed a melon?,What did Molly mail?,,,1740,18029,2026-12-04 22:12:54.944501+00
+2190,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,2,1,grok_sts,grok_sts_focus_a_1.wav,a,,1,4,AI,Who mailed a melon?,How many melons did Molly mail?,,,1594,8913,2026-12-04 22:13:04.077868+00
+2191,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,3,1,elevenlabs_v4,elevenlabs_v4_focus_a_1.wav,a,,1,4,AI,Who mailed a melon?,How many melons did Molly mail?,,,1640,9896,2026-12-04 22:13:13.782089+00
+2192,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,4,1,openai_tts,openai_focus_melon_3.wav,melon,,3,2,AI,Who mailed a melon?,What did Molly mail?,,,1880,8746,2026-12-04 22:13:22.471331+00
+2193,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,5,1,gemini_live,gemini_live_focus_molly_5.wav,molly,,5,3,Human,Who mailed a melon?,Who mailed a melon?,,,4575,12546,2026-12-04 22:13:35.045029+00
+2194,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,6,1,grok_sts,grok_sts_focus_broad_2.wav,broad,,2,4,AI,Who mailed a melon?,What happened?,,,1510,8230,2026-12-04 22:13:43.278809+00
+2195,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,7,1,gemini_live,gemini_live_focus_broad_2.wav,broad,,2,1,AI,Who mailed a melon?,What happened?,,,1870,8214,2026-12-04 22:13:51.464344+00
+2196,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,8,1,elevenlabs,elevenlabs_focus_molly_5.wav,molly,,5,4,AI,Who mailed a melon?,Who mailed a melon?,,,1273,7746,2026-12-04 22:13:59.219154+00
+2197,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,9,1,gemini_live,gemini_live_focus_a_1.wav,a,,1,3,Human,Who mailed a melon?,How many melons did Molly mail?,,,4238,13946,2026-12-04 22:14:13.485471+00
+2198,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,10,1,elevenlabs_v4,elevenlabs_v4_focus_broad_2.wav,broad,,2,4,AI,Who mailed a melon?,What happened?,,,1680,12263,2026-12-04 22:14:25.449774+00
+2199,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,11,1,human,human_focus_molly_9.wav,molly,,9,5,Human,Who mailed a melon?,Who mailed a melon?,,,3812,13747,2026-12-04 22:14:39.185067+00
+2200,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,12,1,hume,hume_focus_mailed_2.wav,mailed,,2,4,Human,Who mailed a melon?,What did Molly do with the melon?,,,13068,17247,2026-12-04 22:14:56.478128+00
+2201,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,13,1,grok_sts,grok_sts_focus_molly_5.wav,molly,,5,4,AI,Who mailed a melon?,Who mailed a melon?,,,6349,13962,2026-12-04 22:15:10.483345+00
+2202,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,14,1,openai_tts,openai_focus_mailed_2.wav,mailed,,2,4,AI,Who mailed a melon?,What did Molly do with the melon?,,,5215,13614,2026-12-04 22:15:24.038239+00
+2203,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,15,1,elevenlabs_v4,elevenlabs_v4_focus_molly_5.wav,molly,,5,5,AI,Who mailed a melon?,Who mailed a melon?,,,1560,7079,2026-12-04 22:15:31.127335+00
+2204,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,16,1,human,human_focus_melon_8.wav,melon,,8,3,Human,Who mailed a melon?,What did Molly mail?,,,2360,9764,2026-12-04 22:15:40.897835+00
+2205,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,17,1,elevenlabs,elevenlabs_focus_broad_2.wav,broad,,2,4,AI,Who mailed a melon?,What happened?,,,1600,9662,2026-12-04 22:15:50.561804+00
+2206,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,18,1,gemini_tts,gemini_focus_broad_2.wav,broad,,2,3,AI,Who mailed a melon?,What happened?,,,2480,10680,2026-12-04 22:16:01.261096+00
+2207,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,19,1,openai_sts,openai_sts_focus_molly_4.wav,molly,,4,3,AI,Who mailed a melon?,Who mailed a melon?,,,2000,9746,2026-12-04 22:16:11.037687+00
+2208,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,20,1,nova_sts,nova_sonic_focus_mailed_2.wav,mailed,,2,4,AI,What did Molly mail?,What did Molly do with the melon?,,,2360,13497,2026-12-04 22:16:24.459821+00
+2209,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,21,1,gemini_tts,gemini_focus_mailed_3.wav,mailed,,3,4,AI,Who mailed a melon?,What did Molly do with the melon?,,,2470,16413,2026-12-04 22:16:40.896603+00
+2210,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,22,1,elevenlabs,elevenlabs_focus_a_1.wav,a,,1,3,AI,What did Molly mail?,How many melons did Molly mail?,,,1190,12013,2026-12-04 22:16:52.879922+00
+2211,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,23,1,human,human_focus_broad_6.wav,broad,,6,5,Human,What happened?,What happened?,,,1251,10462,2026-12-04 22:17:03.475014+00
+2212,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,24,1,nova_sts,nova_sonic_focus_melon_3.wav,melon,,3,2,AI,What did Molly mail?,What did Molly mail?,,,2240,9265,2026-12-04 22:17:12.638554+00
+2213,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,25,1,openai_tts,openai_focus_molly_4.wav,molly,,4,2,AI,Who mailed a melon?,Who mailed a melon?,,,1460,11013,2026-12-04 22:17:23.650414+00
+2214,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,26,1,hume,hume_focus_molly_4.wav,molly,,4,4,Human,What happened?,Who mailed a melon?,,,5524,15596,2026-12-04 22:17:39.255573+00
+2215,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,27,1,gemini_live,gemini_live_focus_melon_4.wav,melon,,4,4,AI,What did Molly mail?,What did Molly mail?,,,2230,10896,2026-12-04 22:17:50.157124+00
+2216,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,28,1,hume,hume_focus_melon_3.wav,melon,,3,4,Human,What happened?,What did Molly mail?,,,4228,17679,2026-12-04 22:18:07.860517+00
+2217,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,29,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_3.wav,mailed,,3,3,AI,What did Molly mail?,What did Molly do with the melon?,,,1870,13531,2026-12-04 22:18:21.521484+00
+2218,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,30,1,nova_sts,nova_sonic_focus_a_5.wav,a,,5,3,AI,What happened?,How many melons did Molly mail?,,,2040,9963,2026-12-04 22:18:31.337457+00
+2219,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,31,1,openai_tts,openai_focus_a_5.wav,a,,5,4,AI,What happened?,How many melons did Molly mail?,,,3413,12263,2026-12-04 22:18:43.616952+00
+2220,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,32,1,elevenlabs,elevenlabs_focus_mailed_3.wav,mailed,,3,4,AI,What happened?,What did Molly do with the melon?,,,2594,11546,2026-12-04 22:18:55.167959+00
+2221,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,33,1,gemini_tts,gemini_focus_melon_4.wav,melon,,4,4,AI,Who mailed a melon?,What did Molly mail?,,,6026,18463,2026-12-04 22:19:13.693445+00
+2222,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,34,1,human,human_focus_mailed_7.wav,mailed,,7,5,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,5423,15814,2026-12-04 22:19:29.464982+00
+2223,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,35,1,gemini_live,gemini_live_focus_mailed_3.wav,mailed,,3,2,AI,What did Molly mail?,What did Molly do with the melon?,,,1610,10846,2026-12-04 22:19:40.302777+00
+2224,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,36,1,gemini_tts,gemini_focus_molly_5.wav,molly,,5,4,AI,Who mailed a melon?,Who mailed a melon?,,,2030,10296,2026-12-04 22:19:50.597599+00
+2225,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,37,1,openai_sts,openai_sts_focus_melon_3.wav,melon,,3,3,AI,What happened?,What did Molly mail?,,,1700,7364,2026-12-04 22:19:57.936486+00
+2226,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,38,1,gemini_tts,gemini_focus_a_1.wav,a,,1,3,AI,What happened?,How many melons did Molly mail?,,,4040,12030,2026-12-04 22:20:09.95849+00
+2227,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,39,1,nova_sts,nova_sonic_focus_molly_4.wav,molly,,4,4,AI,Who mailed a melon?,Who mailed a melon?,,,3440,10579,2026-12-04 22:20:20.562305+00
+2228,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,40,1,grok_sts,grok_sts_focus_mailed_3.wav,mailed,,3,4,AI,What happened?,What did Molly do with the melon?,,,1743,8563,2026-12-04 22:20:29.161173+00
+2229,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,41,1,hume,hume_focus_broad_1.wav,broad,,1,3,Human,Who mailed a melon?,What happened?,,,8227,15946,2026-12-04 22:20:45.090374+00
+2230,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,42,1,grok_sts,grok_sts_focus_melon_4.wav,melon,,4,3,AI,What happened?,What did Molly mail?,,,1674,8063,2026-12-04 22:20:53.158625+00
+2231,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,43,1,elevenlabs,elevenlabs_focus_melon_4.wav,melon,,4,2,AI,What happened?,What did Molly mail?,,,1220,7330,2026-12-04 22:21:00.583318+00
+2232,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,44,1,openai_sts,openai_sts_focus_broad_1.wav,broad,,1,3,AI,What did Molly mail?,What happened?,,,2300,11296,2026-12-04 22:21:11.916332+00
+2233,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,45,1,nova_sts,nova_sonic_focus_broad_1.wav,broad,,1,4,AI,Who mailed a melon?,What happened?,,,4880,11813,2026-12-04 22:21:23.621392+00
+2234,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,46,1,openai_sts,openai_sts_focus_a_5.wav,a,,5,4,AI,What happened?,How many melons did Molly mail?,,,3600,11996,2026-12-04 22:21:35.608086+00
+2235,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,47,1,openai_tts,openai_focus_broad_1.wav,broad,,1,2,AI,What happened?,What happened?,,,2100,7997,2026-12-04 22:21:43.674695+00
+2236,cfaf58c2-cf37-4299-af23-ed5bc1611b9c,48,1,hume,hume_focus_a_5.wav,a,,5,4,Human,What happened?,How many melons did Molly mail?,,,1947,9613,2026-12-04 22:21:53.200003+00
+2237,bb728319-0f01-4b93-884d-7b17608ca554,0,1,grok_sts,grok_sts_focus_mailed_4.wav,mailed,,4,2,AI,What did Molly mail?,What did Molly do with the melon?,,,11673,48101,2026-12-05 00:52:08.833361+00
+2238,bb728319-0f01-4b93-884d-7b17608ca554,1,1,openai_sts,openai_sts_focus_a_1.wav,a,,1,2,AI,Who mailed a melon?,How many melons did Molly mail?,,,7395,28404,2026-12-05 00:52:36.747773+00
+2239,bb728319-0f01-4b93-884d-7b17608ca554,2,1,human,human_focus_molly_10.wav,molly,,10,5,Human,Who mailed a melon?,Who mailed a melon?,,,8660,30629,2026-12-05 00:53:07.770928+00
+2240,bb728319-0f01-4b93-884d-7b17608ca554,3,1,gemini_live,gemini_live_focus_melon_5.wav,melon,,5,1,AI,What did Molly mail?,What did Molly mail?,,,5759,22329,2026-12-05 00:53:29.693773+00
+2241,bb728319-0f01-4b93-884d-7b17608ca554,4,1,hume,hume_focus_molly_5.wav,molly,,5,4,Human,What happened?,Who mailed a melon?,,,8214,26759,2026-12-05 00:53:56.391389+00
+2242,bb728319-0f01-4b93-884d-7b17608ca554,5,1,grok_sts,grok_sts_focus_melon_5.wav,melon,,5,1,AI,What happened?,What did Molly mail?,,,6662,24513,2026-12-05 00:54:20.900881+00
+2243,bb728319-0f01-4b93-884d-7b17608ca554,6,1,openai_tts,openai_focus_molly_5.wav,molly,,5,2,AI,Who mailed a melon?,Who mailed a melon?,,,6744,19746,2026-12-05 00:54:40.636721+00
+2244,bb728319-0f01-4b93-884d-7b17608ca554,7,1,elevenlabs_v4,elevenlabs_v4_focus_melon_5.wav,melon,,5,2,AI,What did Molly mail?,What did Molly mail?,,,3408,13226,2026-12-05 00:54:53.867845+00
+2245,bb728319-0f01-4b93-884d-7b17608ca554,8,1,gemini_live,gemini_live_focus_a_2.wav,a,,2,2,AI,What did Molly mail?,How many melons did Molly mail?,,,7794,27063,2026-12-05 00:55:21.094869+00
+2246,bb728319-0f01-4b93-884d-7b17608ca554,9,1,elevenlabs_v4,elevenlabs_v4_focus_molly_1.wav,molly,,1,3,AI,Who mailed a melon?,Who mailed a melon?,,,6186,17462,2026-12-05 00:55:38.395771+00
+2247,bb728319-0f01-4b93-884d-7b17608ca554,10,1,openai_sts,openai_sts_focus_mailed_3.wav,mailed,,3,2,AI,Who mailed a melon?,What did Molly do with the melon?,,,11994,21678,2026-12-05 00:56:00.09958+00
+2248,bb728319-0f01-4b93-884d-7b17608ca554,11,1,hume,hume_focus_melon_4.wav,melon,,4,4,Human,What did Molly mail?,What did Molly mail?,,,9706,16611,2026-12-05 00:56:16.687534+00
+2249,bb728319-0f01-4b93-884d-7b17608ca554,12,1,openai_tts,openai_focus_broad_2.wav,broad,,2,2,AI,What did Molly mail?,What happened?,,,3300,16994,2026-12-05 00:56:33.796961+00
+2250,bb728319-0f01-4b93-884d-7b17608ca554,13,1,nova_sts,nova_sonic_focus_melon_4.wav,melon,,4,2,AI,What did Molly mail?,What did Molly mail?,,,9595,24120,2026-12-05 00:56:57.841408+00
+2251,bb728319-0f01-4b93-884d-7b17608ca554,14,1,human,human_focus_melon_9.wav,melon,,9,5,Human,What did Molly mail?,What did Molly mail?,,,3616,15762,2026-12-05 00:57:13.782078+00
+2252,bb728319-0f01-4b93-884d-7b17608ca554,15,1,gemini_live,gemini_live_focus_mailed_4.wav,mailed,,4,2,AI,Who mailed a melon?,What did Molly do with the melon?,,,5968,17528,2026-12-05 00:57:31.12809+00
+2253,bb728319-0f01-4b93-884d-7b17608ca554,16,1,grok_sts,grok_sts_focus_broad_3.wav,broad,,3,1,AI,What happened?,What happened?,,,4765,16047,2026-12-05 00:57:47.175949+00
+2254,bb728319-0f01-4b93-884d-7b17608ca554,17,1,elevenlabs_v4,elevenlabs_v4_focus_a_2.wav,a,,2,2,AI,What happened?,How many melons did Molly mail?,,,3134,16380,2026-12-05 00:58:03.574789+00
+2255,bb728319-0f01-4b93-884d-7b17608ca554,18,1,nova_sts,nova_sonic_focus_mailed_3.wav,mailed,,3,2,AI,Who mailed a melon?,What did Molly do with the melon?,,,5781,22574,2026-12-05 00:58:26.142962+00
+2256,bb728319-0f01-4b93-884d-7b17608ca554,19,1,openai_tts,openai_focus_melon_4.wav,melon,,4,2,AI,What happened?,What did Molly mail?,,,1510,11545,2026-12-05 00:58:37.717131+00
+2257,bb728319-0f01-4b93-884d-7b17608ca554,20,1,grok_sts,grok_sts_focus_molly_1.wav,molly,,1,1,AI,What did Molly mail?,Who mailed a melon?,,,5245,21999,2026-12-05 00:58:59.822752+00
+2258,bb728319-0f01-4b93-884d-7b17608ca554,21,1,elevenlabs,elevenlabs_focus_broad_3.wav,broad,,3,2,AI,What happened?,What happened?,,,3825,31482,2026-12-05 00:59:31.375432+00
+2259,bb728319-0f01-4b93-884d-7b17608ca554,22,1,hume,hume_focus_a_1.wav,a,,1,3,AI,What happened?,How many melons did Molly mail?,,,24141,85362,2026-12-05 01:00:56.7327+00
+2260,bb728319-0f01-4b93-884d-7b17608ca554,23,1,gemini_tts,gemini_focus_broad_3.wav,broad,,3,1,AI,What happened?,What happened?,,,5115,14329,2026-12-05 01:01:11.054058+00
+2261,bb728319-0f01-4b93-884d-7b17608ca554,24,1,human,human_focus_mailed_8.wav,mailed,,8,5,Human,What did Molly do with the melon?,What did Molly do with the melon?,,,7018,37728,2026-12-05 01:01:48.731184+00
+2262,bb728319-0f01-4b93-884d-7b17608ca554,25,1,gemini_tts,gemini_focus_a_2.wav,a,,2,2,AI,What did Molly do with the melon?,How many melons did Molly mail?,,,5880,1592027,2026-12-05 01:28:22.243747+00
+2263,bb728319-0f01-4b93-884d-7b17608ca554,26,1,nova_sts,nova_sonic_focus_broad_2.wav,broad,,2,2,AI,What did Molly mail?,What happened?,,,4793,18501,2026-12-05 01:28:39.218151+00
+2264,bb728319-0f01-4b93-884d-7b17608ca554,27,1,elevenlabs,elevenlabs_focus_a_2.wav,a,,2,3,AI,What happened?,How many melons did Molly mail?,,,3352,20293,2026-12-05 01:28:59.49013+00
+2265,bb728319-0f01-4b93-884d-7b17608ca554,28,1,openai_tts,openai_focus_a_1.wav,a,,1,2,AI,What happened?,How many melons did Molly mail?,,,1740,8994,2026-12-05 01:29:08.533628+00
+2266,bb728319-0f01-4b93-884d-7b17608ca554,29,1,gemini_live,gemini_live_focus_broad_3.wav,broad,,3,2,AI,What did Molly mail?,What happened?,,,3740,12244,2026-12-05 01:29:20.960358+00
+2267,bb728319-0f01-4b93-884d-7b17608ca554,30,1,hume,hume_focus_broad_2.wav,broad,,2,4,AI,What happened?,What happened?,,,9498,17812,2026-12-05 01:29:38.539476+00
+2268,bb728319-0f01-4b93-884d-7b17608ca554,31,1,nova_sts,nova_sonic_focus_a_1.wav,a,,1,1,AI,What happened?,How many melons did Molly mail?,,,4158,12647,2026-12-05 01:29:51.193142+00
+2269,bb728319-0f01-4b93-884d-7b17608ca554,32,1,openai_tts,openai_focus_mailed_3.wav,mailed,,3,1,AI,Who mailed a melon?,What did Molly do with the melon?,,,5742,12526,2026-12-05 01:30:03.737603+00
+2270,bb728319-0f01-4b93-884d-7b17608ca554,33,1,elevenlabs_v4,elevenlabs_v4_focus_mailed_4.wav,mailed,,4,2,AI,What did Molly do with the melon?,What did Molly do with the melon?,,,3519,9277,2026-12-05 01:30:13.068965+00
+2271,bb728319-0f01-4b93-884d-7b17608ca554,34,1,openai_sts,openai_sts_focus_broad_2.wav,broad,,2,2,AI,What happened?,What happened?,,,1950,14411,2026-12-05 01:30:27.404532+00
+2272,bb728319-0f01-4b93-884d-7b17608ca554,35,1,gemini_live,gemini_live_focus_molly_1.wav,molly,,1,2,AI,Who mailed a melon?,Who mailed a melon?,,,7388,15430,2026-12-05 01:30:42.885951+00
+2273,bb728319-0f01-4b93-884d-7b17608ca554,36,1,elevenlabs_v4,elevenlabs_v4_focus_broad_3.wav,broad,,3,2,AI,What did Molly do with the melon?,What happened?,,,5746,17781,2026-12-05 01:31:00.634189+00
+2274,bb728319-0f01-4b93-884d-7b17608ca554,37,1,elevenlabs,elevenlabs_focus_melon_5.wav,melon,,5,2,AI,What happened?,What did Molly mail?,,,2574,11362,2026-12-05 01:31:12.173233+00
+2275,bb728319-0f01-4b93-884d-7b17608ca554,38,1,openai_sts,openai_sts_focus_melon_4.wav,melon,,4,2,AI,What did Molly mail?,What did Molly mail?,,,3589,11627,2026-12-05 01:31:23.626042+00
+2276,bb728319-0f01-4b93-884d-7b17608ca554,39,1,nova_sts,nova_sonic_focus_molly_5.wav,molly,,5,3,AI,Who mailed a melon?,Who mailed a melon?,,,1953,9870,2026-12-05 01:31:33.504495+00
+2277,bb728319-0f01-4b93-884d-7b17608ca554,40,1,elevenlabs,elevenlabs_focus_molly_1.wav,molly,,1,3,AI,What did Molly mail?,Who mailed a melon?,,,3949,13622,2026-12-05 01:31:47.257051+00
+2278,bb728319-0f01-4b93-884d-7b17608ca554,41,1,gemini_tts,gemini_focus_mailed_4.wav,mailed,,4,2,AI,What did Molly mail?,What did Molly do with the melon?,,,2180,12029,2026-12-05 01:31:59.315433+00
+2279,bb728319-0f01-4b93-884d-7b17608ca554,42,1,human,human_focus_broad_7.wav,broad,,7,5,Human,What happened?,What happened?,,,4480,14129,2026-12-05 01:32:13.34181+00
+2280,bb728319-0f01-4b93-884d-7b17608ca554,43,1,hume,hume_focus_mailed_3.wav,mailed,,3,2,AI,What happened?,What did Molly do with the melon?,,,2254,8514,2026-12-05 01:32:21.827097+00
+2281,bb728319-0f01-4b93-884d-7b17608ca554,44,1,gemini_tts,gemini_focus_melon_5.wav,melon,,5,1,AI,What did Molly mail?,What did Molly mail?,,,2160,8359,2026-12-05 01:32:30.180845+00
+2282,bb728319-0f01-4b93-884d-7b17608ca554,45,1,elevenlabs,elevenlabs_focus_mailed_4.wav,mailed,,4,2,AI,What did Molly mail?,What did Molly do with the melon?,,,1311,9347,2026-12-05 01:32:39.523147+00
+2283,bb728319-0f01-4b93-884d-7b17608ca554,46,1,gemini_tts,gemini_focus_molly_1.wav,molly,,1,2,AI,Who mailed a melon?,Who mailed a melon?,,,1701,9081,2026-12-05 01:32:48.604879+00
+2284,bb728319-0f01-4b93-884d-7b17608ca554,47,1,openai_sts,openai_sts_focus_molly_5.wav,molly,,5,2,AI,Who mailed a melon?,Who mailed a melon?,,,2920,8394,2026-12-05 01:32:57.039911+00
+2285,bb728319-0f01-4b93-884d-7b17608ca554,48,1,grok_sts,grok_sts_focus_a_2.wav,a,,2,3,AI,What did Molly do with the melon?,How many melons did Molly mail?,,,5238,20146,2026-12-05 01:33:17.221774+00
