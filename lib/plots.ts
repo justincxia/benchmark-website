@@ -25,7 +25,7 @@ const model = (key: string): PlotOption => ({ id: key, label: modelByKey(key)?.n
 /** Models with a focus plot (duration, pitch and intensity per word, by focus condition). */
 const FOCUS_MODELS = ['elevenlabs', 'gemini_tts', 'gemini_live', 'openai_tts', 'openai_sts', 'hume', 'grok_tts', 'human'];
 
-/** Models with ambiguity boundary-cue plots, one per sentence. */
+/** Models with ambiguity plots (duration, pitch, intensity and pause per word, by reading), one per sentence. */
 const AMBIGUITY_MODELS = ['gemini_tts', 'openai_tts', 'hume', 'grok_tts', 'grok_sts', 'nova_sts', 'human'];
 
 /** Sentence ids as the plotting script names them, with the words that identify each sentence. */
@@ -44,8 +44,8 @@ export const PLOTS: Record<Experiment, PlotSet> = {
       { label: 'Model', options: AMBIGUITY_MODELS.map(model) },
       { label: 'Sentence', options: AMBIGUITY_SENTENCES },
     ],
-    width: 1500,
-    height: 480,
+    width: 2640,
+    height: 600,
   },
 };
 

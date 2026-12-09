@@ -190,7 +190,7 @@ test('acoustic plots: the picked model and sentence choose the image, and every 
   await page.getByTestId('plot-pick-human').click();
   await page.getByTestId('plot-pick-old_men').click();
   await expect(img).toHaveAttribute('src', '/plots/ambiguity_human_old_men.png');
-  await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBe(1500);
+  await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBe(2640);
 });
 
 test('an (i) description is a popup over the page: it moves nothing and sits on top of the table', async ({ page }) => {

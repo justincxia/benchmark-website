@@ -12,7 +12,8 @@ has Leaderboard, Arena and Record. The leaderboard shows one experiment at a tim
 `?exp=2`; the old `/experiment-1` and `/experiment-2` addresses redirect there): its results table,
 bar charts drawn from the same numbers, the acoustic plots, and example clips, with every
 description behind an (i) button. The plot images in `public/plots` are copies of `PURM/plots/*.png`
-renamed to the model keys in `lib/models.ts` (`lib/plots.ts` lists them); the site-name pill (top left) links to `/`, the user-icon pill (top right) links to `/account`,
+renamed to the model keys in `lib/models.ts` (`lib/plots.ts` lists them; the Exp 2 ones are the per-sentence
+`ambiguity_contours_{model}_{sentence}.png` from `scripts/plot_ambiguity_contours.py`); the site-name pill (top left) links to `/`, the user-icon pill (top right) links to `/account`,
 and its cog opens a preferences menu (for now one row, Theme, with the Light/Dark switcher; the
 only theme control). Every page ends with a centered footer line, "Made by Penn Phonetics Lab - Privacy policy", with the last two words linked to `/privacy`. APIs:
 stimuli at `/stimuli/<file>` (static files), `POST /api/responses`, the SONA routes under `/api/sona/`, the
