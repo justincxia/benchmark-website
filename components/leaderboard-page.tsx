@@ -219,10 +219,11 @@ export function LeaderboardPage({
               </>
             ) : (
               <>
-                Measured from each model&apos;s recordings, not from the survey. For the word before the possible
-                break in each sentence, the three panels show the pause after it, how long it is relative to
-                the other words, and the pitch reset across the break. Each line joins one speaker&apos;s
-                recordings of meaning A and meaning B, so a slope means the two readings were spoken differently.
+                Measured from each model&apos;s recordings, not from the survey. For each word of the sentence,
+                the four panels show its duration relative to the last word, its highest pitch and its mean
+                intensity (both as z-scores), and the pause after it, with one line per reading (meaning A and
+                meaning B, each averaged over the recordings). The dotted line marks the possible break: where the
+                two readings differ, the lines should pull apart around it.
               </>
             )}
           </InfoHeading>

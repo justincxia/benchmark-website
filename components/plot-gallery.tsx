@@ -51,7 +51,7 @@ export function PlotGallery({ experiment }: { experiment: Experiment }) {
         <Image
           data-testid="plot-image"
           src={plotSrc(experiment, picked)}
-          alt={`${experiment === 1 ? 'Focus' : 'Boundary cue'} plot: ${labels.join(', ')}`}
+          alt={`${experiment === 1 ? 'Focus' : 'Ambiguity'} plot: ${labels.join(', ')}`}
           width={set.width}
           height={set.height}
           unoptimized
