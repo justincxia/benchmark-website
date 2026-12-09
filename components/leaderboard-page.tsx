@@ -1,9 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useTheme } from '@/lib/theme';
-import { hasData, metricsFor, withInterpSentences, type MetricRow, type View } from '@/lib/metrics';
+import {
+  hasData,
+  metricsFor,
+  withFocusConditions,
+  withInterpSentences,
+  type CountsByCondition,
+  type MetricRow,
+  type View,
+} from '@/lib/metrics';
 import type { ListenerResults } from '@/lib/perception';
 import type { Exp2InterpBySentence } from '@/lib/db/types';
 import { SentenceFilter } from '@/components/sentence-filter';
@@ -16,6 +24,7 @@ import {
   INTERPRETATION_PROMPT,
   NATURALNESS_OPTIONS,
   NATURALNESS_PROMPT,
+  QUESTION_OPTIONS,
   QUESTION_PROMPT,
   type Exp2Sentence,
 } from '@/lib/experiments';
@@ -26,6 +35,21 @@ import { ScoreScatter } from '@/components/score-scatter';
 import { MODELS } from '@/lib/models';
 import { PlotGallery } from '@/components/plot-gallery';
 import { ExampleClips, type ExampleClip } from '@/components/example-clips';
+
+/** Exp 1 focus conditions for the focus-accuracy filter, in the survey's question order. */
+const FOCUS_ITEMS = QUESTION_OPTIONS.map((q) => {
+  const condition = EXP1_CONDITIONS.find((c) => INTENDED_QUESTION[c] === q)!;
+  return { condition, text: `${condition === 'broad' ? 'Broad' : `“${condition}”`}: ${q}` };
+});
+
+/** Short names for the Exp 2 sentences, as in the acoustic-plot picker. */
+const SENTENCE_LABELS: Record<string, string> = {
+  servant_actress: 'Servant of the actress',
+  lisa_telescope: 'Lisa and the telescope',
+  mirror_hallway: 'Mirror in the hallway',
+  old_men_women: 'Old men and women',
+  knife_towel_box: 'Knife, towel and box',
+};
 
 /** Exp 2 models whose prompts had the comma cheat sheet, marked with * in the table. */
 const CHEAT_SHEET_MODELS: ReadonlySet<string> = new Set(MODELS.filter((m) => m.exp2CheatSheet).map((m) => m.key));
@@ -46,6 +70,7 @@ export function LeaderboardPage({
   rows: allRows,
   listenerCounts,
   interpBySentence,
+  focusByCondition,
   sentences,
   examples,
 }: {
@@ -55,6 +80,8 @@ export function LeaderboardPage({
   listenerCounts?: ListenerResults['counts'];
   /** Exp 2 interpretation counts per model and sentence, for the sentence filter. */
   interpBySentence: Exp2InterpBySentence;
+  /** Exp 1 focus counts per model and focus condition, for the condition filter. */
+  focusByCondition: CountsByCondition;
   /** The Experiment 2 sentences, shown in its description. */
   sentences: Exp2Sentence[];
   examples: ExampleClip[];
@@ -64,44 +91,55 @@ export function LeaderboardPage({
   // Experiment 2: the sentences that count towards interpretation accuracy. All of them to start.
   const [counted, setCounted] = useState<string[]>(() => sentences.map((s) => s.condition));
   const filtering = experiment === 2 && counted.length < sentences.length;
-  const rows = filtering ? withInterpSentences(allRows, interpBySentence, counted) : allRows;
+  // Experiment 1: the focus conditions that count towards focus accuracy. All of them to start.
+  const [focusCounted, setFocusCounted] = useState<string[]>(() => FOCUS_ITEMS.map((c) => c.condition));
+  const focusFiltering = experiment === 1 && focusCounted.length < FOCUS_ITEMS.length;
+  const rows = filtering
+    ? withInterpSentences(allRows, interpBySentence, counted)
+    : focusFiltering
+      ? withFocusConditions(allRows, focusByCondition, focusCounted)
+      : allRows;
   const anyData = columns.some((key) => hasData(rows, key));
   const title = EXPERIMENTS.find((e) => e.id === experiment)!.title;
 
   return (
     <>
       <InfoHeading id="leaderboard" title="Leaderboard" level="h1">
-        Results from two human perception surveys, one experiment at a time, and from the speech models
-        themselves listening to human recordings. Click a column header to sort by it. — means the model has no
-        data for that column yet.
+        Models as speakers: the speech models&apos; recordings rated by human listeners in two perception
+        surveys, one experiment at a time. Models as listeners: the speech models themselves listening to human
+        recordings. Click a column header to sort by it. Each table shows the top
+        three; the arrow under it shows the rest. — means the model has no data for that column yet.
       </InfoHeading>
 
-      <div
-        className="mb-8 inline-flex max-w-full gap-1 overflow-x-auto rounded-lg p-1"
-        style={{ background: t.muted }}
-        role="group"
-        aria-label="Experiment"
-      >
-        {EXPERIMENTS.map((e) => {
-          const active = e.id === experiment;
-          return (
-            <Link
-              key={e.id}
-              href={`/leaderboard?exp=${e.id}`}
-              scroll={false}
-              data-testid={`exp-switch-${e.id}`}
-              aria-current={active ? 'page' : undefined}
-              className="whitespace-nowrap rounded-md px-3.5 py-1.5 text-[13px] font-medium no-underline"
-              style={{
-                background: active ? t.card : 'transparent',
-                color: active ? t.fg : t.mutedFg,
-                boxShadow: active ? t.shadow : 'none',
-              }}
-            >
-              {e.title}
-            </Link>
-          );
-        })}
+      {/* Two levels: models as speakers (the two survey experiments) or models as listeners. */}
+      <div className="mb-8 flex flex-col items-start gap-2">
+        <Segmented label="Leaderboard">
+          <SegmentLink
+            href={experiment === 'listeners' ? '/leaderboard?exp=1' : `/leaderboard?exp=${experiment}`}
+            testId="view-switch-speakers"
+            active={experiment !== 'listeners'}
+          >
+            Models as speakers
+          </SegmentLink>
+          <SegmentLink href="/leaderboard?exp=listeners" testId="exp-switch-listeners" active={experiment === 'listeners'}>
+            Models as listeners
+          </SegmentLink>
+        </Segmented>
+        {experiment !== 'listeners' && (
+          <Segmented label="Experiment" small>
+            {EXPERIMENTS.filter((e) => e.id !== 'listeners').map((e) => (
+              <SegmentLink
+                key={e.id}
+                href={`/leaderboard?exp=${e.id}`}
+                testId={`exp-switch-${e.id}`}
+                active={e.id === experiment}
+                small
+              >
+                {e.title}
+              </SegmentLink>
+            ))}
+          </Segmented>
+        )}
       </div>
 
       {/* Keyed by experiment so the sort, the open descriptions and the picked plot reset. */}
@@ -121,7 +159,19 @@ export function LeaderboardPage({
             headerExtras={
               experiment === 2
                 ? { exp2Interp: <SentenceFilter sentences={sentences} counted={counted} onChange={setCounted} /> }
-                : undefined
+                : experiment === 1
+                  ? {
+                      exp1Focus: (
+                        <SentenceFilter
+                          sentences={FOCUS_ITEMS}
+                          counted={focusCounted}
+                          onChange={setFocusCounted}
+                          noun="condition"
+                          testIdPrefix="focus"
+                        />
+                      ),
+                    }
+                  : undefined
             }
             marked={experiment === 2 ? CHEAT_SHEET_MODELS : undefined}
           />
@@ -142,6 +192,8 @@ export function LeaderboardPage({
             <InfoHeading id="charts" title="Charts">
               The same numbers as the table, one chart per column, with the models ordered from highest to
               lowest. Percentages are drawn on a 0–100% scale and naturalness on the 1–5 rating scale.
+              {experiment === 1 &&
+                ' The Conditions menu beside the Focus accuracy column picks which focus conditions count towards accuracy, in the table and in these charts; naturalness and judged human always use all five.'}
               {experiment === 1 &&
                 ' The last chart plots each model’s naturalness against its focus accuracy; its axes are fitted to the data and do not start at zero. Colour shows whether a model is text-to-speech (TTS) or speech-to-speech (STS), the checkboxes above it hide or show each type, and hovering over or clicking a point shows its details.'}
               {experiment === 2 &&
@@ -177,18 +229,90 @@ export function LeaderboardPage({
           <PlotGallery experiment={experiment} />
         </section>
 
-        <ExampleClips
-          clips={examples}
-          caption={
-            experiment === 1
-              ? 'Take 1 of the broad condition for each model.'
-              : `“${sentences[0]?.text ?? ''}”, interpretation A, take 1, for each model.`
-          }
-        />
+        {experiment === 1 ? (
+          <ExampleClips
+            clips={examples}
+            axisLabel="Intended focus"
+            groups={[
+              {
+                id: 'focus',
+                label: 'Focus',
+                columns: EXP1_CONDITIONS.map((c) => ({
+                  key: c,
+                  label: c === 'broad' ? 'Broad' : c === 'a' ? '“a”' : c[0].toUpperCase() + c.slice(1),
+                  detail: INTENDED_QUESTION[c],
+                })),
+              },
+            ]}
+            caption={`Take 1 of “${EXP1_SENTENCE}” for each model (down) in each intended focus condition (across); the question under each condition is the one it answers. The human speaker did not record the “a” condition.`}
+          />
+        ) : (
+          <ExampleClips
+            clips={examples}
+            axisLabel="Intended interpretation"
+            groups={sentences.map((s) => ({
+              id: s.condition,
+              label: SENTENCE_LABELS[s.condition] ?? s.text,
+              heading: s.text,
+              columns: [
+                { key: `${s.condition}|a`, label: 'A', detail: s.optionA },
+                { key: `${s.condition}|b`, label: 'B', detail: s.optionB },
+              ],
+            }))}
+            caption="Take 1 of the picked sentence for each model (down), spoken to convey interpretation A or B (across)."
+          />
+        )}
         </>
         )}
       </div>
     </>
+  );
+}
+
+/** A row of mutually exclusive links in a muted track, the active one raised. */
+function Segmented({ label, small, children }: { label: string; small?: boolean; children: ReactNode }) {
+  const { t } = useTheme();
+  return (
+    <div
+      className={`inline-flex max-w-full gap-1 overflow-x-auto rounded-lg ${small ? 'p-[3px]' : 'p-1'}`}
+      style={{ background: t.muted }}
+      role="group"
+      aria-label={label}
+    >
+      {children}
+    </div>
+  );
+}
+
+function SegmentLink({
+  href,
+  testId,
+  active,
+  small,
+  children,
+}: {
+  href: string;
+  testId: string;
+  active: boolean;
+  small?: boolean;
+  children: ReactNode;
+}) {
+  const { t } = useTheme();
+  return (
+    <Link
+      href={href}
+      scroll={false}
+      data-testid={testId}
+      aria-current={active ? 'page' : undefined}
+      className={`whitespace-nowrap rounded-md font-medium no-underline ${small ? 'px-3 py-1 text-[12.5px]' : 'px-3.5 py-1.5 text-[13px]'}`}
+      style={{
+        background: active ? t.card : 'transparent',
+        color: active ? t.fg : t.mutedFg,
+        boxShadow: active ? t.shadow : 'none',
+      }}
+    >
+      {children}
+    </Link>
   );
 }
 

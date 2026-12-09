@@ -113,3 +113,36 @@ export async function getExp2InterpBySentence(): Promise<Exp2InterpBySentence> {
   for (const r of rows) (out[r.provider] ??= {})[r.condition] = { n: Number(r.n), correct: Number(r.correct) };
   return out;
 }
+
+/**
+ * Exp 1 focus accuracy per model and focus condition, for the condition filter. Totalled here
+ * from the trial rows (a few thousand) rather than in a view; attention checks and unanswered
+ * trials are left out, as in exp1_counts.
+ */
+export async function getExp1FocusByCondition(): Promise<Exp2InterpBySentence> {
+  const out: Exp2InterpBySentence = {};
+  for (let from = 0; ; from += PAGE) {
+    const res = check(
+      await getSupabase()
+        .from('exp1_trials')
+        .select('id,provider,condition,question_answered,intended_question')
+        .eq('is_attention_check', false)
+        .not('question_answered', 'is', null)
+        .order('id', { ascending: true })
+        .range(from, from + PAGE - 1),
+      'read exp1_trials'
+    );
+    const page = (res.data ?? []) as Array<{
+      provider: string;
+      condition: string;
+      question_answered: string;
+      intended_question: string;
+    }>;
+    for (const r of page) {
+      const c = ((out[r.provider] ??= {})[r.condition] ??= { n: 0, correct: 0 });
+      c.n++;
+      if (r.question_answered === r.intended_question) c.correct++;
+    }
+    if (page.length < PAGE) return out;
+  }
+}

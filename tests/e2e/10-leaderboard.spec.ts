@@ -82,12 +82,26 @@ test('the column headers are Model plus the picked experiment\'s metrics', async
   await expect(header.locator('> *')).toHaveText(['Model', /Interpretation accuracy/, /Naturalness/]);
 });
 
+test('models as speakers holds the two experiments; models as listeners has no experiment switch', async ({ page }) => {
+  await page.goto('/leaderboard?exp=1');
+  await expect(page.getByTestId('view-switch-speakers')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByTestId('exp-switch-1')).toHaveAttribute('aria-current', 'page');
+  await page.getByTestId('exp-switch-listeners').click();
+  await expect(page).toHaveURL(/\/leaderboard\?exp=listeners$/);
+  await expect(page.getByTestId('exp-switch-listeners')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByTestId('exp-switch-1')).toHaveCount(0);
+  await page.getByTestId('view-switch-speakers').click();
+  await expect(page).toHaveURL(/\/leaderboard\?exp=1$/);
+  await expect(page.locator('h2').first()).toHaveText('Experiment 1: Focus');
+});
+
 test('the switch changes experiment without leaving the leaderboard', async ({ page }) => {
   await page.goto('/leaderboard?exp=2');
   await page.getByTestId('exp-switch-1').click();
   await expect(page).toHaveURL(/\/leaderboard\?exp=1$/);
   await expect(page.locator('h2').first()).toHaveText('Experiment 1: Focus');
-  await expect(page.locator('[data-testid^="lb-"][data-testid$="-exp1Focus"]')).toHaveCount(11);
+  // The table shows its top three until it is expanded.
+  await expect(page.locator('[data-testid^="lb-"][data-testid$="-exp1Focus"]')).toHaveCount(3);
   await page.getByTestId('exp-switch-2').click();
   await expect(page).toHaveURL(/\/leaderboard\?exp=2$/);
   await expect(page.getByTestId('lb-human-exp2Interp')).toHaveText('69.9%');

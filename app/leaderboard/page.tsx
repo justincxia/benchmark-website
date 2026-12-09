@@ -1,7 +1,7 @@
 import { PageShell } from '@/components/page-shell';
 import { LeaderboardPage } from '@/components/leaderboard-page';
 import { WaveBackground } from '@/components/wave-background';
-import { getExp1Counts, getExp2Counts, getExp2InterpBySentence } from '@/lib/db';
+import { getExp1Counts, getExp1FocusByCondition, getExp2Counts, getExp2InterpBySentence } from '@/lib/db';
 import { buildMetricRows, type View } from '@/lib/metrics';
 import { loadListenerResults } from '@/lib/perception';
 import { modelsIn } from '@/lib/models';
@@ -32,6 +32,7 @@ export default async function Page({
             : 2;
   const listeners = experiment === 'listeners' ? loadListenerResults() : null;
   const interpBySentence = experiment === 2 ? await getExp2InterpBySentence() : {};
+  const focusByCondition = experiment === 1 ? await getExp1FocusByCondition() : {};
 
   return (
     <PageShell background={<WaveBackground />}>
@@ -40,6 +41,7 @@ export default async function Page({
         rows={listeners ? listeners.rows : buildMetricRows(exp1, exp2, modelsIn(experiment as 1 | 2))}
         listenerCounts={listeners?.counts}
         interpBySentence={interpBySentence}
+        focusByCondition={focusByCondition}
         sentences={loadExp2Sentences()}
         examples={listeners ? [] : exampleClips(experiment as 1 | 2)}
       />

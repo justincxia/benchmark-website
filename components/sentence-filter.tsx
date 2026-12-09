@@ -6,16 +6,26 @@ import type { Exp2Sentence } from '@/lib/experiments';
 
 const MENU_WIDTH = 340;
 
+/** One checkbox: its key (a condition) and the text shown beside it. */
+export type FilterItem = Pick<Exp2Sentence, 'condition' | 'text'>;
+
 /**
- * The dropdown beside the Interpretation accuracy column label: a checkbox per Experiment 2
- * sentence. Only checked sentences count towards accuracy. At least one stays checked.
+ * The dropdown beside an accuracy column label: a checkbox per item (an Experiment 2 sentence,
+ * or an Experiment 1 focus condition). Only checked items count towards accuracy. At least one
+ * stays checked.
  */
 export function SentenceFilter({
   sentences,
   counted,
   onChange,
+  noun = 'sentence',
+  testIdPrefix = 'sentence',
 }: {
-  sentences: Exp2Sentence[];
+  sentences: readonly FilterItem[];
+  /** What an item is called, singular: "sentence" or "condition". */
+  noun?: string;
+  /** Prefix of the data-testids (`<prefix>-filter`, `<prefix>-menu`, `<prefix>-check-<condition>`, `<prefix>-all`). */
+  testIdPrefix?: string;
   /** Conditions of the checked sentences. */
   counted: string[];
   onChange: (counted: string[]) => void;
@@ -76,7 +86,7 @@ export function SentenceFilter({
       <button
         ref={button}
         type="button"
-        data-testid="sentence-filter"
+        data-testid={`${testIdPrefix}-filter`}
         aria-haspopup="true"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
@@ -88,7 +98,7 @@ export function SentenceFilter({
           border: `1px solid ${all ? t.border : t.primary}`,
         }}
       >
-        {all ? 'All sentences' : `${counted.length} of ${sentences.length} sentences`}
+        {all ? `All ${noun}s` : `${counted.length} of ${sentences.length} ${noun}s`}
         <span className="ml-1" aria-hidden="true">
           ▾
         </span>
@@ -96,9 +106,9 @@ export function SentenceFilter({
       {open && pos && (
         <div
           ref={menu}
-          data-testid="sentence-menu"
+          data-testid={`${testIdPrefix}-menu`}
           role="group"
-          aria-label="Sentences counted in interpretation accuracy"
+          aria-label={`${noun[0].toUpperCase()}${noun.slice(1)}s counted in accuracy`}
           className="info-popup fixed z-30 rounded-[10px] p-2 text-left text-[13px] font-normal leading-[1.45]"
           style={{
             top: pos.top,
@@ -112,11 +122,11 @@ export function SentenceFilter({
           }}
         >
           <div className="flex items-center justify-between px-2 pb-1.5 pt-1 text-xs" style={{ color: t.mutedFg }}>
-            <span>Sentences counted in accuracy</span>
+            <span>{`${noun[0].toUpperCase()}${noun.slice(1)}s counted in accuracy`}</span>
             {!all && (
               <button
                 type="button"
-                data-testid="sentence-all"
+                data-testid={`${testIdPrefix}-all`}
                 onClick={() => onChange(sentences.map((s) => s.condition))}
                 className="cursor-pointer border-0 bg-transparent p-0 text-xs underline"
                 style={{ fontFamily: 'inherit', color: t.fg }}
@@ -133,11 +143,11 @@ export function SentenceFilter({
                 key={s.condition}
                 className="flex items-start gap-2.5 rounded-md px-2 py-1.5"
                 style={{ cursor: last ? 'default' : 'pointer' }}
-                title={last ? 'At least one sentence has to stay checked' : undefined}
+                title={last ? `At least one ${noun} has to stay checked` : undefined}
               >
                 <input
                   type="checkbox"
-                  data-testid={`sentence-check-${s.condition}`}
+                  data-testid={`${testIdPrefix}-check-${s.condition}`}
                   checked={checked}
                   disabled={last}
                   onChange={() => toggle(s.condition)}

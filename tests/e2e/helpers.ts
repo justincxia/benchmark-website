@@ -51,8 +51,15 @@ export async function recordingObjectExists(key: string): Promise<boolean> {
   if (res.error) throw new Error(`list ${key}: ${res.error.message}`);
   return (res.data ?? []).some((o) => o.name === key.slice(slash + 1));
 }
-/** Row keys of a metric table, in rendered order. */
+/** Expands a metric table that shows only its top rows (a no-op when it is already expanded). */
+export async function showAllRows(page: Page, testId: string): Promise<void> {
+  const button = page.getByTestId(`${testId}-expand`);
+  if ((await button.count()) && (await button.getAttribute('aria-expanded')) === 'false') await button.click();
+}
+
+/** Row keys of a metric table, in rendered order, every row shown. */
 export async function rowOrder(page: Page, testId: string): Promise<string[]> {
+  await showAllRows(page, testId);
   const ids = await page.locator(`[data-testid^="${testId}-row-"]`).evaluateAll((els) =>
     els.map((e) => e.getAttribute('data-testid') ?? '')
   );

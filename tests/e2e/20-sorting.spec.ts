@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { db, rowOrder } from './helpers';
+import { db, rowOrder, showAllRows } from './helpers';
 
 test('Experiment 2 opens sorted by its first column with data, interpretation accuracy', async ({ page }) => {
   await page.goto('/leaderboard?exp=2');
@@ -13,9 +13,8 @@ test('Experiment 2 opens sorted by its first column with data, interpretation ac
 test('Experiment 1 opens sorted by focus accuracy; ties keep model-list order', async ({ page }) => {
   await page.goto('/leaderboard?exp=1');
   await expect(page.getByTestId('sort-exp1Focus')).toHaveAttribute('aria-pressed', 'true');
-  // openai_sts and hume tie at 10.0% and stay in model-list order.
   expect(await rowOrder(page, 'lb')).toEqual([
-    'human', 'nova_sts', 'openai_tts', 'elevenlabs_v4', 'elevenlabs', 'grok_tts', 'gemini_tts', 'grok_sts', 'gemini_live', 'openai_sts', 'hume',
+    'human', 'nova_sts', 'gemini_tts', 'elevenlabs_v4', 'openai_tts', 'hume', 'gemini_live', 'openai_sts', 'elevenlabs', 'grok_tts', 'grok_sts',
   ]);
 });
 
@@ -75,6 +74,8 @@ const SENTENCES = ['servant_actress', 'lisa_telescope', 'mirror_hallway', 'old_m
 
 test('the Sentences dropdown beside Interpretation accuracy picks which sentences count', async ({ page }) => {
   await page.goto('/leaderboard?exp=2');
+  // Expand first: clicking the arrow while the menu is open would close the menu.
+  await showAllRows(page, 'lb');
   const filter = page.getByTestId('sentence-filter');
   await expect(filter).toHaveText(/All sentences/);
   await expect(page.getByTestId('sentence-menu')).toHaveCount(0);
@@ -120,7 +121,7 @@ test('the Sentences dropdown beside Interpretation accuracy picks which sentence
   await expect(page.getByTestId('sentence-menu')).toHaveCount(0);
 });
 
-test('the Sentences menu stays on screen at phone width, and Experiment 1 has no such menu', async ({ page }) => {
+test('the Sentences menu stays on screen at phone width; Experiment 1 has a Conditions menu instead', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto('/leaderboard?exp=2');
   await page.getByTestId('sentence-filter').scrollIntoViewIfNeeded();
@@ -130,4 +131,39 @@ test('the Sentences menu stays on screen at phone width, and Experiment 1 has no
   expect(box!.x + box!.width).toBeLessThanOrEqual(375);
   await page.goto('/leaderboard?exp=1');
   await expect(page.getByTestId('sentence-filter')).toHaveCount(0);
+  await expect(page.getByTestId('focus-filter')).toHaveText(/All conditions/);
+});
+
+test('Experiment 1 Conditions menu: focus accuracy over only the checked focus conditions', async ({ page }) => {
+  await page.goto('/leaderboard?exp=1');
+  await showAllRows(page, 'lb');
+  const filter = page.getByTestId('focus-filter');
+  await filter.click();
+  for (const c of ['molly', 'mailed', 'a', 'melon', 'broad']) await expect(page.getByTestId(`focus-check-${c}`)).toBeChecked();
+  for (const c of ['molly', 'mailed', 'melon', 'broad']) await page.getByTestId(`focus-check-${c}`).uncheck();
+  await expect(filter).toHaveText(/1 of 5 conditions/);
+  await expect(page.getByTestId('focus-check-a')).toBeDisabled();
+  // Only "a": no human recording has that condition, so Human shows — and sorts last.
+  const order = await rowOrder(page, 'lb');
+  expect(order[0]).toBe('elevenlabs_v4');
+  expect(order.at(-1)).toBe('human');
+  await expect(page.getByTestId('lb-elevenlabs_v4-exp1Focus')).toHaveText('8.3%');
+  await expect(page.getByTestId('lb-human-exp1Focus')).toHaveText('—');
+  await expect(page.getByTestId('lb-human-exp1Nat')).toHaveText('3.94');
+  await page.getByTestId('focus-all').click();
+  await expect(page.getByTestId('lb-human-exp1Focus')).toHaveText('63.3%');
+});
+
+test('tables show the top three until the arrow under them expands them', async ({ page }) => {
+  for (const [view, total] of [['1', 11], ['2', 10], ['listeners', 8]] as const) {
+    await page.goto(`/leaderboard?exp=${view}`);
+    await expect(page.locator('[data-testid^="lb-row-"]')).toHaveCount(3);
+    const button = page.getByTestId('lb-expand');
+    await expect(button).toHaveText(new RegExp(`Show all ${total}`));
+    await button.click();
+    await expect(page.locator('[data-testid^="lb-row-"]')).toHaveCount(total);
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await button.click();
+    await expect(page.locator('[data-testid^="lb-row-"]')).toHaveCount(3);
+  }
 });

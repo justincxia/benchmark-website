@@ -123,27 +123,48 @@ export function sortRows(rows: MetricRow[], key: MetricKey): MetricRow[] {
   });
 }
 
+/** Correct/total counts per model, then per condition (a sentence or a focus condition). */
+export type CountsByCondition = Record<string, Record<string, { n: number; correct: number }>>;
+
 /**
- * The rows with Exp 2 interpretation accuracy recomputed over only the given sentences
- * (conditions). Other metrics are untouched. A model with no answered trials for those
- * sentences shows —.
+ * The rows with one accuracy metric recomputed over only the given conditions. Other metrics
+ * are untouched. A model with no answered trials for those conditions shows —.
  */
-export function withInterpSentences(
+export function withConditions(
   rows: MetricRow[],
-  bySentence: Exp2InterpBySentence,
-  sentences: readonly string[]
+  key: MetricKey,
+  byCondition: CountsByCondition,
+  conditions: readonly string[]
 ): MetricRow[] {
   return rows.map((r) => {
-    if (r.metrics.exp2Interp.value === null) return r;
+    if (r.metrics[key].value === null) return r;
     let n = 0;
     let correct = 0;
-    for (const s of sentences) {
-      const c = bySentence[r.key]?.[s];
+    for (const s of conditions) {
+      const c = byCondition[r.key]?.[s];
       if (c) {
         n += c.n;
         correct += c.correct;
       }
     }
-    return { ...r, metrics: { ...r.metrics, exp2Interp: cell(correct, n, 'pct') } };
+    return { ...r, metrics: { ...r.metrics, [key]: cell(correct, n, 'pct') } };
   });
+}
+
+/** Exp 2 interpretation accuracy over only the given sentences (conditions). */
+export function withInterpSentences(
+  rows: MetricRow[],
+  bySentence: Exp2InterpBySentence,
+  sentences: readonly string[]
+): MetricRow[] {
+  return withConditions(rows, 'exp2Interp', bySentence, sentences);
+}
+
+/** Exp 1 focus accuracy over only the given focus conditions. */
+export function withFocusConditions(
+  rows: MetricRow[],
+  byCondition: CountsByCondition,
+  conditions: readonly string[]
+): MetricRow[] {
+  return withConditions(rows, 'exp1Focus', byCondition, conditions);
 }
